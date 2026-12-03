@@ -1,7 +1,7 @@
 ---
 id: com.steadybit.extension_http.check.fixed_amount
 label: HTTP total requests
-description: Execute a specific amount of HTTP calls and verify responses
+description: Sends a fixed total number of HTTP requests, spread over the duration, and checks the responses
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path
