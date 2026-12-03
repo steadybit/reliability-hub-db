@@ -24,7 +24,7 @@ Enabling **Reset at L7 by hostname (SNI/Host)** switches this attack from the pa
 | Fault Probability | — | supported |
 | Statistics | — | per-hostname matched/faulted widget |
 
-In L7 mode the **Hostnames** parameter is required (it selects the dependency), **Fault Probability (L7 mode)** applies per request, for cleartext HTTP and HTTPS (see *Protocol compatibility (L7 mode)*), and an empty **Include Ports** intercepts every port, as in packet-level mode. **Exclude Hostnames** and **Network Interface** apply to packet-level mode only.
+In L7 mode the **Hostnames** parameter is required (it selects the dependency), **Fault Probability (L7 mode)** applies per request, for cleartext HTTP and HTTPS (see *Protocol compatibility (L7 mode)*), and an empty **Include Ports** intercepts every port, as in packet-level mode. **Exclude Hostnames**, **Exclude Ports** and **Network Interface** apply to packet-level mode only; the attack warns when they are set in L7 mode.
 
 With **Include Ports** left empty in L7 mode, every outgoing TCP connection of the host passes through the proxy during the attack; localhost traffic is excluded unless **Attack Localhost Traffic (L7 mode)** is enabled (see below). This includes system services such as the kubelet and the container runtime. Only connections to the hostnames are reset, everything else is relayed untouched. Because TLS is recognized on any port by its SNI, other protocols over TLS whose SNI matches a hostname (e.g. Kafka or Redis over TLS) are reset too. Set **Include Ports** to `80,443` to limit the attack to the usual HTTP(S) ports.
 
@@ -80,6 +80,7 @@ forward proxy or a `127.x` entry in `/etc/hosts`.
 | Include IPs/CIDRs                  | (optional) Restrict to/from which IP addresses or blocks the traffic is affected.                                                                        |         |
 | Exclude Hostnames                  | (optional) Exclude traffic to/from these hosts from being affected. Excludes always take precedence over the include restrictions.                       |         |
 | Exclude IPs/CIDRs                  | (optional) Exclude traffic to/from these IP addresses or CIDR blocks from being affected. Excludes always take precedence over the include restrictions. |         |
+| Exclude Ports | (optional) Packet-level mode only: exclude traffic to/from these ports or port ranges (e.g. `22` or `8000-8100`) on every address. Excludes always take precedence over the include restrictions. Prefer port ranges over long lists of single ports, as every entry adds network rules. Ranges within 32768-60999 also spare outgoing connections whose local port falls into them. |  |
 | Include Ports                      | (optional) Restrict to/from which ports the traffic is affected. Empty affects all ports.                                                                |         |
 | Network Interface                  | (optional) Target network interface to affect. All non-loopback if none specified                                                                        |         |
 | Attack Localhost Traffic (L7 mode) | (optional) L7 mode only: also intercept traffic to localhost (`127.0.0.0/8`). See *Localhost traffic (L7 mode)*.                                         | false   |
