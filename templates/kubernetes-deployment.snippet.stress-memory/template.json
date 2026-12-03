@@ -1,6 +1,6 @@
 {
   "id": "0363a90e-9563-494c-bd25-81da6e4c3d41",
-  "templateTitle": "Stress Memory of Kubernetes Deployment",
+  "templateTitle": "Stress memory of Kubernetes Deployment",
   "templateDescription": "Learn how easy you can stress memory of an entire Kubernetes deployment.",
   "placeholders": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "key": "memoryLoad",
-      "name": "Memory Load",
+      "name": "Memory load",
       "description": "### How much of the total memory should be allocated?\nFor instance `200%`"
     }
   ],
@@ -21,7 +21,7 @@
     "Starter",
     "Kubernetes"
   ],
-  "experimentName": "Stress Memory of Kubernetes Deployment [[k8sDeployment]]",
+  "experimentName": "Stress memory of Kubernetes Deployment [[k8sDeployment]]",
   "lanes": [
     {
       "steps": [

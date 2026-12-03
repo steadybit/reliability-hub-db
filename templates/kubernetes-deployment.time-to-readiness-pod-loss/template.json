@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the pod under test is running?"
     },
     {
@@ -20,7 +20,7 @@
     },
     {
       "key": "k8sDeploymentRecoveryTime",
-      "name": "Deployment's Recovery Time",
+      "name": "Deployment's recovery time",
       "description": "### How long do you expect it to take until the deployment's pod is rescheduled?"
     }
   ],

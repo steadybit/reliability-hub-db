@@ -1,16 +1,16 @@
 {
   "id": "0197ab4e-eacc-7538-86d8-61aecfa25c5c",
-  "templateTitle": "Stress CPU progressively of a Linux Host",
+  "templateTitle": "Stress CPU progressively of a Linux host",
   "templateDescription": "Stress the CPU of a host progressively to see at which percentage it becomes unstable. Additionally, you may want to add one of our observability checks.\n\n### Structure\nWe start by stressing `50%` of the host's CPU for `30 seconds`. Next, we stepwise stress the CPU by `75%`, `90%`, and `100%` - each for `30 seconds`. In between, we have small wait steps to ease analysis in external observability tools for each phase.",
   "placeholders": [
     {
       "key": "hostKey",
-      "name": "Host's Attribute Key",
+      "name": "Host's attribute key",
       "description": "### By which attribute's key, do you want to identify the targeted host?\nYou can choose which attribute describes your targeted host the best. For instance, `host.hostname`, or the `host.ipv4`. When attacking a node in Kubernetes, you can also choose Kubernetes attributes like `k8s.cluster-name`, or `k8s.deployment`."
     },
     {
       "key": "hostValue",
-      "name": "Host's Attribute Value",
+      "name": "Host's attribute value",
       "description": "### By which attribute's value, do you want to identify the targeted host?\nWe'll attack the same Host, identified by the previously defined attribute's key, with the following configuration:\n\n- `30 seconds` for `50%` CPU stress\n- `30 seconds` for `75%` CPU stress\n- `30 seconds` for `90%` CPU stress\n- `30 seconds` for `100%` CPU stress"
     }
   ],
@@ -23,7 +23,7 @@
     "Legacy",
     "Snippet"
   ],
-  "experimentName": "Stress CPU progressively of Host ([[hostKey]]=[[hostValue]])",
+  "experimentName": "Stress CPU progressively of host ([[hostKey]]=[[hostValue]])",
   "lanes": [
     {
       "steps": [
@@ -35,7 +35,7 @@
             "workers": 0,
             "cpuLoad": "50"
           },
-          "customLabel": "Stress 50% CPU of Host",
+          "customLabel": "Stress 50% CPU of host",
           "actionType": "com.steadybit.extension_host.stress-cpu",
           "radius": {
             "targetType": "com.steadybit.extension_host.host",
@@ -70,7 +70,7 @@
             "workers": 0,
             "cpuLoad": "75"
           },
-          "customLabel": "Stress 75% CPU of Host",
+          "customLabel": "Stress 75% CPU of host",
           "actionType": "com.steadybit.extension_host.stress-cpu",
           "radius": {
             "targetType": "com.steadybit.extension_host.host",
@@ -105,7 +105,7 @@
             "workers": 0,
             "cpuLoad": "90"
           },
-          "customLabel": "Stress 90% CPU of Host",
+          "customLabel": "Stress 90% CPU of host",
           "actionType": "com.steadybit.extension_host.stress-cpu",
           "radius": {
             "targetType": "com.steadybit.extension_host.host",
@@ -140,7 +140,7 @@
             "workers": 0,
             "cpuLoad": 100
           },
-          "customLabel": "Stress 100% CPU of Host",
+          "customLabel": "Stress 100% CPU of host",
           "actionType": "com.steadybit.extension_host.stress-cpu",
           "radius": {
             "targetType": "com.steadybit.extension_host.host",

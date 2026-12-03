@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the deployment under test is running?"
     },
     {
@@ -20,28 +20,28 @@
     },
     {
       "key": "thirdPartyServiceName",
-      "name": "Third-Party Service Name",
+      "name": "Third-party service name",
       "description": "### What is the name of the third-party service used by the Kubernetes deployment?"
     },
     {
       "key": "thirdPartyHostname",
-      "name": "Third-Party Hostname",
+      "name": "Third-party hostname",
       "description": "### What is the hostname of the third-party service used by the Kubernetes deployment?\nJust so you know, we only block traffic from the Kubernetes deployment on that specific hostname to simulate the unavailability of the third-party service. This has the beauty that no other deployments are affected, and you don't need to install anything in the third-party.\n\nPlease note that this approach might not work out if you use a reverse proxy or service mesh."
     },
     {
       "key": "httpLoadBalancedEndpoint",
-      "name": "HTTP Load Balanced Endpoint",
+      "name": "HTTP load balanced endpoint",
       "description": "### What is the URL of a **load-balanced HTTP endpoint** served by the Kubernetes deployment?"
     },
     {
       "key": "httpSuccessRate",
-      "name": "HTTP Success Rate",
+      "name": "HTTP success rate",
       "description": "### What is the expected success rate of HTTP requests while third-party service is unavailable?\nFinding an appropriate success rate usually depends on the offered service's business criticality and retry mechanisms in place. If the service is, e.g., called by another application with an appropriate retry mechanism, the success rate may be lower compared to a user-visible endpoint."
     }
   ],
   "tags": [
     "Third-party",
-    "Downstream Service",
+    "Downstream service",
     "Recoverability"
   ],
   "experimentName": "[[k8sDeployment]] survives unavailability of third-party service [[thirdPartyServiceName]]",

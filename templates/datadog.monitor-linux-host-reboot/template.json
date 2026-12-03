@@ -1,17 +1,17 @@
 {
   "id": "0674d53a-b1a2-4ad1-acdb-79966253016e",
-  "templateTitle": "Linux Host reboot is alerted by Datadog",
-  "templateDescription": "When a Linux host is suddenly missing from your system, Datadog should alert you to this. Eventually, everything should recover when only rebooting the host.\n\n## Motivation\n\nWhen you're working in a less volatile system environment, where you expect hosts always to run, you should validate whether you notice whenever a host is rebooting.\n\n## Structure\nBefore restarting a host, we verify that the Datadog monitor is in an ok state\nAfterward, we trigger the shutdown of a host and expect Datadog to alert about the missing host. Eventually, the host should come back and Datadog turn into an OK state again.\nWhile experimenting, we create a downtime for the Monitor so that it will not escalate due to the ongoing alert.",
+  "templateTitle": "Linux host reboot is alerted by Datadog",
+  "templateDescription": "When a Linux host is suddenly missing from your system, Datadog should alert you to this. Eventually, everything should recover when only rebooting the host.\n\n## Motivation\n\nWhen you're working in a less volatile system environment, where you expect hosts always to run, you should validate whether you notice whenever a host is rebooting.\n\n## Structure\nBefore restarting a host, we verify that the Datadog monitor is in an ok state\nAfterward, we trigger the shutdown of a host and expect Datadog to alert about the missing host. Eventually, the host should come back and Datadog turn into an OK state again.\nWhile experimenting, we create a downtime for the monitor so that it will not escalate due to the ongoing alert.",
   "placeholders": [
     {
       "key": "hostname",
-      "name": "Linux Hostname",
+      "name": "Linux hostname",
       "description": "### Which Linux host do you want to shut down?\nWe identify the host based on `host.hostname`."
     },
     {
       "key": "datadogMonitorName",
-      "name": "Datadog Monitor",
-      "description": "### Which Datadog Monitor should alert about a missing host in your system?"
+      "name": "Datadog monitor",
+      "description": "### Which Datadog monitor should alert about a missing host in your system?"
     }
   ],
   "tags": [
@@ -36,7 +36,7 @@
               "OK"
             ]
           },
-          "customLabel": "GIVEN: Datadog Monitor is green",
+          "customLabel": "GIVEN: Datadog monitor is green",
           "actionType": "com.steadybit.extension_datadog.monitor.status_check",
           "radius": {
             "targetType": "com.steadybit.extension_datadog.monitor",
@@ -164,7 +164,7 @@
             "duration": "370s",
             "notify": true
           },
-          "customLabel": "Create Downtime for Datadog monitor to prevent alert escalation",
+          "customLabel": "Create downtime for Datadog monitor to prevent alert escalation",
           "actionType": "com.steadybit.extension_datadog.monitor.downtime",
           "radius": {
             "targetType": "com.steadybit.extension_datadog.monitor",

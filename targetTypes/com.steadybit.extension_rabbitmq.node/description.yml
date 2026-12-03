@@ -9,4 +9,4 @@ extension: com.steadybit.extension_rabbitmq
 releaseDate: '2025-10-28'
 tags:
   - RabbitMQ
-  - Message Queue
+  - Message queue

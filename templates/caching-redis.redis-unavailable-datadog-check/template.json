@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the deployment under test is running?"
     },
     {
@@ -20,22 +20,22 @@
     },
     {
       "key": "redisPort",
-      "name": "Redis Port",
+      "name": "Redis port",
       "description": "### Which port is used by the Kubernetes deployment to communicate with Redis?\n**Default**: `6379`"
     },
     {
       "key": "datadogMonitorName",
-      "name": "Datadog Monitor",
-      "description": "### Which Datadog Monitor should notice Redis' downtime?"
+      "name": "Datadog monitor",
+      "description": "### Which Datadog monitor should notice Redis' downtime?"
     },
     {
       "key": "httpLoadBalancedEndpoint",
-      "name": "HTTP Load Balanced Endpoint",
+      "name": "HTTP load balanced endpoint",
       "description": "### What is the URL of a **load-balanced HTTP endpoint** served by the Kubernetes deployment?"
     },
     {
       "key": "httpSuccessRate",
-      "name": "HTTP Success Rate",
+      "name": "HTTP success rate",
       "description": "### What is the expected success rate of HTTP requests while Redis is unavailable?\nFinding an appropriate success rate usually depends on the offered service's business criticality and retry mechanisms in place. If the service is, e.g., called by another application with an appropriate retry mechanism, the success rate may be lower compared to a user-visible endpoint."
     }
   ],

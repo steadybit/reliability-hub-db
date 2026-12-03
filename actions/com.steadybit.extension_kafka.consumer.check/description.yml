@@ -9,6 +9,6 @@ targetType: com.steadybit.extension_kafka.consumer
 extension: com.steadybit.extension_kafka
 releaseDate: '2024-11-18'
 tags:
-  - Message Queue
+  - Message queue
   - Kafka
   - AWS

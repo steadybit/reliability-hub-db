@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "KafkaBrokerPorts",
-      "name": "Kafka Broker Ports",
+      "name": "Kafka broker ports",
       "description": "### Which kafka broker ports should we block the access to?"
     },
     {
@@ -15,12 +15,12 @@
     },
     {
       "key": "KafkaTopic",
-      "name": "Kafka Topic",
+      "name": "Kafka topic",
       "description": "### Which topic should we track the lag?"
     }
   ],
   "tags": [
-    "Message Queue",
+    "Message queue",
     "Kafka",
     "Recoverability"
   ],
@@ -39,7 +39,7 @@
             "recordsPerSecond": 5,
             "recordValue": "test"
           },
-          "customLabel": "Produce With High throughput",
+          "customLabel": "Produce with high throughput",
           "actionType": "com.steadybit.extension_kafka.topic.produce-periodically",
           "radius": {
             "targetType": "com.steadybit.extension_kafka.topic",
@@ -111,7 +111,7 @@
             "port": "[[KafkaBrokerPorts]]",
             "ip": []
           },
-          "customLabel": "Simulating Brokers unavailable",
+          "customLabel": "Simulating brokers unavailable",
           "actionType": "com.steadybit.extension_container.network_blackhole",
           "radius": {
             "targetType": "com.steadybit.extension_container.container",
@@ -143,7 +143,7 @@
             "acceptableLag": 10,
             "topic": "[[KafkaTopic]]"
           },
-          "customLabel": "Check Topic [[KafkaTopic]] Lag",
+          "customLabel": "Check topic [[KafkaTopic]] lag",
           "actionType": "com.steadybit.extension_kafka.consumer.check-lag",
           "radius": {
             "targetType": "com.steadybit.extension_kafka.consumer",

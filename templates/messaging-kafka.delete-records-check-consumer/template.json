@@ -15,16 +15,16 @@
     },
     {
       "key": "KafkaTopic",
-      "name": "Kafka Topic",
+      "name": "Kafka topic",
       "description": "### Which topic do we need to block access to?"
     }
   ],
   "tags": [
-    "Message Queue",
+    "Message queue",
     "Kafka",
     "Recoverability"
   ],
-  "experimentName": "Delete Records for [[KafkaTopic]]",
+  "experimentName": "Delete records for [[KafkaTopic]]",
   "hypothesis": "Simulate the loss of records to see how the consumer recovers. For our demo purpose, we should look at the logs of the dummy consumer after the deny to see that he begins to consume records with value corresponding only to the last records after the delete.",
   "lanes": [
     {
@@ -40,7 +40,7 @@
             "numberOfRecords": 30,
             "recordValue": "Before deny"
           },
-          "customLabel": "Before Deny",
+          "customLabel": "Before deny",
           "actionType": "com.steadybit.extension_kafka.topic.produce-fixed-amount",
           "radius": {
             "targetType": "com.steadybit.extension_kafka.topic",
@@ -71,7 +71,7 @@
             "numberOfRecords": 20,
             "recordValue": "During deny"
           },
-          "customLabel": "During Deny",
+          "customLabel": "During deny",
           "actionType": "com.steadybit.extension_kafka.topic.produce-fixed-amount",
           "radius": {
             "targetType": "com.steadybit.extension_kafka.topic",
@@ -108,7 +108,7 @@
               "1"
             ]
           },
-          "customLabel": "Delete Records",
+          "customLabel": "Delete records",
           "actionType": "com.steadybit.extension_kafka.topic.delete-records",
           "radius": {
             "targetType": "com.steadybit.extension_kafka.topic",
@@ -178,7 +178,7 @@
             "user": "[[KafkaConsumerUser]]",
             "topic": "[[KafkaTopic]]"
           },
-          "customLabel": "Deny Access to user for consumer",
+          "customLabel": "Deny access to user for consumer",
           "actionType": "com.steadybit.extension_kafka.consumer.deny-access",
           "radius": {
             "targetType": "com.steadybit.extension_kafka.consumer",

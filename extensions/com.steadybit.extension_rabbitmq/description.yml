@@ -19,4 +19,4 @@ changelog: https://github.com/steadybit/extension-rabbitmq/blob/main/CHANGELOG.m
 releaseDate: '2025-10-28'
 tags:
   - RabbitMQ
-  - Message Queue
+  - Message queue

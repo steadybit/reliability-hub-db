@@ -147,10 +147,12 @@ releaseDate: 'YYYY-MM-DD'
 
 Follow [`CONVENTIONS.md`](../CONVENTIONS.md) for tags, labels, descriptions, summaries, icons and IDs. In short:
 
-- **Tags**: reuse existing spellings (one spelling per concept), Title Case, singular, cloud services prefixed with
+- **Tags**: reuse existing spellings (one spelling per concept), sentence case, singular, cloud services prefixed with
   their provider (`AWS Lambda`), and tag the protocol an action works on (`HTTP`, `Network`)
 - **Descriptions**: one sentence, at most 150 characters; details go into `summary.mdx`
-- **Labels**: Title Case, matching the extension's code
+- **Capitalization**: sentence case everywhere (labels, tags, template titles, step labels, placeholders); vendor
+  names keep their spelling, and so do Kubernetes API kinds (`Pod`, `Deployment`, `DaemonSet`)
+- **Labels**: match the extension's code
 - **Icons**: no fixed `width`/`height`, `currentColor` for fill/stroke, the same icon across extension, target type and actions
 - **IDs** use reverse domain notation and match the directory name; **`releaseDate`** is a quoted ISO date (`'YYYY-MM-DD'`)
 - All extensions by Steadybit use `maintainer: com.steadybit` and `license: MIT`

@@ -1,6 +1,6 @@
 {
   "id": "0199c923-aca4-722a-8d21-a71c38473223",
-  "templateTitle": "Block Traffic of Kubernetes Pod",
+  "templateTitle": "Block traffic of Kubernetes Pod",
   "templateDescription": "Learn how easy you can block traffic of a random pod of a Kubernetes workload (deployment, StatefulSet, DaemonSet).",
   "placeholders": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "key": "k8sWorkloadOwner",
-      "name": "Kubernetes Workload Owner",
+      "name": "Kubernetes workload owner",
       "description": "### What is the Kubernetes workload under test?\nWe'll attack all containers of one random pod, owned by the workload owner (deployment, StatefulSet, DaemonSet)."
     }
   ],
@@ -21,10 +21,10 @@
     "Snippet",
     "Starter",
     "StatefulSet",
-    "Block Traffic",
+    "Block traffic",
     "Kubernetes"
   ],
-  "experimentName": "Block Traffic of Kubernetes Pod of [[k8sWorkloadOwner]]",
+  "experimentName": "Block traffic of Kubernetes Pod of [[k8sWorkloadOwner]]",
   "lanes": [
     {
       "steps": [

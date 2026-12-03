@@ -10,5 +10,5 @@ extension: com.steadybit.extension_redis
 releaseDate: '2026-02-25'
 tags:
   - Redis
-  - Data Store
+  - Data store
   - Cache

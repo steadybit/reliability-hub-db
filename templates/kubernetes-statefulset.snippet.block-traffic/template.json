@@ -1,6 +1,6 @@
 {
   "id": "0363a90e-9563-494c-bd25-81da6e4c3d46",
-  "templateTitle": "Block Traffic of Kubernetes StatefulSet",
+  "templateTitle": "Block traffic of Kubernetes StatefulSet",
   "templateDescription": "Learn how easy you can block traffic of an entire Kubernetes StatefulSet.",
   "placeholders": [
     {
@@ -13,10 +13,10 @@
     "StatefulSet",
     "Snippet",
     "Starter",
-    "Block Traffic",
+    "Block traffic",
     "Kubernetes"
   ],
-  "experimentName": "Block Traffic of Kubernetes StatefulSet [[k8sStatefulSet]]",
+  "experimentName": "Block traffic of Kubernetes StatefulSet [[k8sStatefulSet]]",
   "lanes": [
     {
       "steps": [

@@ -12,5 +12,5 @@ extension: com.steadybit.extension_gcp
 tags:
   - GCP
   - Cloud
-  - Virtual Machine
+  - Virtual machine
   - VM

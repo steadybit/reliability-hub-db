@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the pods accessing Kafka run?"
     },
     {
@@ -15,37 +15,37 @@
     },
     {
       "key": "k8sWorkloadOwner",
-      "name": "Kubernetes Workload Owner",
+      "name": "Kubernetes workload owner",
       "description": "### What is the Kubernetes workload that schedules the pods accessing Kafka?\nIt can be anything that can schedule a pod (e.g., deployment, statefulset, ...)"
     },
     {
       "key": "kafkaHostname",
-      "name": "Kafka Hostname",
+      "name": "Kafka hostname",
       "description": "### What is the hostname of the Kafka message broker used by the Kubernetes workload owner?\nPlease note that we only block traffic from the Kubernetes workload for that specific hostname to simulate Kafka unavailability."
     },
     {
       "key": "postmanCollectionRequest",
-      "name": "Postman Collection Requests",
+      "name": "Postman collection requests",
       "description": "### What is the name of the Postman collection that will send requests to your system?\nThese requests are sent while Kafka is unavailable. Later, we check their successful processing using another Postman collection."
     },
     {
       "key": "postmanCollectionRequestRunIterations",
-      "name": "Postman Collection Run Iterations",
+      "name": "Postman collection run iterations",
       "description": "### How often do you want to run the Postman collection to send requests?\nWe recommend running the Postman collection several times to ensure it runs while Kafka is unavailable (30 seconds)."
     },
     {
       "key": "processingTime",
-      "name": "Processing Time",
+      "name": "Processing time",
       "description": "### How much time do you want to give the system after Kafka is available again to process all received requests and before checking via a second Postman collection?"
     },
     {
       "key": "postmanCollectionCheck",
-      "name": "Postman Collection Check",
+      "name": "Postman collection check",
       "description": "### What is the name of the Postman collection that verifies whether all requests to your system where processed eventually?"
     },
     {
       "key": "postmanEnvironmentName",
-      "name": "Postman Environment Name",
+      "name": "Postman environment name",
       "description": "### In which Postman environment do you want to run both Postman collections? (optional)"
     }
   ],

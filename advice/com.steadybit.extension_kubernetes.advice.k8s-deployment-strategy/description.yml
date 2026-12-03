@@ -7,7 +7,7 @@ targetTypes:
   - com.steadybit.extension_kubernetes.kubernetes-deployment
 tags:
   - Kubernetes
-  - Deployment Strategy
-  - Rolling Update
+  - Deployment strategy
+  - Rolling update
 extension: com.steadybit.extension_kubernetes
 releaseDate: '2024-02-01'

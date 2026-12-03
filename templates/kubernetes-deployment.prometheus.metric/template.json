@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the deployment under test is running?"
     },
     {
@@ -20,7 +20,7 @@
     },
     {
       "key": "prometheusMetric",
-      "name": "Prometheus Metric via PromQL",
+      "name": "Prometheus metric via PromQL",
       "description": "### Which Prometheus metric, identified via PromQL query, should be validated?\nWe expect that this metric is at `0` as soon as the Kubernetes deployments are down and no container is ready.\nAn example for this PromQL query would be `kube_pod_container_status_ready{namespace=\"<<your-namespace>>\",pod=~\"<<your-pod-prefix>.*\"}`.\n\nFor instance, for the namespace `steadybit-demo` and a pod-prefix of the deployment `gateway` the PromQL query would look like: `kube_pod_container_status_ready{namespace=\"steadybit-demo\",pod=~\"gateway.*\"}`"
     }
   ],

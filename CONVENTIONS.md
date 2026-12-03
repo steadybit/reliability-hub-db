@@ -1,8 +1,30 @@
-# Content Conventions
+# Content conventions
 
 These rules keep the [Reliability Hub](https://hub.steadybit.com) consistent: easy to search, easy to scan, and the
 same look no matter who added an entry. They apply to everything in this repository — extensions, target types,
 actions, advice and templates. Check new and changed entries against them before opening a pull request.
+
+## Capitalization
+
+Everything in this repository uses **sentence case**, like the Steadybit platform: capitalize the first word and proper
+nouns, write everything else in lowercase. This applies to labels, tags, template titles, experiment names, step
+labels, placeholder names and headings.
+
+- `Fill memory progressively of a Linux host`, not `Fill Memory Progressively of a Linux Host`.
+- **Product and vendor names keep the vendor's spelling**: `AWS`, `Azure`, `New Relic`, `AWS ElastiCache`,
+  `Azure Service Bus`, `gRPC`, `k6`, `PromQL`, `.NET`, `NGINX`. Generic words around them are lowercase:
+  `Datadog monitor`, `Grafana alert rule`, `AWS account`, `New Relic account ID`.
+- **Acronyms stay in capitals**: `HTTP`, `CPU`, `DNS`, `TLS`, `ID`.
+- **Kubernetes API kinds keep their spelling** (UpperCamelCase, never split into words), as in the
+  [Kubernetes style guide](https://kubernetes.io/docs/contribute/style/style-guide/#use-upper-camel-case-for-api-objects):
+  `Pod`, `Node`, `Namespace`, `Deployment`, `DaemonSet`, `StatefulSet`, `ReplicaSet`, `Service`, `Ingress`, `Job`,
+  `CronJob`, `ConfigMap`, `Secret`, `HorizontalPodAutoscaler`. Words that aren't API kinds are lowercase: `cluster`,
+  `container`, `workload`, `node pool`, `probe`. So: `Kubernetes cluster name`, `Kubernetes Deployment`,
+  `Expected Pod startup time`.
+- Placeholders keep their spelling: `Stress CPU of Kubernetes Deployment [[k8sDeployment]]`.
+
+Templates and tags already follow this. Labels and summaries of actions, target types, extensions and advice move to
+sentence case together with their extension's code, since both must match.
 
 ## Tags
 
@@ -24,15 +46,15 @@ the same way.
    | `HTTP`            | `Http`, `HTTP Route`               |
    | `Network`         | `Networking`                       |
    | `Database`        | `DB`                               |
-   | `Load Balancing`  | `Load balancing`                   |
-   | `Virtual Machine` | `Virtual machine`, `Virtual machines` |
-   | `Message Queue`   | `Messaging`, `Queue`               |
+   | `Load balancing`  | `Load Balancing`                   |
+   | `Virtual machine` | `Virtual Machine`, `Virtual machines` |
+   | `Message queue`   | `Messaging`, `Queue`               |
 
    When choosing between variants, prefer the name that contains the shorter ones: search and the suggestions both match
-   any part of a tag, so typing `queue` or `messag` already finds `Message Queue`.
+   any part of a tag, so typing `queue` or `messag` already finds `Message queue`.
 
-3. **Title Case**, except for names with an official spelling (`gRPC`, `k6`, `PromQL`, `.NET`, `NGINX`).
-4. **Singular nouns**: `Container`, `Virtual Machine`, `Database`.
+3. **Sentence case**, see [Capitalization](#capitalization): `Message queue`, `Crash loop`, but `AWS Lambda`, `gRPC`.
+4. **Singular nouns**: `Container`, `Virtual machine`, `Database`.
 5. **Prefix cloud services with their provider**: `AWS Lambda`, `Azure Service Bus`, `GCP Cloud SQL`. Also add the
    provider tag itself (`AWS`, `Azure`, `GCP`). Entries that run on any managed Kubernetes list all three platforms:
    `Azure AKS`, `AWS EKS` and `GCP GKE`.
@@ -46,7 +68,7 @@ the same way.
 
 ## Labels
 
-- **Title Case**: `Reset TCP/HTTP(s) Connection`, not `Reset TCP/HTTP(s) connection`.
+- **Sentence case**, see [Capitalization](#capitalization): `Reset TCP/HTTP(s) connection`, not `Reset TCP/HTTP(s) Connection`.
 - Target type labels have a singular (`one`) and a plural (`other`) form.
 - Labels match the label in the extension's code (the platform shows that one). Change both together.
 
@@ -69,7 +91,7 @@ leave out the ones that don't apply:
 
 ```mdx
 # Introduction
-# Use Cases
+# Use cases
 # Prerequisites
 # Parameters
 # Details
@@ -85,7 +107,7 @@ For the extension summary structure, see [`.claude/CLAUDE.md`](.claude/CLAUDE.md
 - **Use `currentColor`** for `fill` and `stroke`, so the hub can color the icon with CSS.
 - Use the same icon for an extension, its target types and its actions.
 
-## IDs and Metadata
+## IDs and metadata
 
 - IDs use reverse domain notation (`com.steadybit.extension_<name>.<target>.<action>`), are identical to the directory
   name, and match the IDs in the extension's code.
@@ -93,11 +115,26 @@ For the extension summary structure, see [`.claude/CLAUDE.md`](.claude/CLAUDE.md
 - When you rename or remove an ID, check whether the hub needs a redirect (`next.config.js` in
   [reliability-hub](https://github.com/steadybit/reliability-hub)).
 
-## Review Checklist
+## Automated checks
+
+Pull requests run [`content_lint.py`](.github/scripts/content_lint.py), which checks sentence case (labels, tags,
+template texts, headings), tag spellings, description length, icons, IDs and release dates, and that `lastChange` in
+`index.json` moves forward when synced content changes (platforms only re-sync when it does). It reports only what a pull
+request adds, so entries that don't follow these rules yet never block a change. Run it locally with:
+
+```shell
+python3 .github/scripts/content_lint.py --base origin/main   # what your branch adds
+python3 .github/scripts/content_lint.py                      # the whole repository
+```
+
+If it flags an external product name that the vendor writes this way, add it to `NAMES` (single words) or
+`NAME_PHRASES` (multi-word names) in the script.
+
+## Review checklist
 
 - [ ] Tags reuse existing spellings and follow the tag rules above
 - [ ] Protocol tags (`HTTP`, `Network`, …) are set where they apply
 - [ ] Variants of the same action (container/host/Windows) carry the same tags
-- [ ] Labels are Title Case and match the extension's code
+- [ ] Labels, tags, titles and step labels are in sentence case; labels match the extension's code
 - [ ] The description is one sentence of at most 150 characters; details are in `summary.mdx`
 - [ ] Icons have no fixed size and use `currentColor`

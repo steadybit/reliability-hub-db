@@ -1,11 +1,11 @@
 {
   "id": "1934bfc5-f71f-4df1-86d5-aaa2d2327d84",
   "templateTitle": "Grafana alert rule fires when a Kubernetes pod is in crash loop",
-  "templateDescription": "Verify that a Grafana alert rule alerts you when pods are not ready to accept traffic for a certain time.\n\n## Motivation\n\nKubernetes features a readiness probe to determine whether your pod is ready to accept traffic.\nIf it isn't becoming ready, Kubernetes tries to solve it by restarting the underlying container and hoping to achieve its readiness eventually.\nIf this isn't working, Kubernetes will eventually back off to restart the container, and the Kubernetes resource remains non-functional.\n\n\n## Structure\n\nFirst, check that the Grafana alert rule responsible for tracking non-ready containers is in an 'okay' state.\nAs soon as one of the containers is crash looping, caused by the [crash loop](https://hub.steadybit.com/action/com.steadybit.extension_kubernetes.crash_loop_pod) attack, the Grafana alert rule should fire and escalate it to your on-call team.\n\n## Solution Sketch\n\n- [Kubernetes liveness, readiness, and startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)",
+  "templateDescription": "Verify that a Grafana alert rule alerts you when pods are not ready to accept traffic for a certain time.\n\n## Motivation\n\nKubernetes features a readiness probe to determine whether your pod is ready to accept traffic.\nIf it isn't becoming ready, Kubernetes tries to solve it by restarting the underlying container and hoping to achieve its readiness eventually.\nIf this isn't working, Kubernetes will eventually back off to restart the container, and the Kubernetes resource remains non-functional.\n\n\n## Structure\n\nFirst, check that the Grafana alert rule responsible for tracking non-ready containers is in an 'okay' state.\nAs soon as one of the containers is crash looping, caused by the [crash loop](https://hub.steadybit.com/action/com.steadybit.extension_kubernetes.crash_loop_pod) attack, the Grafana alert rule should fire and escalate it to your on-call team.\n\n## Solution sketch\n\n- [Kubernetes liveness, readiness, and startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)",
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the deployment under test is running?"
     },
     {
@@ -15,23 +15,23 @@
     },
     {
       "key": "k8sWorkloadOwner",
-      "name": "Kubernetes Workload Owner",
+      "name": "Kubernetes workload owner",
       "description": "### What is the Kubernetes workload under test?\nIt can be anything that can schedule a pod (e.g., deployment, statefulset, ...)"
     },
     {
       "key": "grafanaAlertRuleName",
-      "name": "Grafana Alert Rule Name",
-      "description": "### Which Grafana Alert Rule (identified via name) should fire due to the crash loop?"
+      "name": "Grafana alert rule name",
+      "description": "### Which Grafana alert rule (identified via name) should fire due to the crash loop?"
     },
     {
       "key": "grafanaAlertRuleTimeout",
-      "name": "Grafana Alert Rule Timeout",
-      "description": "### How long do you expect it will take until the Grafana Rule is alerting?\nWe will also use this time to crash-loop the container and await Grafana's alert.\nPlease note that, depending on your configuration, the Grafana rule may stay in a pending state for a longer time before firing (e.g., 15 minutes). If that's not your expectation, choose a smaller timeout."
+      "name": "Grafana alert rule timeout",
+      "description": "### How long do you expect it will take until the Grafana rule is alerting?\nWe will also use this time to crash-loop the container and await Grafana's alert.\nPlease note that, depending on your configuration, the Grafana rule may stay in a pending state for a longer time before firing (e.g., 15 minutes). If that's not your expectation, choose a smaller timeout."
     }
   ],
   "tags": [
-    "Crash Loop",
-    "Harden Observability",
+    "Crash loop",
+    "Harden observability",
     "Restart",
     "Grafana",
     "Kubernetes"
@@ -52,7 +52,7 @@
             ],
             "stateCheckMode": "allTheTime"
           },
-          "customLabel": "GIVEN: Alert Rule is 'normal' or 'inactive'",
+          "customLabel": "GIVEN: Alert rule is 'normal' or 'inactive'",
           "actionType": "com.steadybit.extension_grafana.alert-rule.check",
           "radius": {
             "targetType": "com.steadybit.extension_grafana.alert-rule",
@@ -143,7 +143,7 @@
             ],
             "stateCheckMode": "atLeastOnce"
           },
-          "customLabel": "THEN: Alert Rule is firing because of non-ready pods for more than [[grafanaAlertRuleTimeout]]",
+          "customLabel": "THEN: Alert rule is firing because of non-ready pods for more than [[grafanaAlertRuleTimeout]]",
           "actionType": "com.steadybit.extension_grafana.alert-rule.check",
           "radius": {
             "targetType": "com.steadybit.extension_grafana.alert-rule",

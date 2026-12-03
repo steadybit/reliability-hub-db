@@ -10,7 +10,7 @@
     },
     {
       "key": "cpuLoad",
-      "name": "CPU Load",
+      "name": "CPU load",
       "description": "### How much load do you want to put on all CPU cores?\nStress the CPU, e.g., by `100%`"
     }
   ],

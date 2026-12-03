@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the deployment under test is running?"
     },
     {
@@ -20,22 +20,22 @@
     },
     {
       "key": "databaseHostname",
-      "name": "Postgres Database Hostname",
+      "name": "Postgres database hostname",
       "description": "### What is the hostname of the Postgres database used by the Kubernetes deployment to reach the database?\nPlease note that we only block traffic from the Kubernetes deployment on that specific hostname to simulate the database unavailability."
     },
     {
       "key": "datadogMonitorName",
-      "name": "Datadog Monitor",
-      "description": "### Which Datadog Monitor should notice the latency to the Postgres database?"
+      "name": "Datadog monitor",
+      "description": "### Which Datadog monitor should notice the latency to the Postgres database?"
     },
     {
       "key": "httpLoadBalancedEndpoint",
-      "name": "HTTP Load Balanced Endpoint",
+      "name": "HTTP load balanced endpoint",
       "description": "### What is the URL of a **load-balanced HTTP endpoint** served by the Kubernetes deployment?"
     },
     {
       "key": "httpSuccessRate",
-      "name": "HTTP Success Rate",
+      "name": "HTTP success rate",
       "description": "### What is the expected success rate of HTTP requests while having latency to the Postgres database?\nFor instance `95%`\nFinding an appropriate success rate usually depends on the offered service's business criticality and retry mechanisms in place. If the service is, e.g., called by another application with an appropriate retry mechanism, the success rate may be lower compared to a user-visible endpoint."
     }
   ],
@@ -213,7 +213,7 @@
               "OK"
             ]
           },
-          "customLabel": "THEN: All Monitors stay green",
+          "customLabel": "THEN: All monitors stay green",
           "actionType": "com.steadybit.extension_datadog.monitor.status_check",
           "radius": {
             "targetType": "com.steadybit.extension_datadog.monitor",
