@@ -115,6 +115,20 @@ For the extension summary structure, see [`.claude/CLAUDE.md`](.claude/CLAUDE.md
 - When you rename or remove an ID, check whether the hub needs a redirect (`next.config.js` in
   [reliability-hub](https://github.com/steadybit/reliability-hub)).
 
+## Automated checks
+
+Pull requests run [`content_lint.py`](.github/scripts/content_lint.py), which checks sentence case (labels, tags,
+template texts, headings), tag spellings, description length, icons, IDs and release dates. It reports only what a pull
+request adds, so entries that don't follow these rules yet never block a change. Run it locally with:
+
+```shell
+python3 .github/scripts/content_lint.py --base origin/main   # what your branch adds
+python3 .github/scripts/content_lint.py                      # the whole repository
+```
+
+If it flags an external product name that the vendor writes this way, add it to `NAMES` (single words) or
+`NAME_PHRASES` (multi-word names) in the script.
+
 ## Review checklist
 
 - [ ] Tags reuse existing spellings and follow the tag rules above
