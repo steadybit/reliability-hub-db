@@ -1,5 +1,5 @@
 {
-  "lastChange": 1792483684,
+  "lastChange": 1796289299,
   "templates": [
     "/templates/appdynamics.healthrule-violates-on-pod-crash-loop/template.json",
     "/templates/aws-ec2.ec2-restart/template.json",
