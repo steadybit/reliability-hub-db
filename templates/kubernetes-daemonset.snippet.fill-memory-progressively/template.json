@@ -1,6 +1,6 @@
 {
   "id": "0197a70d-229e-7c1a-aaa9-c55ce8a392ad",
-  "templateTitle": "Fill Memory progressively of Kubernetes DaemonSet",
+  "templateTitle": "Fill memory progressively of Kubernetes DaemonSet",
   "templateDescription": "Fill up the memory of a Kubernetes DaemonSet progressively to see at which percentage it will be killed by Kubernetes.\n\n### Structure\nWe start by filling `50%` of the Kubernetes DaemonSet's memory for `30 seconds`. Next, we stepwise fill the memory to `75%`, `90%`, and `100%` - each for `30 seconds`. In between, we have small wait steps to ease analysis in external observability tools for each phase.",
   "placeholders": [
     {
@@ -16,7 +16,7 @@
     "Snippet",
     "Kubernetes"
   ],
-  "experimentName": "Fill Memory progressively of Kubernetes DaemonSet [[k8sDaemonset]]",
+  "experimentName": "Fill memory progressively of Kubernetes DaemonSet [[k8sDaemonset]]",
   "lanes": [
     {
       "steps": [

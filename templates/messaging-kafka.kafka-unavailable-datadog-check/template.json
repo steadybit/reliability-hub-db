@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the pods accessing Kafka run?"
     },
     {
@@ -20,13 +20,13 @@
     },
     {
       "key": "kafkaHostname",
-      "name": "Kafka Hostname",
+      "name": "Kafka hostname",
       "description": "### What is the hostname of the Kafka message broker used by the Kubernetes workload owner?\nPlease note that we only block traffic from the Kubernetes workload for that specific hostname to simulate Kafka unavailability."
     },
     {
       "key": "datadogMonitorName",
-      "name": "Datadog Monitor",
-      "description": "### Which Datadog Monitor should identify Kafka's downtime?"
+      "name": "Datadog monitor",
+      "description": "### Which Datadog monitor should identify Kafka's downtime?"
     }
   ],
   "tags": [

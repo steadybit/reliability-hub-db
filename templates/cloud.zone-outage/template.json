@@ -1,7 +1,7 @@
 {
   "id": "01929487-5235-76c4-80f0-0c40689d0320",
   "templateTitle": "Network outage for Kubernetes nodes in an availability zone",
-  "templateDescription": "Achieve high availability of your Kubernetes cluster via redundancy across different Availability Zones. Check what happens to your Kubernetes cluster when one of the zones is down.\n\n## Motivation\n\nCloud providers host your deployments and services across multiple locations worldwide.\nFrom a reliability standpoint, regions and availability zones are most interesting.\nWhile the former refers to separate geographic areas spread worldwide, the latter refers to an isolated location within a region.\nFor most use cases, applying deployments across availability zones is sufficient.\nGiven that failures may happen at this level quite frequently, you should verify that your applications are still working in case of an outage.\n\n## Structure\n\nWe leverage the block traffic attack to simulate a full network loss in an availability zone. While the zone outage happens, we observe changes in the Kubernetes cluster with Steadybit's built-in visibility. Once the zone outage is over, we expect that all deployments will recover again within a specified time.\n\n## Solution Sketch\n\n- [AWS Regions and Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)\n- [Azure Regions and Zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview?tabs=azure-cli)\n- [GCP Regions and Zones](https://cloud.google.com/compute/docs/regions-zones)\n- [Kubernetes liveness, readiness, and startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)",
+  "templateDescription": "Achieve high availability of your Kubernetes cluster via redundancy across different Availability Zones. Check what happens to your Kubernetes cluster when one of the zones is down.\n\n## Motivation\n\nCloud providers host your deployments and services across multiple locations worldwide.\nFrom a reliability standpoint, regions and availability zones are most interesting.\nWhile the former refers to separate geographic areas spread worldwide, the latter refers to an isolated location within a region.\nFor most use cases, applying deployments across availability zones is sufficient.\nGiven that failures may happen at this level quite frequently, you should verify that your applications are still working in case of an outage.\n\n## Structure\n\nWe leverage the block traffic attack to simulate a full network loss in an availability zone. While the zone outage happens, we observe changes in the Kubernetes cluster with Steadybit's built-in visibility. Once the zone outage is over, we expect that all deployments will recover again within a specified time.\n\n## Solution sketch\n\n- [AWS Regions and Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)\n- [Azure Regions and Zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview?tabs=azure-cli)\n- [GCP Regions and Zones](https://cloud.google.com/compute/docs/regions-zones)\n- [Kubernetes liveness, readiness, and startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)",
   "placeholders": [
     {
       "key": "availabilityZone",
@@ -10,12 +10,12 @@
     },
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster that you want to observe while simulating the zone outage?"
     },
     {
       "key": "k8sRecoveryTime",
-      "name": "Deployment's Recovery Time",
+      "name": "Deployment's recovery time",
       "description": "### How long do you expect it to take for all your deployments to be ready again after the zone outage?\nWhile zone outage takes place, we expect to see some unready deployments. After the zone outage, we can check how long it takes for the deployments to be ready again. Specify a reasonable startup time for your deployments, e.g., `200` seconds."
     }
   ],

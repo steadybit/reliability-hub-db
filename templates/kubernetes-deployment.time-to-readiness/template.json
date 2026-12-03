@@ -1,11 +1,11 @@
 {
   "id": "0363a90e-9563-494c-bd25-81da6e4c3d42",
   "templateTitle": "Reasonable recovery time in case of container failures",
-  "templateDescription": "Quick startup times are favorable in Cloud environments to enable fast recovery and improve scaling.\n\n## Motivation\nIn Cloud environments, it is accepted that a pod or container may crash - the more important principle is that it should recover quickly.\nA faster startup time is beneficial in that case as it results in a smaller Mean Time To Recover (MTTR) and reduces user-facing downtime.\nAlso, in case of request peaks, a reasonably short startup time allows scaling the deployment properly.\n\n## Structure\n\nWe simply stop a container of one of the pods to measure the time until it is marked as ready again. Therefore, before stopping the container, we ensure that the deployment is ready. If so, we stop the container and expect the number of ready pods to drop.\nWithin a reasonable time (e.g., 60 seconds), the container should start up again, and all desirable pods should be marked as ready.\n\n## Solution Sketch\n\n- [Kubernetes liveness, readiness, and startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)",
+  "templateDescription": "Quick startup times are favorable in Cloud environments to enable fast recovery and improve scaling.\n\n## Motivation\nIn Cloud environments, it is accepted that a pod or container may crash - the more important principle is that it should recover quickly.\nA faster startup time is beneficial in that case as it results in a smaller mean time to recover (MTTR) and reduces user-facing downtime.\nAlso, in case of request peaks, a reasonably short startup time allows scaling the deployment properly.\n\n## Structure\n\nWe simply stop a container of one of the pods to measure the time until it is marked as ready again. Therefore, before stopping the container, we ensure that the deployment is ready. If so, we stop the container and expect the number of ready pods to drop.\nWithin a reasonable time (e.g., 60 seconds), the container should start up again, and all desirable pods should be marked as ready.\n\n## Solution sketch\n\n- [Kubernetes liveness, readiness, and startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)",
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the pod under test is running?"
     },
     {
@@ -20,12 +20,12 @@
     },
     {
       "key": "k8sContainerName",
-      "name": "Container Name of Kubernetes Deployment",
+      "name": "Container name of Kubernetes Deployment",
       "description": "### What is the container's name, running in the Kubernetes Deployment, that should be stopped?"
     },
     {
       "key": "k8sRecoveryTime",
-      "name": "Deployment's Recovery Time",
+      "name": "Deployment's recovery time",
       "description": "### How long do you expect it to take until a newly started pod is ready again?"
     }
   ],
@@ -108,7 +108,7 @@
             "duration": "20s",
             "podCountCheckMode": "podCountLessThanDesiredCount"
           },
-          "customLabel": "THEN: Ready Pod Count decreases",
+          "customLabel": "THEN: Ready Pod count decreases",
           "actionType": "com.steadybit.extension_kubernetes.pod_count_check",
           "radius": {
             "targetType": "com.steadybit.extension_kubernetes.kubernetes-deployment",

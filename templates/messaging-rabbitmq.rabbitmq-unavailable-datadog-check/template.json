@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the deployment connecting to RabbitMQ runs?"
     },
     {
@@ -20,13 +20,13 @@
     },
     {
       "key": "rabbitMQHostname",
-      "name": "RabbitMQ Hostname",
+      "name": "RabbitMQ hostname",
       "description": "### What is the hostname of the RabbitMQ used by the Kubernetes deployment?\nPlease note that we only block traffic from the Kubernetes deployment for that specific hostname to simulate RabbitMQ unavailability."
     },
     {
       "key": "datadogMonitorName",
-      "name": "Datadog Monitor",
-      "description": "### Which Datadog Monitor should identify the unavailability of RabbitMQ?"
+      "name": "Datadog monitor",
+      "description": "### Which Datadog monitor should identify the unavailability of RabbitMQ?"
     }
   ],
   "tags": [

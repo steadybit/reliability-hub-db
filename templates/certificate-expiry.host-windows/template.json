@@ -1,16 +1,16 @@
 {
   "id": "01989d97-8f6b-7d2b-8ea2-98c3fc9eb7ec",
-  "templateTitle": "Certificate TLS/SSL expiry for Windows Hosts",
+  "templateTitle": "Certificate TLS/SSL expiry for Windows hosts",
   "templateDescription": "Turn time forward and check whether your TLS/SSL certificates are valid.\n\n## Motivation\n\nNoticing the TLS/SSL certification expiry too late is one problem you can easily avoid by frequently checking your expiry dates. While observability tools already handle this job nicely, you can't know whether they are working in your environment.\nWith this experiment, you can turn the time forward to check whether your HTTPS endpoint works at a given date in the future. Additionally, you can configure one of the [observability integrations](https://hub.steadybit.com/extensions?tags=Observability) to validate your observability tool's alerting.\n\n## Structure\nFirst, we validate that the given HTTPS endpoint is working today. Next, we will travel with the Windows host in time to validate that the HTTPS endpoint continues to work on a given date. If the TLS/SSL certificate has already expired at that date, the HTTP check will throw failures.\n\n## Warning\nPlease be aware that we will manipulate the time for a given Windows host. Applications running at that Windows host may struggle to deal with the change in the clock correctly, and you may experience other side effects.",
   "placeholders": [
     {
       "key": "httpEndpoint",
-      "name": "Secured HTTP Endpoint",
+      "name": "Secured HTTP endpoint",
       "description": "### What is the secured HTTP endpoint URL that should still work in the future?\nThe HTTP endpoint should be secured with an SSL certificate to validate the certificate expiry.\nWe will perform requests before and while changing a host's time to validate that this endpoint works fine today and in the future and that the SSL certificate hasn't expired."
     },
     {
       "key": "hostname",
-      "name": "Windows Host Providing HTTP Endpoint",
+      "name": "Windows host providing HTTP endpoint",
       "description": "### What is the hostname of the Windows host providing the secured HTTP endpoint?"
     },
     {
@@ -25,7 +25,7 @@
     "Windows",
     "Certificate Expiry"
   ],
-  "experimentName": "TLS/SSL Certificate doesn't expire within next [[expiration]] for [[hostname]]",
+  "experimentName": "TLS/SSL certificate doesn't expire within next [[expiration]] for [[hostname]]",
   "hypothesis": "When a host's time is +[[expiration]], the secured HTTP endpoint still works and no certificates are expired.",
   "lanes": [
     {

@@ -1,11 +1,11 @@
 {
   "id": "01977e2f-05bd-7dd2-96d0-e9ec81191e26",
   "templateTitle": "Splunk platform alerts when a Kubernetes pod is in crash loop",
-  "templateDescription": "Verify that Splunk platform is firing an alert when pods are not ready to accept traffic for a certain time.\n\n## Motivation\n\nKubernetes features a readiness probe to determine whether your pod is ready to accept traffic.\nIf it isn't becoming ready, Kubernetes tries to solve it by restarting the underlying container and hoping to achieve its readiness eventually.\nIf this isn't working, Kubernetes will eventually back off to restart the container, and the Kubernetes resource remains non-functional.\n\n\n## Structure\n\nFirst, check that the Splunk platform alert responsible for tracking non-ready containers is not in a firing state.\nAs soon as one of the containers is crash looping, caused by the [crash loop](https://hub.steadybit.com/action/com.steadybit.extension_kubernetes.crash_loop_pod) attack, the Splunk platform alert should fire and escalate it to your on-call team.\n\n## Solution Sketch\n\n- [Kubernetes liveness, readiness, and startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)",
+  "templateDescription": "Verify that Splunk platform is firing an alert when pods are not ready to accept traffic for a certain time.\n\n## Motivation\n\nKubernetes features a readiness probe to determine whether your pod is ready to accept traffic.\nIf it isn't becoming ready, Kubernetes tries to solve it by restarting the underlying container and hoping to achieve its readiness eventually.\nIf this isn't working, Kubernetes will eventually back off to restart the container, and the Kubernetes resource remains non-functional.\n\n\n## Structure\n\nFirst, check that the Splunk platform alert responsible for tracking non-ready containers is not in a firing state.\nAs soon as one of the containers is crash looping, caused by the [crash loop](https://hub.steadybit.com/action/com.steadybit.extension_kubernetes.crash_loop_pod) attack, the Splunk platform alert should fire and escalate it to your on-call team.\n\n## Solution sketch\n\n- [Kubernetes liveness, readiness, and startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)",
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the deployment under test is running?"
     },
     {
@@ -15,12 +15,12 @@
     },
     {
       "key": "k8sWorkloadOwner",
-      "name": "Kubernetes Workload Owner",
+      "name": "Kubernetes workload owner",
       "description": "### What is the Kubernetes workload under test?\nIt can be anything that can schedule a pod (e.g., deployment, statefulset, ...)"
     },
     {
       "key": "splunkPlatformAlert",
-      "name": "Splunk Platform Alert",
+      "name": "Splunk Platform alert",
       "description": "### Which Splunk Platform alert should fire because of the crash loop?"
     }
   ],

@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster in which the deployment under test runs?"
     },
     {
@@ -20,17 +20,17 @@
     },
     {
       "key": "k8sProbeLiveness",
-      "name": "Kubernetes Deployment Liveness Probe",
+      "name": "Kubernetes Deployment liveness probe",
       "description": "### What is the HTTP URL used as a liveness probe in the Kubernetes deployment under test?\nPlease note that you can also specify cluster-local URLs like `<service>.<namespace>.svc.cluster.local`."
     },
     {
       "key": "k8sProbeReadiness",
-      "name": "Kubernetes Deployment Readiness Probe",
+      "name": "Kubernetes Deployment readiness probe",
       "description": "### What is the HTTP URL used as a liveness probe in the Kubernetes deployment under test?\nPlease note that you can also specify cluster-local URLs like `<service>.<namespace>.svc.cluster.local`."
     },
     {
       "key": "downstreamServiceHostname",
-      "name": "Downstream Service Hostname",
+      "name": "Downstream service hostname",
       "description": "### What is the hostname of the downstream service that you want to simulate being unavailable?\nPlease note that you can also specify cluster-local URLs like `<service>.<namespace>.svc.cluster.local`."
     }
   ],
@@ -41,7 +41,7 @@
     "Recoverability",
     "Kubernetes"
   ],
-  "experimentName": "Validate Liveness and Readiness Probes",
+  "experimentName": "Validate liveness and readiness probes",
   "lanes": [
     {
       "steps": [

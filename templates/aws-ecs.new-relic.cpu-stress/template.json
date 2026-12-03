@@ -5,18 +5,18 @@
   "placeholders": [
     {
       "key": "ecsClusterName",
-      "name": "ECS Cluster Name",
+      "name": "ECS cluster name",
       "description": "### What is the name of the ECS cluster where you want to inject a fault?"
     },
     {
       "key": "ecsServiceName",
-      "name": "ECS Service Name",
+      "name": "ECS service name",
       "description": "### What is the name of the ECS service that you want to cause a CPU spike?"
     },
     {
       "key": "newRelicAccountId",
-      "name": "New Relic Account Id",
-      "description": "### What is the New Relic Account Id in which you expect an incident?"
+      "name": "New Relic account ID",
+      "description": "### What is the New Relic account ID in which you expect an incident?"
     }
   ],
   "tags": [
@@ -81,7 +81,7 @@
             "workers": 0,
             "cpuLoad": 100
           },
-          "customLabel": "WHEN: Stressing CPU of an ECS Task",
+          "customLabel": "WHEN: Stressing CPU of an ECS task",
           "actionType": "com.steadybit.extension_aws.ecs-task.stress_cpu",
           "radius": {
             "targetType": "com.steadybit.extension_aws.ecs-task",

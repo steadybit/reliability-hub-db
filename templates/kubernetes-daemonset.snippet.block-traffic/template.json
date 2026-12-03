@@ -1,6 +1,6 @@
 {
   "id": "0363a90e-9563-494c-bd25-81da6e4c3d32",
-  "templateTitle": "Block Traffic of Kubernetes DaemonSet",
+  "templateTitle": "Block traffic of Kubernetes DaemonSet",
   "templateDescription": "Learn how easy you can block traffic of an entire Kubernetes DaemonSet.",
   "placeholders": [
     {
@@ -16,7 +16,7 @@
     "Block Traffic",
     "Kubernetes"
   ],
-  "experimentName": "Block Traffic of Kubernetes DaemonSet [[k8sDaemonSet]]",
+  "experimentName": "Block traffic of Kubernetes DaemonSet [[k8sDaemonSet]]",
   "lanes": [
     {
       "steps": [

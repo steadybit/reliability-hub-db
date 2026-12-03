@@ -1,6 +1,6 @@
 {
   "id": "0197a70a-ebca-715a-99dc-f75bd1c8b281",
-  "templateTitle": "Fill Memory progressively of Kubernetes StatefulSet",
+  "templateTitle": "Fill memory progressively of Kubernetes StatefulSet",
   "templateDescription": "Fill up the memory of a Kubernetes StatefulSet progressively to see at which percentage it will be killed by Kubernetes.\n\n### Structure\nWe start by filling `50%` of the Kubernetes StatefulSet's memory for `30 seconds`. Next, we stepwise fill the memory to `75%`, `90%`, and `100%` - each for `30 seconds`. In between, we have small wait steps to ease analysis in external observability tools for each phase.",
   "placeholders": [
     {
@@ -16,7 +16,7 @@
     "StatefulSet",
     "Kubernetes"
   ],
-  "experimentName": "Fill Memory progressively of Kubernetes StatefulSet [[k8sStatefulset]]",
+  "experimentName": "Fill memory progressively of Kubernetes StatefulSet [[k8sStatefulset]]",
   "lanes": [
     {
       "steps": [

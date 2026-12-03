@@ -1,6 +1,6 @@
 {
   "id": "0197a6ff-fc03-71c4-b6ac-c04942bda46a",
-  "templateTitle": "Fill Memory progressively of Kubernetes Deployment",
+  "templateTitle": "Fill memory progressively of Kubernetes Deployment",
   "templateDescription": "Fill up the memory of a Kubernetes Deployment progressively to see at which percentage it will be killed by Kubernetes.\n\n### Structure\nWe start by filling `50%` of the Kubernetes Deployment's memory for `30 seconds`. Next, we stepwise fill the memory to `75%`, `90%`, and `100%` - each for `30 seconds`. In between, we have small wait steps to ease analysis in external observability tools for each phase.",
   "placeholders": [
     {
@@ -16,7 +16,7 @@
     "Snippet",
     "Kubernetes"
   ],
-  "experimentName": "Fill Memory progressively of Kubernetes Deployment [[k8sDeployment]]",
+  "experimentName": "Fill memory progressively of Kubernetes Deployment [[k8sDeployment]]",
   "lanes": [
     {
       "steps": [

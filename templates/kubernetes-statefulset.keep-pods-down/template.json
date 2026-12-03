@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "k8sClusterName",
-      "name": "Kubernetes Cluster Name",
+      "name": "Kubernetes cluster name",
       "description": "### What is the Kubernetes cluster of the StatefulSet?"
     },
     {
@@ -20,7 +20,7 @@
     },
     {
       "key": "k8sPodDownDuration",
-      "name": "Duration Pods Down",
+      "name": "Duration Pods down",
       "description": "### How long should we keep the pods down?\nSpecify how long you want to keep the pods down, e.g., 3 minutes."
     }
   ],

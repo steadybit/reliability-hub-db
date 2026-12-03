@@ -5,7 +5,7 @@
   "placeholders": [
     {
       "key": "KafkaTopic",
-      "name": "Kafka Topic",
+      "name": "Kafka topic",
       "description": "### For which topic should we elect a new leader? \n We will elect a new leader for partition `0`, but you can change the partition in the experiment."
     },
     {
@@ -72,7 +72,7 @@
           "parameters": {
             "partitions": ["0"]
           },
-          "customLabel": "THEN: Electing New Partition Leader",
+          "customLabel": "THEN: Electing new partition leader",
           "actionType": "com.steadybit.extension_kafka.topic.elect-new-leader",
           "radius": {
             "targetType": "com.steadybit.extension_kafka.topic",
@@ -170,7 +170,7 @@
             "acceptableLag": 10,
             "topic": "steadybit-demo"
           },
-          "customLabel": "THEN: Check Topic Lag",
+          "customLabel": "THEN: Check topic lag",
           "actionType": "com.steadybit.extension_kafka.consumer.check-lag",
           "radius": {
             "targetType": "com.steadybit.extension_kafka.consumer",
