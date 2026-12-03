@@ -30,8 +30,8 @@
     }
   ],
   "tags": [
-    "Crash Loop",
-    "Harden Observability",
+    "Crash loop",
+    "Harden observability",
     "Restart",
     "Splunk",
     "Kubernetes"

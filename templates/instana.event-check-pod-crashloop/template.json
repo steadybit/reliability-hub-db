@@ -25,9 +25,9 @@
     }
   ],
   "tags": [
-    "Crash Loop",
+    "Crash loop",
     "Instana",
-    "Harden Observability",
+    "Harden observability",
     "Kubernetes"
   ],
   "experimentName": "Instana should detect a crash looping of [[k8sWorkloadOwner]] as incident",

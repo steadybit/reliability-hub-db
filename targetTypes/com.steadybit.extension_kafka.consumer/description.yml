@@ -9,4 +9,4 @@ extension: com.steadybit.extension_kafka
 releaseDate: '2024-11-18'
 tags:
   - Kafka
-  - Message Queue
+  - Message queue

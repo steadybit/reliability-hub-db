@@ -35,8 +35,8 @@
     }
   ],
   "tags": [
-    "Shopping Demo Quick Start",
-    "Block Traffic",
+    "Shopping Demo quick start",
+    "Block traffic",
     "Kubernetes"
   ],
   "experimentName": "Unavailable downstream deployment of [[k8sDeployment]] doesn't result in user-visible errors",

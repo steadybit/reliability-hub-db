@@ -13,7 +13,7 @@
     "DaemonSet",
     "Snippet",
     "Starter",
-    "Block Traffic",
+    "Block traffic",
     "Kubernetes"
   ],
   "experimentName": "Block traffic of Kubernetes DaemonSet [[k8sDaemonSet]]",

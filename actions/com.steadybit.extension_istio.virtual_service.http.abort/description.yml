@@ -15,7 +15,7 @@ targetType: com.steadybit.extension_istio.virtual_service
 extension: com.steadybit.extension_istio
 tags:
   - Istio
-  - Service Mesh
+  - Service mesh
   - Kubernetes
   - Network
   - HTTP

@@ -7,6 +7,6 @@ targetTypes:
   - com.steadybit.extension_kubernetes.kubernetes-deployment
 tags:
   - Kubernetes
-  - Explicit Versioning
+  - Explicit versioning
 extension: com.steadybit.extension_kubernetes
 releaseDate: '2024-02-01'

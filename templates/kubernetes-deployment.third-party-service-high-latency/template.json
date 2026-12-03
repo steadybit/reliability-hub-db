@@ -41,7 +41,7 @@
   ],
   "tags": [
     "Third-party",
-    "Downstream Service",
+    "Downstream service",
     "Recoverability"
   ],
   "experimentName": "[[k8sDeployment]] survives high latency of third-party service [[thirdPartyServiceName]]",

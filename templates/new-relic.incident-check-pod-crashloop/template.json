@@ -35,9 +35,9 @@
     }
   ],
   "tags": [
-    "Crash Loop",
+    "Crash loop",
     "New Relic",
-    "Harden Observability",
+    "Harden observability",
     "Kubernetes"
   ],
   "experimentName": "New Relic should detect a crash looping of [[k8sWorkloadOwner]] as problem",

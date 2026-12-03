@@ -9,5 +9,5 @@ targetType: com.steadybit.extension_rabbitmq.exchange
 extension: com.steadybit.extension_rabbitmq
 releaseDate: '2026-08-12'
 tags:
-  - Message Queue
+  - Message queue
   - RabbitMQ

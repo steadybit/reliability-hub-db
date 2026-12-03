@@ -15,7 +15,7 @@ extension: com.steadybit.extension_istio
 
 tags:
   - Istio
-  - Service Mesh
+  - Service mesh
   - Kubernetes
   - Azure AKS
   - AWS EKS

@@ -13,7 +13,7 @@
     "StatefulSet",
     "Snippet",
     "Starter",
-    "Block Traffic",
+    "Block traffic",
     "Kubernetes"
   ],
   "experimentName": "Block traffic of Kubernetes StatefulSet [[k8sStatefulSet]]",

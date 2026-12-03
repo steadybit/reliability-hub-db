@@ -19,5 +19,5 @@ changelog: https://github.com/steadybit/extension-redis/blob/main/CHANGELOG.md
 releaseDate: '2025-02-25'
 tags:
   - Redis
-  - Data Store
+  - Data store
   - Cache

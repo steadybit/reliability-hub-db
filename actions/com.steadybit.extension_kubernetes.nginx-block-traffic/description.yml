@@ -11,7 +11,7 @@ targetType: com.steadybit.extension_kubernetes.kubernetes-nginx-ingress
 extension: com.steadybit.extension_kubernetes
 tags:
   - Kubernetes
-  - Block Traffic
+  - Block traffic
   - Ingress
   - Network
   - NGINX

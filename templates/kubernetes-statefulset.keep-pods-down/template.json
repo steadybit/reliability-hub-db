@@ -25,7 +25,7 @@
     }
   ],
   "tags": [
-    "Downstream Service",
+    "Downstream service",
     "StatefulSet",
     "Kubernetes"
   ],

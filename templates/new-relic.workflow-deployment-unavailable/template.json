@@ -29,7 +29,7 @@
       "description": "### Which New Relic workload do you expect to be disrupted?"
     }
   ],
-  "tags": ["New Relic", "Harden Observability", "Kubernetes"],
+  "tags": ["New Relic", "Harden observability", "Kubernetes"],
   "experimentName": "New Relic should detect a disrupted workflow when [[k8sWorkloadOwner]] is unavailable",
   "hypothesis": "Whenever all pods of [[k8sWorkloadOwner]] can't be reached, the New Relic workload [[newRelicWorkloadName]] is disrupted.",
   "lanes": [

@@ -11,6 +11,6 @@ tags:
   - Kubernetes
   - Readiness
   - Liveness
-  - Load Balancing
+  - Load balancing
 extension: com.steadybit.extension_kubernetes
 releaseDate: '2024-02-01'

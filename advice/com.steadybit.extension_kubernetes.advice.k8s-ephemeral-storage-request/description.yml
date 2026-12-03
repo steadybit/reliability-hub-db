@@ -10,6 +10,6 @@ targetTypes:
 tags:
   - Kubernetes
   - Requests
-  - Ephemeral Storage
+  - Ephemeral storage
 extension: com.steadybit.extension_kubernetes
 releaseDate: '2024-02-01'

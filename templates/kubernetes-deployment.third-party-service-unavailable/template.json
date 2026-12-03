@@ -41,7 +41,7 @@
   ],
   "tags": [
     "Third-party",
-    "Downstream Service",
+    "Downstream service",
     "Recoverability"
   ],
   "experimentName": "[[k8sDeployment]] survives unavailability of third-party service [[thirdPartyServiceName]]",

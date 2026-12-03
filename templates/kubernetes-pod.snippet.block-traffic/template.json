@@ -21,7 +21,7 @@
     "Snippet",
     "Starter",
     "StatefulSet",
-    "Block Traffic",
+    "Block traffic",
     "Kubernetes"
   ],
   "experimentName": "Block traffic of Kubernetes Pod of [[k8sWorkloadOwner]]",

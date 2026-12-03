@@ -23,7 +23,7 @@
     "Host",
     "VM",
     "Windows",
-    "Certificate Expiry"
+    "Certificate expiry"
   ],
   "experimentName": "TLS/SSL certificate doesn't expire within next [[expiration]] for [[hostname]]",
   "hypothesis": "When a host's time is +[[expiration]], the secured HTTP endpoint still works and no certificates are expired.",

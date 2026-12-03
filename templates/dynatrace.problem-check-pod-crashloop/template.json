@@ -25,9 +25,9 @@
     }
   ],
   "tags": [
-    "Crash Loop",
+    "Crash loop",
     "Dynatrace",
-    "Harden Observability",
+    "Harden observability",
     "Kubernetes"
   ],
   "experimentName": "Dynatrace should detect a crash looping of [[k8sWorkloadOwner]] as problem",
