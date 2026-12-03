@@ -346,6 +346,29 @@ def check_tag_spellings(tree: Tree, res: Result):
 
 CHECKS = [check_entries, check_templates, check_tag_spellings]
 
+# The platform reads index.json and re-downloads these directories only when lastChange is newer than its last sync.
+SYNCED = ("templates", "actions", "extensions", "advice")
+
+
+def check_last_change(head: Tree, base_ref: str, res: Result):
+    """Content the platform syncs changed, but index.json's lastChange did not move forward."""
+    changed = subprocess.run(["git", "diff", "--name-only", base_ref, "--", *SYNCED],
+                             capture_output=True, text=True, check=True).stdout.split()
+    if not changed:
+        return
+
+    def last_change(text: str | None) -> int:
+        try:
+            return int(json.loads(text or "{}").get("lastChange") or 0)
+        except (json.JSONDecodeError, ValueError):
+            return 0
+
+    if last_change(head.read("index.json")) <= last_change(Tree(base_ref).read("index.json")):
+        res.add("last-change", "index.json",
+                f"{len(changed)} file(s) under {', '.join(SYNCED)} changed, but lastChange did not increase, so "
+                f"platforms won't re-sync them. Set it to the current time: "
+                f"jq --argjson ts \"$(date +%s)\" '.lastChange = $ts' index.json > index.tmp && mv index.tmp index.json")
+
 
 def run(tree: Tree) -> Result:
     res = Result()
@@ -361,12 +384,15 @@ def main() -> int:
     ap.add_argument("--check", action="append", help="only report these checks (e.g. sentence-case)")
     args = ap.parse_args()
 
-    findings = run(Tree()).findings
+    head = Tree()
+    findings = run(head).findings
     if args.base:
         known = {f.key() for f in run(Tree(args.base)).findings}
         before = len(findings)
         findings = [f for f in findings if f.key() not in known]
         print(f"comparing against {args.base}: {before - len(findings)} pre-existing finding(s) ignored\n")
+        check_last_change(head, args.base, (lc := Result()))
+        findings += lc.findings
     if args.check:
         findings = [f for f in findings if f.check in args.check]
 

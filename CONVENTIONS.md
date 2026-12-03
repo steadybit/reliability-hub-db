@@ -118,7 +118,8 @@ For the extension summary structure, see [`.claude/CLAUDE.md`](.claude/CLAUDE.md
 ## Automated checks
 
 Pull requests run [`content_lint.py`](.github/scripts/content_lint.py), which checks sentence case (labels, tags,
-template texts, headings), tag spellings, description length, icons, IDs and release dates. It reports only what a pull
+template texts, headings), tag spellings, description length, icons, IDs and release dates, and that `lastChange` in
+`index.json` moves forward when synced content changes (platforms only re-sync when it does). It reports only what a pull
 request adds, so entries that don't follow these rules yet never block a change. Run it locally with:
 
 ```shell
