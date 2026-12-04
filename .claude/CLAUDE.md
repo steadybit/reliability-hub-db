@@ -151,7 +151,8 @@ Follow [`CONVENTIONS.md`](../CONVENTIONS.md) for tags, labels, descriptions, sum
   their provider (`AWS Lambda`), and tag the protocol an action works on (`HTTP`, `Network`)
 - **Descriptions**: one sentence, at most 150 characters; details go into `summary.mdx`
 - **Capitalization**: sentence case everywhere (labels, tags, template titles, step labels, placeholders); vendor
-  names keep their spelling, and so do Kubernetes API kinds (`Pod`, `Deployment`, `DaemonSet`)
+  names keep their spelling, and so do words with a capital inside (`DaemonSet`); resources are ordinary words
+  (`Kubernetes pod`, `ECS service`)
 - **Labels**: match the extension's code
 - **Icons**: no fixed `width`/`height`, `currentColor` for fill/stroke, the same icon across extension, target type and actions
 - **IDs** use reverse domain notation and match the directory name; **`releaseDate`** is a quoted ISO date (`'YYYY-MM-DD'`)
