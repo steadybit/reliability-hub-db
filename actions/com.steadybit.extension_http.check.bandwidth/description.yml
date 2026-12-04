@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_http.check.bandwidth
-label: HTTP Bandwidth
+label: HTTP bandwidth
 description: Measures download bandwidth from an HTTP endpoint and validates against thresholds
 icon: |
   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">

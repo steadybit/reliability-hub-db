@@ -8,7 +8,7 @@ This check continuously sends parallel HTTP GET requests to the specified URL an
 
 It is intended to detect significant bandwidth changes, not to provide precise throughput numbers. For accurate bandwidth measurements, use a dedicated performance testing tool.
 
-# Use Cases
+# Use cases
 
  - Verify that your HTTP endpoints provide sufficient download bandwidth during chaos experiments
  - Detect bandwidth degradation caused by network attacks or infrastructure issues
@@ -20,18 +20,18 @@ It is intended to detect significant bandwidth changes, not to provide precise t
 |-------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | Duration                      | In which timeframe should the bandwidth be measured?                                                                                                       | 10s     |
 | Target URL                    | The URL to download from for bandwidth measurement.                                                                                                        |         |
-| HTTP Headers                  | (optional) The HTTP Headers.                                                                                                                               |         |
-| Concurrent Requests           | Number of parallel requests to execute simultaneously. More concurrent requests generate more traffic to saturate the available bandwidth. (min 1, max 50) | 5       |
-| Required Success Rate         | Percentage of measurement windows that must be within the bandwidth thresholds. Evaluated at the end of the duration.                                      | 100     |
-| Minimum Bandwidth             | (optional) Minimum expected download bandwidth. Leave empty to skip.                                                                                       |         |
-| Maximum Bandwidth             | (optional) Maximum expected download bandwidth. Leave empty to skip.                                                                                       |         |
-| Keep-Alive | (optional) Reuse connections between requests (HTTP keep-alive). If disabled, every request opens a new connection. | false |
-| Follow Redirects              | Whether HTTP redirects should be followed.                                                                                                                 |         |
-| Connection Timeout            | Connection timeout for a single call. Should be between 1 and 10 seconds.                                                                                  | 5s      |
-| Read Timeout                  | Read timeout for a single call. Should be between 1 and 10 seconds.                                                                                        | 5s      |
-| Skip Certificate Verification | (optional) Whether TLS certificate verification should be skipped.                                                                                         | false   |
+| HTTP headers                  | (optional) The HTTP Headers.                                                                                                                               |         |
+| Concurrent requests           | Number of parallel requests to execute simultaneously. More concurrent requests generate more traffic to saturate the available bandwidth. (min 1, max 50) | 5       |
+| Required success rate         | Percentage of measurement windows that must be within the bandwidth thresholds. Evaluated at the end of the duration.                                      | 100     |
+| Minimum bandwidth             | (optional) Minimum expected download bandwidth. Leave empty to skip.                                                                                       |         |
+| Maximum bandwidth             | (optional) Maximum expected download bandwidth. Leave empty to skip.                                                                                       |         |
+| Keep-alive | (optional) Reuse connections between requests (HTTP keep-alive). If disabled, every request opens a new connection. | false |
+| Follow redirects              | Whether HTTP redirects should be followed.                                                                                                                 |         |
+| Connection timeout            | Connection timeout for a single call. Should be between 1 and 10 seconds.                                                                                  | 5s      |
+| Read timeout                  | Read timeout for a single call. Should be between 1 and 10 seconds.                                                                                        | 5s      |
+| Skip certificate verification | (optional) Whether TLS certificate verification should be skipped.                                                                                         | false   |
 
-# Keep-Alive
+# Keep-alive
 
 When **Keep-Alive** is enabled, connections are reused between requests: DNS lookup, TCP connect and TLS handshake only happen when a new connection is opened, so connection-level faults (e.g. delayed connects or failing TLS handshakes) only affect requests that open a new connection. Leave it disabled to include connection setup in every request.
 
