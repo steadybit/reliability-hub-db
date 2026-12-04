@@ -1,11 +1,11 @@
 {
   "id": "0363a90e-9563-494c-bd25-81da6e4c3d41",
-  "templateTitle": "Stress memory of Kubernetes Deployment",
+  "templateTitle": "Stress memory of Kubernetes deployment",
   "templateDescription": "Learn how easy you can stress memory of an entire Kubernetes deployment.",
   "placeholders": [
     {
       "key": "k8sDeployment",
-      "name": "Kubernetes Deployment",
+      "name": "Kubernetes deployment",
       "description": "### What is the Kubernetes deployment under test?"
     },
     {
@@ -21,7 +21,7 @@
     "Starter",
     "Kubernetes"
   ],
-  "experimentName": "Stress memory of Kubernetes Deployment [[k8sDeployment]]",
+  "experimentName": "Stress memory of Kubernetes deployment [[k8sDeployment]]",
   "lanes": [
     {
       "steps": [
@@ -33,7 +33,7 @@
             "failOnOomKill": false,
             "percentage": "[[memoryLoad]]"
           },
-          "customLabel": "Stress memory of Kubernetes Deployment [[k8sDeployment]]",
+          "customLabel": "Stress memory of Kubernetes deployment [[k8sDeployment]]",
           "actionType": "com.steadybit.extension_container.stress_mem",
           "radius": {
             "targetType": "com.steadybit.extension_container.container",

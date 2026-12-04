@@ -1,6 +1,6 @@
 {
   "id": "01942b60-803f-714e-95f9-f357a7cfbe36",
-  "templateTitle": "Keep Deployment's pods down",
+  "templateTitle": "Keep deployment's pods down",
   "templateDescription": "Check what happens when all pods of a Kubernetes deployment aren't coming up again. \n## Motivation\nTypically, Kubernetes tries to keep as many pods running as desired for a Kubernetes deployment. However, some circumstances may prevent Kubernetes from achieving this, like missing resources in the cluster, problems with the deployment's probes, or a CrashLoopBackOff.\nYou should validate what happens to your upstream services that are using the given deployment as a downstream service.\n\n## Structure\nTo keep the pods down for a given deployment, we first kill all the pods in the deployment. Simultaneously, we will scale down the Kubernetes deployment to 0 to simulate that these pods can't be scheduled again.\nAt the of the experiment, we automatically roll back the deployment's scale to the initial value.",
   "placeholders": [
     {
@@ -10,17 +10,17 @@
     },
     {
       "key": "k8sNamespace",
-      "name": "Kubernetes Namespace",
+      "name": "Kubernetes namespace",
       "description": "### What is the Kubernetes namespace of the deployment?"
     },
     {
       "key": "k8sDeployment",
-      "name": "Kubernetes Deployment",
+      "name": "Kubernetes deployment",
       "description": "### What is the name of the Kubernetes deployment whose pods you want to keep down?"
     },
     {
       "key": "k8sPodDownDuration",
-      "name": "Duration Pods down",
+      "name": "Duration pods down",
       "description": "### How long should we keep the pods down?\nSpecify how long you want to keep the pods down, e.g., 3 minutes."
     }
   ],

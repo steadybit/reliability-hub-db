@@ -31,7 +31,7 @@
     "AWS"
   ],
   "experimentName": "ECS up-scaling of [[ecsServiceName]]",
-  "hypothesis": "When scaling up the ECS Service [[ecsServiceName]], the tasks are up and running within [[ecsServiceStartupTime]].",
+  "hypothesis": "When scaling up the ECS service [[ecsServiceName]], the tasks are up and running within [[ecsServiceStartupTime]].",
   "lanes": [
     {
       "steps": [

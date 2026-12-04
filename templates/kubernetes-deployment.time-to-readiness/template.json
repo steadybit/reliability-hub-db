@@ -10,18 +10,18 @@
     },
     {
       "key": "k8sNamespace",
-      "name": "Kubernetes Namespace",
+      "name": "Kubernetes namespace",
       "description": "### What is the Kubernetes namespace in which the pod under test is running?"
     },
     {
       "key": "k8sDeployment",
-      "name": "Kubernetes Deployment",
+      "name": "Kubernetes deployment",
       "description": "### What is the Kubernetes deployment under test?"
     },
     {
       "key": "k8sContainerName",
-      "name": "Container name of Kubernetes Deployment",
-      "description": "### What is the container's name, running in the Kubernetes Deployment, that should be stopped?"
+      "name": "Container name of Kubernetes deployment",
+      "description": "### What is the container's name, running in the Kubernetes deployment, that should be stopped?"
     },
     {
       "key": "k8sRecoveryTime",
@@ -108,7 +108,7 @@
             "duration": "20s",
             "podCountCheckMode": "podCountLessThanDesiredCount"
           },
-          "customLabel": "THEN: Ready Pod count decreases",
+          "customLabel": "THEN: Ready pod count decreases",
           "actionType": "com.steadybit.extension_kubernetes.pod_count_check",
           "radius": {
             "targetType": "com.steadybit.extension_kubernetes.kubernetes-deployment",
