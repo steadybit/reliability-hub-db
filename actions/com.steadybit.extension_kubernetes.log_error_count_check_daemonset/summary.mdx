@@ -4,7 +4,7 @@ The *DaemonSet Error Log Count* check counts the error log lines of a DaemonSet'
 
 Only the counts are reported to Steadybit. The log lines themselves never leave the cluster.
 
-# Use Cases
+# Use cases
 
 * Watch whether an attack makes a service log errors, even when it keeps responding
 * Fail an experiment when a daemonset logs more errors than an acceptable maximum
@@ -30,7 +30,7 @@ Only the counts are reported to Steadybit. The log lines themselves never leave 
 
 # Details
 
-The extension follows the logs of each running container of the daemonset's pods with one live stream (like `kubectl logs -f`) and counts the matching lines. Every 2 seconds the error and line counts per pod are reported as metrics and shown in the *Kubernetes Error Log Count* chart, with a selector to switch between pods. Points turn red once the max error count is exceeded. Containers that restart during the step are counted across restarts, and native sidecars are included.
+The extension follows the logs of each running container of the DaemonSet's pods with one live stream (like `kubectl logs -f`) and counts the matching lines. Every 2 seconds the error and line counts per pod are reported as metrics and shown in the *Kubernetes error log count* chart, with a selector to switch between pods. Points turn red once the max error count is exceeded. Containers that restart during the step are counted across restarts, and native sidecars are included.
 
 To protect the Kubernetes API server and the extension, three limits apply. Cluster operators can change them in the Helm chart:
 

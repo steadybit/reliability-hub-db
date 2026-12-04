@@ -2,7 +2,7 @@
 
 This attack triggers a restart of an Argo Rollout by patching the `spec.restartAt` field with the current timestamp. This causes the Argo Rollouts controller to perform a rolling restart of all pods managed by the rollout, similar to how `kubectl argo rollouts restart` works.
 
-# Use Cases
+# Use cases
 
  - Check that a service remains available during an Argo Rollout restart, e.g., with the help of rolling updates or canary strategies.
  - Verify how upstream services behave during a restart of downstream services managed by Argo Rollouts.

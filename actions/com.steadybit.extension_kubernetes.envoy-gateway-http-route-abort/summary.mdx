@@ -1,6 +1,6 @@
 # Introduction
 
-The *Envoy Abort Traffic* attack aborts a configurable percentage of the traffic routed by an Envoy Gateway `HTTPRoute`, returning a chosen HTTP status code instead of reaching the backend. It can **optionally overwrite the response body** returned to clients. Use it to test how clients and downstream services react to errors — and, if needed, to specific error payloads — from a route.
+The *Envoy abort traffic* attack aborts a configurable percentage of the traffic routed by an Envoy Gateway `HTTPRoute`, returning a chosen HTTP status code instead of reaching the backend. It can **optionally overwrite the response body** returned to clients. Use it to test how clients and downstream services react to errors — and, if needed, to specific error payloads — from a route.
 
 # How it works
 
@@ -37,7 +37,7 @@ The policy is created when the attack starts and deleted when it stops.
 - The Envoy Gateway discovery is enabled in the extension (`discovery.disabled.envoyGateway=false`).
 - **Envoy Gateway `v1.3.0` or later**, since the attack uses the `responseOverride` feature (response `statusCode` override) to control the response body.
 
-# Use Cases
+# Use cases
 
 * Test client-side error handling, retries and circuit breakers
 * Validate downstream resilience to upstream 5xx responses
@@ -50,7 +50,7 @@ The attack refuses to start if another `BackendTrafficPolicy` already targets th
 
 The status code `418` cannot be used, as it is reserved as the internal sentinel. Because the response override matches on that sentinel status regardless of source, a genuine backend response returning `418` on the same route would also be rewritten while the attack is active — this is not an issue for typical backends, which never return `418`.
 
-Use the optional **Route Rule Name** parameter to scope the fault to a single named route rule (`spec.rules[].name`) instead of the whole route.
+Use the optional **Route rule name** parameter to scope the fault to a single named route rule (`spec.rules[].name`) instead of the whole route.
 
 # Rollback
 
@@ -61,8 +61,8 @@ The `BackendTrafficPolicy` created for the attack is deleted automatically when 
 | Parameter          | Description                                                                                              | Default          |
 |--------------------|----------------------------------------------------------------------------------------------------------|------------------|
 | Duration           | How long the route should be affected.                                                                   | 30s              |
-| Traffic Percentage | The percentage of requests aborted with the status code.                                                 | 50               |
-| HTTP Status Code   | The HTTP status code returned for aborted requests (200–600, excluding 418).                             | 500              |
-| Response Body      | (optional) The response body returned to clients for aborted requests. Leave empty to return an empty body. |               |
-| Content Type       | (optional) The `Content-Type` header set on the overwritten response body.                               | application/json |
-| Route Rule Name    | (optional) Restrict the attack to a single named route rule.                                             |                  |
+| Traffic percentage | The percentage of requests aborted with the status code.                                                 | 50               |
+| HTTP status code   | The HTTP status code returned for aborted requests (200–600, excluding 418).                             | 500              |
+| Response body      | (optional) The response body returned to clients for aborted requests. Leave empty to return an empty body. |               |
+| Content type       | (optional) The `Content-Type` header set on the overwritten response body.                               | application/json |
+| Route rule name    | (optional) Restrict the attack to a single named route rule.                                             |                  |

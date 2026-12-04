@@ -1,8 +1,8 @@
 ---
 id: com.steadybit.extension_kubernetes.envoy-gateway-http-route
 label:
-  one: Envoy Gateway HTTP Route
-  other: Envoy Gateway HTTP Routes
+  one: Envoy HTTP route
+  other: Envoy HTTP routes
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M4.20117 12.9791L2.70606 13.6373L2.78125 16.8659L5.8252 18.7926L7.1709 18.1989L8.38672 18.9694L6.14746 19.9528C6.13256 19.9629 6.11752 19.9682 6.09766 19.9733C5.9289 20.0289 5.7205 19.9986 5.55176 19.8922L1.90234 17.5807C1.7137 17.4591 1.59389 17.2617 1.58887 17.0641L1.5 13.1862C1.49518 12.9887 1.60447 12.816 1.78809 12.735L4.1709 11.6862L4.20117 12.9791Z" fill="currentColor"/>

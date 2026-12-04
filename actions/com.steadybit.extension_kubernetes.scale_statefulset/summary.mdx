@@ -4,7 +4,7 @@ Use this action to up or downscale a Kubernetes StatefulSet.
 The attack scales the StatefulSet to the specified replica count at the beginning of the attack and rolls it back to the old replica count whenever the attack stops.
 Intermediate changes of the replica count, i.e., by third-party tools, don't cause a re-scaling by the attack.
 
-# Use Cases
+# Use cases
 - Verify that your StatefulSet is successfully scaled up and the new pod is taken into account by your load balancer
 - Check how long it takes to scale your StatefulSet to a desirable amount of pods
 
@@ -13,7 +13,7 @@ Intermediate changes of the replica count, i.e., by third-party tools, don't cau
 | Parameter     | Description                            | Default |
 |---------------|----------------------------------------|---------|
 | Duration      | How long should the new scale be used? | 180s    |
-| Replica Count | The desired replica count              | 1       |
+| Replica count | The desired replica count              | 1       |
 
 # Rollback
 

@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_kubernetes.envoy-gateway-http-route-abort
-label: Envoy Abort Traffic
+label: Envoy abort traffic
 description: Abort a percentage of the traffic on an Envoy Gateway HTTP route with a given HTTP status code, and optionally overwrite the response body.
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
