@@ -12,7 +12,7 @@ The attack uses iptables REJECT rules with `--reject-with tcp-reset` to send TCP
 
 Only TCP traffic is affected. UDP and other protocols are not impacted by this attack.
 
-# L7 mode: reset by hostname (SNI / HTTP `Host` header)
+# L7 mode: reset by hostname (SNI / HTTP Host)
 
 Enabling **Reset at L7 by hostname (SNI/Host)** switches this attack from the packet-level engine to the transparent proxy, so it resets connections to a *named dependency* instead of by IP/port. The default (checkbox off) keeps the historical packet-level behaviour described above.
 
