@@ -172,7 +172,8 @@ NAME_PHRASES = [
     "Storage Queue", "Queue Storage", "Managed Disks", "Managed Disk", "Container App", "Kubernetes Service", "Kubernetes Engine", "Logic Apps", "Azure Storage",
     "Kafka Connect", "Schema Registry", "Envoy Gateway", "Kong Gateway", "Splunk Cloud Platform",
     "Splunk Observability Cloud", "Splunk Enterprise", "Splunk Platform", "Grafana Cloud",
-    "Dynatrace Managed", "Mission Control", "Health Rule", "Health Rules",
+    "Dynatrace Managed", "Mission Control", "Health Rule", "Health Rules", "NGINX Ingress Controller",
+    "pull policy set to Always",  # Always is a Kubernetes imagePullPolicy value
 ]
 NAME_PHRASE = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in
                                              sorted(NAME_PHRASES, key=len, reverse=True)) + r")\b")
