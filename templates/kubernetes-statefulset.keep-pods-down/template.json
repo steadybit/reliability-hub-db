@@ -10,7 +10,7 @@
     },
     {
       "key": "k8sNamespace",
-      "name": "Kubernetes Namespace",
+      "name": "Kubernetes namespace",
       "description": "### What is the Kubernetes namespace of the StatefulSet?"
     },
     {
@@ -20,7 +20,7 @@
     },
     {
       "key": "k8sPodDownDuration",
-      "name": "Duration Pods down",
+      "name": "Duration pods down",
       "description": "### How long should we keep the pods down?\nSpecify how long you want to keep the pods down, e.g., 3 minutes."
     }
   ],

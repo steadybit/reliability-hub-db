@@ -6,14 +6,14 @@ You can use the nginx ingress delay traffic action to delay all traffic to a spe
 
 **Important**: This action has two main requirements:
 
-## 1. Enable Snippets on NGINX Ingress Controller
+## 1. Enable snippets on NGINX Ingress Controller
 
 Snippets must be enabled on your NGINX Ingress Controller. This can be done by:
 - Adding `--enable-snippets` to the controller arguments
 - Or setting the `enable-snippets` ConfigMap option to `true`
 - Or for NGINX Ingress Operator: `kubectl patch NginxIngress nginxingress-controller -n nginx-ingress --type=merge -p '{"spec":{"controller":{"enableSnippets":true}}}'`
 
-## 2. Install Custom NGINX Module
+## 2. Install custom NGINX module
 
 This action requires a custom NGINX module (`ngx_steadybit_sleep_module`) to be installed in your NGINX Ingress Controller. The module provides the `sb_sleep_ms` directive that enables artificial delays in HTTP request processing.
 
@@ -26,7 +26,7 @@ The module must be:
 
 For more information and build instructions, see the [nginx_steadybit_module repository](https://github.com/steadybit/nginx_steadybit_module).
 
-# Use Cases
+# Use cases
 
 * Understand how your services behave under network latency
 * Test application resilience under slow network conditions
@@ -49,7 +49,7 @@ Path Pattern, HTTP Method, and HTTP Headers are optional parameters. If you do n
 |------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | Duration               | How long should the traffic be affected?                                                                                                         | 30s     |
 | Delay                  | The delay to apply to the path in milliseconds.                                                                                                  | 500ms   |
-| Path Pattern           | (optional) A regex pattern to match the paths to delay.                                                                                          |         |
-| HTTP Method            | (optional) A http method to match the requests to delay. * is used as not set.                                                                   | *       |
-| HTTP Header            | (optional) A list of HTTP headers to match the requests to delay. Value is a regex pattern. If multiple headers are set, all of them must match. |         |
-| Force Enterprise NGINX | (optional) Whether to use Enterprise NGINX configuration instead of open source.                                                                 | false   |
+| Path pattern           | (optional) A regex pattern to match the paths to delay.                                                                                          |         |
+| HTTP method            | (optional) A http method to match the requests to delay. * is used as not set.                                                                   | *       |
+| HTTP header            | (optional) A list of HTTP headers to match the requests to delay. Value is a regex pattern. If multiple headers are set, all of them must match. |         |
+| Force enterprise NGINX | (optional) Whether to use Enterprise NGINX configuration instead of open source.                                                                 | false   |

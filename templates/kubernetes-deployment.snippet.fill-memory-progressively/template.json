@@ -1,11 +1,11 @@
 {
   "id": "0197a6ff-fc03-71c4-b6ac-c04942bda46a",
-  "templateTitle": "Fill memory progressively of Kubernetes Deployment",
-  "templateDescription": "Fill up the memory of a Kubernetes Deployment progressively to see at which percentage it will be killed by Kubernetes.\n\n### Structure\nWe start by filling `50%` of the Kubernetes Deployment's memory for `30 seconds`. Next, we stepwise fill the memory to `75%`, `90%`, and `100%` - each for `30 seconds`. In between, we have small wait steps to ease analysis in external observability tools for each phase.",
+  "templateTitle": "Fill memory progressively of Kubernetes deployment",
+  "templateDescription": "Fill up the memory of a Kubernetes deployment progressively to see at which percentage it will be killed by Kubernetes.\n\n### Structure\nWe start by filling `50%` of the Kubernetes deployment's memory for `30 seconds`. Next, we stepwise fill the memory to `75%`, `90%`, and `100%` - each for `30 seconds`. In between, we have small wait steps to ease analysis in external observability tools for each phase.",
   "placeholders": [
     {
       "key": "k8sDeployment",
-      "name": "Kubernetes Deployment",
+      "name": "Kubernetes deployment",
       "description": "### What is the Kubernetes deployment under test?\nWe'll attack the same Kubernetes deployment with the following configuration:\n\n- `30 seconds` for `50%` memory filled\n- `30 seconds` for `75%` memory filled\n- `30 seconds` for `90%` memory filled\n- `30 seconds` for `100%` memory filled"
     }
   ],
@@ -16,7 +16,7 @@
     "Snippet",
     "Kubernetes"
   ],
-  "experimentName": "Fill memory progressively of Kubernetes Deployment [[k8sDeployment]]",
+  "experimentName": "Fill memory progressively of Kubernetes deployment [[k8sDeployment]]",
   "lanes": [
     {
       "steps": [
@@ -30,7 +30,7 @@
             "unit": "%",
             "size": 50
           },
-          "customLabel": "Fill 50% memory of Kubernetes Deployment [[k8sDeployment]]",
+          "customLabel": "Fill 50% memory of Kubernetes deployment [[k8sDeployment]]",
           "actionType": "com.steadybit.extension_container.fill_mem",
           "radius": {
             "targetType": "com.steadybit.extension_container.container",
@@ -67,7 +67,7 @@
             "unit": "%",
             "size": 75
           },
-          "customLabel": "Fill 75% memory of Kubernetes Deployment [[k8sDeployment]]",
+          "customLabel": "Fill 75% memory of Kubernetes deployment [[k8sDeployment]]",
           "actionType": "com.steadybit.extension_container.fill_mem",
           "radius": {
             "targetType": "com.steadybit.extension_container.container",
@@ -104,7 +104,7 @@
             "unit": "%",
             "size": 90
           },
-          "customLabel": "Fill 90% memory of Kubernetes Deployment [[k8sDeployment]]",
+          "customLabel": "Fill 90% memory of Kubernetes deployment [[k8sDeployment]]",
           "actionType": "com.steadybit.extension_container.fill_mem",
           "radius": {
             "targetType": "com.steadybit.extension_container.container",
@@ -141,7 +141,7 @@
             "unit": "%",
             "size": 100
           },
-          "customLabel": "Fill 100% memory of Kubernetes Deployment [[k8sDeployment]]",
+          "customLabel": "Fill 100% memory of Kubernetes deployment [[k8sDeployment]]",
           "actionType": "com.steadybit.extension_container.fill_mem",
           "radius": {
             "targetType": "com.steadybit.extension_container.container",

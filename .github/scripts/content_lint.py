@@ -149,13 +149,6 @@ NAMES = set("""
     I
 """.split())
 
-# Kubernetes API kinds keep their spelling (UpperCamelCase), see CONVENTIONS.md.
-K8S_KINDS = set("""
-    Pod Pods Node Nodes Namespace Namespaces Deployment Deployments DaemonSet DaemonSets StatefulSet
-    StatefulSets ReplicaSet ReplicaSets Service Services Ingress Ingresses Job Jobs CronJob CronJobs
-    ConfigMap ConfigMaps Secret Secrets PersistentVolume PersistentVolumeClaim HorizontalPodAutoscaler
-""".split())
-
 # Multi-word product names whose inner words keep their capitals.
 NAME_PHRASES = [
     "Reliability Hub", "Steadybit Hub", "New Relic", "Microsoft SQL Server", "SQL Server", "Shopping Demo",
@@ -172,7 +165,8 @@ NAME_PHRASES = [
     "Storage Queue", "Queue Storage", "Managed Disks", "Managed Disk", "Container App", "Kubernetes Service", "Kubernetes Engine", "Logic Apps", "Azure Storage",
     "Kafka Connect", "Schema Registry", "Envoy Gateway", "Kong Gateway", "Splunk Cloud Platform",
     "Splunk Observability Cloud", "Splunk Enterprise", "Splunk Platform", "Grafana Cloud",
-    "Dynatrace Managed", "Mission Control", "Health Rule", "Health Rules",
+    "Dynatrace Managed", "Mission Control", "Health Rule", "Health Rules", "NGINX Ingress Controller",
+    "pull policy set to Always",  # Always is a Kubernetes imagePullPolicy value
 ]
 NAME_PHRASE = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in
                                              sorted(NAME_PHRASES, key=len, reverse=True)) + r")\b")
@@ -205,7 +199,7 @@ def sentence_case_violation(text: str) -> str | None:
             parts = parts[1:]                       # "One-time": only the tail must be lowercase
         for part in parts:
             base = re.sub(r"['’]s$", "", part)
-            if re.fullmatch(r"[A-Z][a-z]+", base) and base not in NAMES and base not in K8S_KINDS:
+            if re.fullmatch(r"[A-Z][a-z]+", base) and base not in NAMES:
                 return part
         fresh = w.endswith((":", "?", "!")) or (w.endswith(".") and w != "vs.")
     return None

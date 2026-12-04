@@ -9,10 +9,11 @@ actions, advice and templates. Check new and changed entries against them before
 Everything in this repository uses **sentence case**, as described in the Steadybit
 [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md#capitalization), which all
 extensions follow: capitalize the first word and proper nouns, write everything else in lowercase. Vendor names,
-acronyms and Kubernetes API kinds keep their spelling. On top of the guide, for this repository:
+acronyms and words with a capital inside (`DaemonSet`) keep their spelling; resources inside a product are
+ordinary words (`Kubernetes deployment`, `ECS service`). On top of the guide, for this repository:
 
 - It applies to labels, tags, template titles, experiment names, step labels, placeholder names and headings.
-- Placeholders keep their spelling: `Stress CPU of Kubernetes Deployment [[k8sDeployment]]`.
+- Placeholders keep their spelling: `Stress CPU of Kubernetes deployment [[k8sDeployment]]`.
 - Templates and tags already follow it. Labels and summaries of actions, target types, extensions and advice move to
   sentence case together with their extension's code, since both must match.
 

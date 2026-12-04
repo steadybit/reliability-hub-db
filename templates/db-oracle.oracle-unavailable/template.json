@@ -1,7 +1,7 @@
 {
   "id": "0363a90e-9563-494c-bd25-81da6e4c3d26",
   "templateTitle": "Graceful degradation when Oracle database can not be reached",
-  "templateDescription": "An unavailable Oracle database might be too severe for suitable fallbacks and requires your system to indicate unavailability appropriately\n\n## Motivation\n\nDepending on your context, an unavailable Oracle database may be considered so severe that there are no suitable fallbacks.\nIn this case, ensuring that your system indicates an appropriate error message is essential.\nAfter the Oracle database returns, your system should recover automatically.\n\n## Structure\n\nWe ensure that a load-balanced user-facing endpoint fully works while having all pods ready.\nWhen we simulate an unavailable Oracle database, we expect the user-facing endpoint to indicate unavailability by responding with a \"Service unavailable\" status.\nTo simulate the unavailability, we can block the Oracle database client connection on its hostname so that no incoming or outgoing traffic goes through.\nThe endpoint should recover automatically once the Oracle database is reachable again.",
+  "templateDescription": "An unavailable Oracle database might be too severe for suitable fallbacks and requires your system to indicate unavailability appropriately\n\n## Motivation\n\nDepending on your context, an unavailable Oracle database may be considered so severe that there are no suitable fallbacks.\nIn this case, ensuring that your system indicates an appropriate error message is essential.\nAfter the Oracle database returns, your system should recover automatically.\n\n## Structure\n\nWe ensure that a load-balanced user-facing endpoint fully works while having all pods ready.\nWhen we simulate an unavailable Oracle database, we expect the user-facing endpoint to indicate unavailability by responding with a \"service unavailable\" status.\nTo simulate the unavailability, we can block the Oracle database client connection on its hostname so that no incoming or outgoing traffic goes through.\nThe endpoint should recover automatically once the Oracle database is reachable again.",
   "placeholders": [
     {
       "key": "k8sClusterName",
@@ -10,12 +10,12 @@
     },
     {
       "key": "k8sNamespace",
-      "name": "Kubernetes Namespace",
+      "name": "Kubernetes namespace",
       "description": "### What is the Kubernetes namespace in which the Kubernetes deployment under test is running?"
     },
     {
       "key": "k8sDeployment",
-      "name": "Kubernetes Deployment",
+      "name": "Kubernetes deployment",
       "description": "### What is the Kubernetes deployment under test?\nIt can be anything that can schedule a pod (e.g., deployment, statefulset, ...)"
     },
     {
@@ -31,7 +31,7 @@
     {
       "key": "httpResponseStatusCode",
       "name": "HTTP response status code",
-      "description": "### What is the expected HTTP status code while the database can't be reached?\nFor instance `503` (Service unavailable) to indicate an unavailable service."
+      "description": "### What is the expected HTTP status code while the database can't be reached?\nFor instance `503` (service unavailable) to indicate an unavailable service."
     },
     {
       "key": "httpSuccessRate",

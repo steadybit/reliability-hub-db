@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_kubernetes.crash_loop_pod
-label: Cause Crash Loop
+label: Cause crash loop
 description: Causes a crash loop in a pod
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

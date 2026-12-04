@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_kubernetes.log_error_count_check
-label: Deployment Error Log Count
+label: Deployment error log count
 description: Counts the error log lines of the deployment's pods and optionally fails when a threshold is exceeded.
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

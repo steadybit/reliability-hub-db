@@ -10,12 +10,12 @@
     },
     {
       "key": "k8sNamespace",
-      "name": "Kubernetes Namespace",
+      "name": "Kubernetes namespace",
       "description": "### What is the Kubernetes namespace in which the Kubernetes deployment under test is running?"
     },
     {
       "key": "k8sDeployment",
-      "name": "Kubernetes Deployment",
+      "name": "Kubernetes deployment",
       "description": "### What is the Kubernetes deployment under test?"
     },
     {
@@ -30,7 +30,7 @@
     },
     {
       "key": "scaleUpPodTimeout",
-      "name": "Timeout for Pod readiness",
+      "name": "Timeout for pod readiness",
       "description": "### How long do you expect it to take till upscaling is successful?\nPlease make sure that you choose a value that is **larger than the duration of the CPU stress** and also include the time **until the pod is ready**."
     }
   ],

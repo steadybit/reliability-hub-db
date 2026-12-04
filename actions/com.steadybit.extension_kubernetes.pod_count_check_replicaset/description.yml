@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_kubernetes.pod_count_check_replicaset
-label: ReplicaSet Pod Count
+label: ReplicaSet pod count
 description: Verifies Kubernetes ReplicaSet pod counts
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

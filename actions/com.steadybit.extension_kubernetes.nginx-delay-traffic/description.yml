@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_kubernetes.nginx-delay-traffic
-label: Delay Traffic to Backend
+label: NGINX delay traffic
 description: Delay traffic to a backend
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

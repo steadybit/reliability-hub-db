@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_kubernetes.delete_pod
-label: Delete Pod
+label: Delete pod
 description: Deletes a pod
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

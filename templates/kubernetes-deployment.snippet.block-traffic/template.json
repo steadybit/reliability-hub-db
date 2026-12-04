@@ -1,11 +1,11 @@
 {
   "id": "0363a90e-9563-494c-bd25-81da6e4c3d39",
-  "templateTitle": "Block traffic of Kubernetes Deployment",
+  "templateTitle": "Block traffic of Kubernetes deployment",
   "templateDescription": "Learn how easy you can block traffic of an entire Kubernetes deployment.",
   "placeholders": [
     {
       "key": "k8sDeployment",
-      "name": "Kubernetes Deployment",
+      "name": "Kubernetes deployment",
       "description": "### What is the Kubernetes deployment under test?"
     }
   ],
@@ -16,7 +16,7 @@
     "Block traffic",
     "Kubernetes"
   ],
-  "experimentName": "Block traffic of Kubernetes Deployment [[k8sDeployment]]",
+  "experimentName": "Block traffic of Kubernetes deployment [[k8sDeployment]]",
   "lanes": [
     {
       "steps": [
