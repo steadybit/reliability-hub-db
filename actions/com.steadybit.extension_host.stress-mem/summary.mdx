@@ -9,9 +9,9 @@ Note that this can cause systems to trip the Linux Kernel OOM killer without eno
 > This action uses `stress-ng` to stress the Memory. In addition to memory consumption, due to the ongoing memory allocations, reads, and writes, CPU usage will also increase.
 > If not enough CPU is available, then this attack might fail to allocate all specified Memory.
 
-If you want to fill up the Memory without stressing the CPU, use the [Fill Memory](/action/com.steadybit.extension_host.fill_mem) action.
+If you want to fill up the Memory without stressing the CPU, use the [Fill memory](/action/com.steadybit.extension_host.fill_mem) action.
 
-# Use Cases
+# Use cases
 
 * Test the system's ability to handle memory spikes.
 * Observe the system's behavior when it runs out of memory or the memory bandwidth is exhausted.
@@ -21,5 +21,5 @@ If you want to fill up the Memory without stressing the CPU, use the [Fill Memor
 | Parameter           | Description                                                                   | Default |
 |---------------------|-------------------------------------------------------------------------------|---------|
 | Duration            | How long should memory be wasted?                                             | 30s     |
-| Load on Host Memory | How much of the **total memory** should be used to stress the memory?         | 80%     |
-| Fail on OOM Kill    | Should it be treated as a failure when the `stress-ng` process was oomkilled? | False   |
+| Load on host memory | How much of the **total memory** should be used to stress the memory?         | 80%     |
+| Fail on OOM kill    | Should it be treated as a failure when the `stress-ng` process was oomkilled? | False   |
