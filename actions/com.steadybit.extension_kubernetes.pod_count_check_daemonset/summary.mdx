@@ -4,7 +4,7 @@ Check if the count of ready pods is matching your expectation
 
 It counts the number of all pods in the ready-state and compares it with the desired replica count. It, therefore, assumes that the specified mode (see below) becomes true within the specified timeout.
 
-# Use Cases
+# Use cases
 
  - Check if the ready count is equal to the desired count
  - Check if the ready count is below the desired count
@@ -17,9 +17,9 @@ It counts the number of all pods in the ready-state and compares it with the des
 | Parameter | Description                                                 | Default |
 |-----------|-------------------------------------------------------------|---------|
 | Timeout   | How long should the check wait for the specified pod count? | 10s     |
-| Pod Count | How should the pod count change? (See values below)         |         |
+| Pod count | How should the pod count change? (See values below)         |         |
 
-## Pod Count
+## Pod count
 
 You can use the pod count check in one of the following modes:
 

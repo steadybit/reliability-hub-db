@@ -10,22 +10,22 @@
     },
     {
       "key": "k8sNamespace",
-      "name": "Kubernetes Namespace",
+      "name": "Kubernetes namespace",
       "description": "### In which Kubernetes namespace do you want to validate a deployment to recover within a given duration?"
     },
     {
       "key": "k8sDeployment",
-      "name": "Kubernetes Deployment",
+      "name": "Kubernetes deployment",
       "description": "### What is the Kubernetes deployment under test, whose node will be shut down and expected to recover within a given duration?\nPlease be aware that we will shut down a node. Please ensure this is fine and your node is either virtual or can somehow be started up afterward."
     },
     {
       "key": "k8sDeploymentRecoveryTime",
-      "name": "Kubernetes Deployment recovery time",
+      "name": "Kubernetes deployment recovery time",
       "description": "### How long do you expect it to take until the Kubernetes deployment is up and ready again?"
     },
     {
       "key": "k8sNodeRecoveryTime",
-      "name": "Kubernetes Node recovery time",
+      "name": "Kubernetes node recovery time",
       "description": "### How long will it take until a new node has started and is available in the Kubernetes cluster?"
     }
   ],
@@ -137,7 +137,7 @@
             "duration": "2m",
             "podCountCheckMode": "podCountLessThanDesiredCount"
           },
-          "customLabel": "THEN: Ready Pod count of [[k8sDeployment]] decreases",
+          "customLabel": "THEN: Ready pod count of [[k8sDeployment]] decreases",
           "actionType": "com.steadybit.extension_kubernetes.pod_count_check",
           "radius": {
             "targetType": "com.steadybit.extension_kubernetes.kubernetes-deployment",

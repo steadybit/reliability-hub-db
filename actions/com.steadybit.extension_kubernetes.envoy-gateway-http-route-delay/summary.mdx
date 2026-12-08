@@ -1,6 +1,6 @@
 # Introduction
 
-The *Envoy Delay Traffic* attack injects a fixed delay into a configurable percentage of the traffic routed by an Envoy Gateway `HTTPRoute`. Use it to test how your application behaves when a route becomes slow.
+The *Envoy delay traffic* attack injects a fixed delay into a configurable percentage of the traffic routed by an Envoy Gateway `HTTPRoute`. Use it to test how your application behaves when a route becomes slow.
 
 # How it works
 
@@ -25,7 +25,7 @@ The policy is created when the attack starts and deleted when it stops.
 - Envoy Gateway is installed and the `HTTPRoute` is served by an Envoy Gateway `GatewayClass`.
 - The Envoy Gateway discovery is enabled in the extension (`discovery.disabled.envoyGateway=false`).
 
-# Use Cases
+# Use cases
 
 * Understand how your services behave under network latency on a specific route
 * Test client and downstream timeout/retry behavior
@@ -35,7 +35,7 @@ The policy is created when the attack starts and deleted when it stops.
 
 The attack refuses to start if another `BackendTrafficPolicy` already targets the route (or the selected route rule). Envoy Gateway resolves conflicting policies *oldest-wins*, so a pre-existing policy would silently shadow the attack — remove it or target a different route/rule.
 
-Use the optional **Route Rule Name** parameter to scope the fault to a single named route rule (`spec.rules[].name`) instead of the whole route.
+Use the optional **Route rule name** parameter to scope the fault to a single named route rule (`spec.rules[].name`) instead of the whole route.
 
 # Rollback
 
@@ -46,6 +46,6 @@ The `BackendTrafficPolicy` created for the attack is deleted automatically when 
 | Parameter          | Description                                                              | Default |
 |--------------------|--------------------------------------------------------------------------|---------|
 | Duration           | How long the route should be affected.                                   | 30s     |
-| Traffic Percentage | The percentage of requests the delay is applied to.                      | 50      |
+| Traffic percentage | The percentage of requests the delay is applied to.                      | 50      |
 | Delay              | The fixed delay injected into matching requests.                         | 500ms   |
-| Route Rule Name    | (optional) Restrict the attack to a single named route rule.             |         |
+| Route rule name    | (optional) Restrict the attack to a single named route rule.             |         |

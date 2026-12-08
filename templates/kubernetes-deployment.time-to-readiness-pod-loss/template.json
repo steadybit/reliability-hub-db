@@ -10,12 +10,12 @@
     },
     {
       "key": "k8sNamespace",
-      "name": "Kubernetes Namespace",
+      "name": "Kubernetes namespace",
       "description": "### What is the Kubernetes namespace in which the pod under test is running?"
     },
     {
       "key": "k8sDeployment",
-      "name": "Kubernetes Deployment",
+      "name": "Kubernetes deployment",
       "description": "### Which Kubernetes deployment should have one of its pods deleted, and you want to ensure it is rescheduled within a reasonable time?"
     },
     {
@@ -41,7 +41,7 @@
             "duration": "30s",
             "podCountCheckMode": "podCountEqualsDesiredCount"
           },
-          "customLabel": "GIVEN: All Pods of [[k8sDeployment]] are ready",
+          "customLabel": "GIVEN: All pods of [[k8sDeployment]] are ready",
           "actionType": "com.steadybit.extension_kubernetes.pod_count_check",
           "radius": {
             "targetType": "com.steadybit.extension_kubernetes.kubernetes-deployment",
@@ -78,7 +78,7 @@
           "type": "action",
           "ignoreFailure": false,
           "parameters": {},
-          "customLabel": "WHEN: Deleting a Pod running [[k8sDeployment]]",
+          "customLabel": "WHEN: Deleting a pod running [[k8sDeployment]]",
           "actionType": "com.steadybit.extension_kubernetes.delete_pod",
           "radius": {
             "targetType": "com.steadybit.extension_kubernetes.kubernetes-pod",
@@ -119,7 +119,7 @@
             "duration": "[[k8sDeploymentRecoveryTime]]",
             "podCountCheckMode": "podCountEqualsDesiredCount"
           },
-          "customLabel": "THEN: All Pods should be ready again within [[k8sDeploymentRecoveryTime]]",
+          "customLabel": "THEN: All pods should be ready again within [[k8sDeploymentRecoveryTime]]",
           "actionType": "com.steadybit.extension_kubernetes.pod_count_check",
           "radius": {
             "targetType": "com.steadybit.extension_kubernetes.kubernetes-deployment",

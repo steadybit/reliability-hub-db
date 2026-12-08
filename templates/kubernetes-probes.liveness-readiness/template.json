@@ -10,22 +10,22 @@
     },
     {
       "key": "k8sNamespace",
-      "name": "Kubernetes Namespace",
+      "name": "Kubernetes namespace",
       "description": "### What is the Kubernetes namespace in which the deployment under test runs?"
     },
     {
       "key": "k8sDeployment",
-      "name": "Kubernetes Deployment",
+      "name": "Kubernetes deployment",
       "description": "### What is the Kubernetes deployment under test?"
     },
     {
       "key": "k8sProbeLiveness",
-      "name": "Kubernetes Deployment liveness probe",
+      "name": "Kubernetes deployment liveness probe",
       "description": "### What is the HTTP URL used as a liveness probe in the Kubernetes deployment under test?\nPlease note that you can also specify cluster-local URLs like `<service>.<namespace>.svc.cluster.local`."
     },
     {
       "key": "k8sProbeReadiness",
-      "name": "Kubernetes Deployment readiness probe",
+      "name": "Kubernetes deployment readiness probe",
       "description": "### What is the HTTP URL used as a liveness probe in the Kubernetes deployment under test?\nPlease note that you can also specify cluster-local URLs like `<service>.<namespace>.svc.cluster.local`."
     },
     {

@@ -10,7 +10,7 @@
     },
     {
       "key": "k8sNamespace",
-      "name": "Kubernetes Namespace",
+      "name": "Kubernetes namespace",
       "description": "### What is the Kubernetes namespace in which the pod under test is running?"
     },
     {
@@ -382,7 +382,7 @@
           "parameters": {
             "duration": "180s"
           },
-          "customLabel": "Show Pod count metrics for the cluster",
+          "customLabel": "Show pod count metrics for the cluster",
           "actionType": "com.steadybit.extension_kubernetes.pod_count_metric",
           "radius": {
             "targetType": "com.steadybit.extension_kubernetes.kubernetes-cluster",

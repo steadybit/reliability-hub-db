@@ -10,12 +10,12 @@
     },
     {
       "key": "k8sNamespace",
-      "name": "Kubernetes Namespace",
+      "name": "Kubernetes namespace",
       "description": "### What is the Kubernetes namespace in which the Kubernetes deployment under test is running?"
     },
     {
       "key": "k8sDeployment",
-      "name": "Kubernetes Deployment",
+      "name": "Kubernetes deployment",
       "description": "### What is the Kubernetes deployment under test?\nWe will block all traffic to this Kubernetes deployment, which we expect to be noted by Kubernetes (due to unhealthy probes) and Prometheus (a drop in a Prometheus metric)."
     },
     {
@@ -89,7 +89,7 @@
             "duration": "40s",
             "podCountCheckMode": "podCountLessThanDesiredCount"
           },
-          "customLabel": "THEN: Expecting Deployment's ready count to drop for [[k8sDeployment]]",
+          "customLabel": "THEN: Expecting deployment's ready count to drop for [[k8sDeployment]]",
           "actionType": "com.steadybit.extension_kubernetes.pod_count_check",
           "radius": {
             "targetType": "com.steadybit.extension_kubernetes.kubernetes-deployment",
