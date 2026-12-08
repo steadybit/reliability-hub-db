@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_container.network_dependency_http_response
-label: Intercept Outgoing HTTP Request
+label: Intercept outgoing HTTP request
 description: Returns a custom HTTP response (status, body, headers) for HTTP(S) calls to a specific dependency.
 icon: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 

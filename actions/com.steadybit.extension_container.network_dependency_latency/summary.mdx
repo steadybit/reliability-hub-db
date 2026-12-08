@@ -18,19 +18,19 @@ Only TCP traffic to the targeted hostname(s) is affected. Other traffic in the c
 
 Attacking an HTTPS dependency requires an interception CA configured in the extension (Helm value `tlsIntercept.existingSecret`, see the extension's README). The proxy decrypts each matched HTTPS connection with a certificate it issues for the hostname, so it delays each request on its own, exactly as for cleartext HTTP, and forwards the other requests to the real dependency over its own TLS connection. Without a CA, the proxy can't see the requests inside TLS: the latency is added only once, when the connection opens, and later requests on a keep-alive connection are not delayed. Don't attack HTTPS dependencies without one.
 
-- The target's workloads must trust the CA. Every matched HTTPS connection is decrypted, whatever the **Fault Probability**, so a workload that doesn't trust the CA, or pins certificates, fails **all** its requests to the dependency. The statistics show these rejected connections.
-- A forwarded request reaches the dependency only if the proxy can verify the dependency's certificate. Public CAs are built in. For a dependency with a private CA, mount that CA and point `SSL_CERT_DIR` at it, or enable **Skip Dependency Certificate Verification** (unsafe, test environments only). Otherwise these requests get a `502` from the proxy.
+- The target's workloads must trust the CA. Every matched HTTPS connection is decrypted, whatever the **Fault probability**, so a workload that doesn't trust the CA, or pins certificates, fails **all** its requests to the dependency. The statistics show these rejected connections.
+- A forwarded request reaches the dependency only if the proxy can verify the dependency's certificate. Public CAs are built in. For a dependency with a private CA, mount that CA and point `SSL_CERT_DIR` at it, or enable **Skip dependency certificate verification** (unsafe, test environments only). Otherwise these requests get a `502` from the proxy.
 - Mutual TLS is not supported: the proxy forwards without the workload's client certificate, so the dependency rejects the request and the workload gets a `502`.
-- Every TLS connection whose SNI matches a dependency hostname is decrypted as HTTP. Other protocols over TLS to the same hostname (e.g. Kafka or Redis over TLS) then fail, so restrict **Dependency Ports** to the HTTPS port(s) in that case.
+- Every TLS connection whose SNI matches a dependency hostname is decrypted as HTTP. Other protocols over TLS to the same hostname (e.g. Kafka or Redis over TLS) then fail, so restrict **Dependency ports** to the HTTPS port(s) in that case.
 
 ## Intercepting every port
 
-With **Dependency Ports** left empty, every outgoing TCP connection of the container passes through the proxy during the attack; localhost traffic is excluded unless **Attack Localhost Traffic** is enabled (see below). The fault still applies only to connections to the dependency hostnames, everything else is relayed untouched. Because HTTP is recognized on any port by its `Host` header and TLS by its SNI, other protocols over TLS whose SNI matches a dependency hostname (e.g. Kafka or Redis over TLS) are affected too: with an interception CA they fail (see *HTTPS*). Protocols that switch to TLS mid-connection (Postgres, MySQL, SMTP STARTTLS) are not recognized and are relayed untouched.
+With **Dependency ports** left empty, every outgoing TCP connection of the container passes through the proxy during the attack; localhost traffic is excluded unless **Attack localhost traffic** is enabled (see below). The fault still applies only to connections to the dependency hostnames, everything else is relayed untouched. Because HTTP is recognized on any port by its `Host` header and TLS by its SNI, other protocols over TLS whose SNI matches a dependency hostname (e.g. Kafka or Redis over TLS) are affected too: with an interception CA they fail (see *HTTPS*). Protocols that switch to TLS mid-connection (Postgres, MySQL, SMTP STARTTLS) are not recognized and are relayed untouched.
 
 ## Localhost traffic
 
 By default, localhost traffic (`127.0.0.0/8`) in the target's network namespace is never intercepted, whether or not *Dependency Ports* are set.
-Enable **Attack Localhost Traffic** to intercept it as well, e.g. when the application reaches the dependency through a local
+Enable **Attack localhost traffic** to intercept it as well, e.g. when the application reaches the dependency through a local
 forward proxy or a `127.x` entry in `/etc/hosts`. As all containers of a Kubernetes Pod share the network namespace, this includes traffic between them over `localhost`.
 
 - Matching localhost connections pass through the proxy: existing ones may be reset when the attack starts, and all
@@ -42,7 +42,7 @@ forward proxy or a `127.x` entry in `/etc/hosts`. As all containers of a Kuberne
   agents on `127.0.0.1`), except the extension's own ports. Use *Fail on Host Network* to prevent this.
 - Earlier versions intercepted localhost only when *Dependency Ports* were set.
 
-# Use Cases
+# Use cases
 
 * Simulate a slow third-party API or downstream service and verify client timeouts and retries
 * Validate SLOs and fallbacks when one dependency degrades while the rest of the network is healthy
@@ -52,8 +52,8 @@ forward proxy or a `127.x` entry in `/etc/hosts`. As all containers of a Kuberne
 
 Selection happens at layer 7, so which protocols are affected depends on how the dependency is reached:
 
-- **HTTP/1.0 and HTTP/1.1 (cleartext)** — matched by the HTTP `Host` header. Fully supported. **Fault Probability** applies per request: each request on a keep-alive connection is decided on its own, and the delay is added before that request is forwarded.
-- **HTTPS (TLS), HTTP/1.1 and HTTP/2** — matched by the TLS SNI; requires an interception CA (see *HTTPS*). The connection is decrypted and handled like cleartext HTTP: **Fault Probability** applies per request, also on keep-alive and multiplexed HTTP/2 connections, and the delay is added before each selected request is forwarded.
+- **HTTP/1.0 and HTTP/1.1 (cleartext)** — matched by the HTTP `Host` header. Fully supported. **Fault probability** applies per request: each request on a keep-alive connection is decided on its own, and the delay is added before that request is forwarded.
+- **HTTPS (TLS), HTTP/1.1 and HTTP/2** — matched by the TLS SNI; requires an interception CA (see *HTTPS*). The connection is decrypted and handled like cleartext HTTP: **Fault probability** applies per request, also on keep-alive and multiplexed HTTP/2 connections, and the delay is added before each selected request is forwarded.
 - **HTTP/2 cleartext (h2c)** — not matched: there is no SNI and the authority is carried in an HPACK-compressed HEADERS frame rather than a plain `Host` header. (h2c is rare in practice.)
 - **HTTP/3 (QUIC)** — not affected: QUIC runs over UDP and this attack intercepts TCP only. Disable HTTP/3/QUIC on the client, or target the TCP fallback, to exercise the dependency.
 
@@ -61,18 +61,18 @@ Selection happens at layer 7, so which protocols are affected depends on how the
 
 | Parameter | Description | Default |
 |---|---|---|
-| Dependency Hostnames | The hostname(s) of the dependency to affect. Matched at layer 7 by the HTTP Host header (cleartext HTTP) or the TLS SNI (HTTPS). **Required.** |  |
+| Dependency hostnames | The hostname(s) of the dependency to affect. Matched at layer 7 by the HTTP Host header (cleartext HTTP) or the TLS SNI (HTTPS). **Required.** |  |
 | Duration | How long should the attack last? | 30s |
-| Fault Probability | The chance that each matching request gets the fault. Each request is decided on its own, also on keep-alive connections, for cleartext HTTP and HTTPS. | 50 |
+| Fault probability | The chance that each matching request gets the fault. Each request is decided on its own, also on keep-alive connections, for cleartext HTTP and HTTPS. | 50 |
 | Dependency IPs/CIDRs | (optional) Restrict matching to these IP addresses or CIDR blocks. |  |
-| Dependency Ports | (optional) Restrict matching to these ports. Leave empty to intercept every port. |  |
+| Dependency ports | (optional) Restrict matching to these ports. Leave empty to intercept every port. |  |
 | Exclude IPs/CIDRs | (optional) Exclude these IP addresses or CIDR blocks from matching. |  |
-| Attack Localhost Traffic | (optional) Also intercept traffic to localhost (`127.0.0.0/8`). See *Localhost traffic*. | false |
-| Fail on Host Network | (optional) Fail the attack if the target container uses host networking. | true |
+| Attack localhost traffic | (optional) Also intercept traffic to localhost (`127.0.0.0/8`). See *Localhost traffic*. | false |
+| Fail on host network | (optional) Fail the attack if the target container uses host networking. | true |
 | Latency | How much latency should be added to calls to the dependency? | 500ms |
-| Skip Dependency Certificate Verification | (optional) Unsafe, test environments only: forward intercepted HTTPS requests to the dependency without verifying its certificate. See *HTTPS*. | false |
+| Skip dependency certificate verification | (optional) Unsafe, test environments only: forward intercepted HTTPS requests to the dependency without verifying its certificate. See *HTTPS*. | false |
 | Reset existing connections | Reset the target's already-open (keep-alive/pooled) connections to the dependency when the attack starts, so they reconnect through the proxy and immediately experience the latency. Disable to affect only new connections. | true |
 
 # Statistics
 
-While the attack runs, a **Dependency Fault Statistics** widget shows the intercepted ports, how many connections were intercepted, how many of them went to a dependency hostname and how many were faulted, a breakdown of what was done (latency applied, HTTP responses injected, connections reset, forwarded untouched), and a per-hostname table. Zero intercepted connections means the interception installed but no traffic hit it — check the ports and that traffic flows through this network namespace. Intercepted connections but none to a dependency hostname means the traffic flows, but the hostnames don't match — check them against the TLS SNI or HTTP Host header. For HTTP and HTTPS, the summary shows requests instead of connections: how many went to a dependency hostname and how many were faulted, with the share in percent to compare with **Fault Probability**. The per-hostname table shows both, and there a keep-alive connection counts as faulted once, however many of its requests were. If the proxy can't connect to a destination, the widget shows how often forwarding failed.
+While the attack runs, a **Dependency fault statistics** widget shows the intercepted ports, how many connections were intercepted, how many of them went to a dependency hostname and how many were faulted, a breakdown of what was done (latency applied, HTTP responses injected, connections reset, forwarded untouched), and a per-hostname table. Zero intercepted connections means the interception installed but no traffic hit it — check the ports and that traffic flows through this network namespace. Intercepted connections but none to a dependency hostname means the traffic flows, but the hostnames don't match — check them against the TLS SNI or HTTP Host header. For HTTP and HTTPS, the summary shows requests instead of connections: how many went to a dependency hostname and how many were faulted, with the share in percent to compare with **Fault probability**. The per-hostname table shows both, and there a keep-alive connection counts as faulted once, however many of its requests were. If the proxy can't connect to a destination, the widget shows how often forwarding failed.

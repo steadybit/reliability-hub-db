@@ -8,7 +8,7 @@ The CPU load is generated inside the target container's cgroup, so it is capped 
 
 The host's resources are still shared between containers. Neighbouring workloads can be affected through shared node resources (for example CPU time they would otherwise burst into, CPU caches or memory bandwidth), especially on overcommitted nodes or when the target container has no CPU limit.
 
-# Use Cases
+# Use cases
 
 * Test your application's resilience to high CPU load
 
@@ -16,10 +16,10 @@ The host's resources are still shared between containers. Neighbouring workloads
 
 | Parameter             | Description                                        | Default   |
 |-----------------------|----------------------------------------------------|-----------|
-| Load on Container CPU | How much CPU load should be inflicted?             | 80%       |
+| Load on container CPU | How much CPU load should be inflicted?             | 80%       |
 | Container CPUs        | How many workers should be used to stress the CPU? | All Cores |
 | Duration              | How long should CPU be consumed?                   | 30s       |
 
-# Frequently Asked Questions (FAQs)
+# Frequently asked questions (FAQs)
 ## Q: My container has a limit of 500m, set the attack to 100% load but only observe 35-45% CPU usage. Why?
 **A:** `stress-ng` under the hood generates the load and tries to meet the targeted load, but the Kernel scheduler may assign fewer CPU time slots to the process, resulting in lower CPU usage than desired. For target containers with a higher limit, the desired CPU load is more likely to be met.

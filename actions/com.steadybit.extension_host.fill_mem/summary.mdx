@@ -7,7 +7,7 @@ Allocates a specific amount of memory.
 Note that this can cause systems to trip the Linux Kernel OOM killer without enough physical or swap Memory.
 The operating system may swap out the allocated memory. This attack doesn't take swap memory into account.
 
-In contrast to the [Stress Memory](/action/com.steadybit.extension_host.stress-mem) action, this actions tries to reduce the CPU usage as much as possible.
+In contrast to the [Stress memory](/action/com.steadybit.extension_host.stress-mem) action, this actions tries to reduce the CPU usage as much as possible.
 
 When using the attack to meet a specific memory usage, it may allocate or free memory to reach the desired memory usage.
 
@@ -17,7 +17,7 @@ To keep the host usable, the attack always leaves a safety reserve of memory fre
 
 > Remember that the Linux kernel reserves parts of the installed physical memory for itself. That means the total memory available to processes in the user space (like this action) is less than the total physical memory installed in the system.
 
-# Use Cases
+# Use cases
 
 * Test the system's ability to handle memory spikes.
 * Observe the system's behavior when it runs out of memory.
@@ -30,5 +30,5 @@ To keep the host usable, the attack always leaves a safety reserve of memory fre
 | Duration         | How long should memory be wasted?                                                                                                                                                                                                             | 30s                           |
 | Mode             | **Fill and meet specified usage:** Fill up the memory until the desired usage is met. Memory allocation will be adjusted constantly to meet the target.<br/> **Fill the specified amount**: Allocate and hold the specified amount of Memory. | Fill and meet specified usage |
 | Size             | **Percentage of total memory** or **Megabytes**                                                                                                                                                                                               | 80                            |
-| Fail on OOM Kill | Should it be treated as a failure when the `memfill` process was oomkilled?                                                                                                                                                                   | false                         |
+| Fail on OOM kill | Should it be treated as a failure when the `memfill` process was oomkilled?                                                                                                                                                                   | false                         |
 | Unit             | Unit for the size parameter.                                                                                                                                                                                                                  | % of total memory             |
