@@ -1,8 +1,8 @@
 ---
 id: com.steadybit.extension_azure.vmss
 label:
-  one: Azure Virtual Machine Scale Set
-  other: Azure Virtual Machine Scale Sets
+  one: Azure virtual machine scale set
+  other: Azure virtual machine scale sets
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M15.3908 15.2051V17.0087L13.815 16.0924C13.7398 16.0486 13.6941 15.9706 13.694 15.887V14.227L15.3908 15.2051Z" fill="currentColor"/>

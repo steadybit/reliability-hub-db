@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_azure.network_security_groups.block_hosts
-label: Block Hosts 
+label: Block hosts
 description: Blocks inbound or outbound traffic
 icon: |
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">

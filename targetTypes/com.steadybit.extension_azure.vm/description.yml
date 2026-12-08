@@ -1,8 +1,8 @@
 ---
 id: com.steadybit.extension_azure.vm
 label:
-  one: Azure Virtual Machine
-  other: Azure Virtual Machines
+  one: Azure virtual machine
+  other: Azure virtual machines
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
    <path d="M8 11.8182C8 12.0145 8.12422 12.2109 8.32298 12.2982L11.4727 14V9.85455L8 8V11.8182Z" fill="currentColor"/>

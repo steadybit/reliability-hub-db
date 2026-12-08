@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_azure.vm.state
-label: Change Azure Virtual Machine State
+label: Change Azure virtual machine state
 description: Reboot, delete, stop or deallocate azure virtual machines
 icon: |
   <svg

@@ -1,8 +1,8 @@
 ---
 id: com.steadybit.extension_azure.nat-gateway
 label:
-  one: Azure NAT Gateway
-  other: Azure NAT Gateways
+  one: Azure NAT gateway
+  other: Azure NAT gateways
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M11.2061 17.0724C11.6001 16.6776 12.2428 16.6803 12.6417 17.0782C13.0403 17.4763 13.0444 18.1191 12.6505 18.5138C12.2565 18.9084 11.6137 18.9057 11.2149 18.5079C10.8161 18.11 10.8121 17.4672 11.2061 17.0724Z" fill="currentColor"/>

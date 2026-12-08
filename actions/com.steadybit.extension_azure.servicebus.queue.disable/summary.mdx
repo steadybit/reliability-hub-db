@@ -4,7 +4,7 @@ This action sets the queue's status to `Disabled`, which causes Azure Service Bu
 
 The pre-attack status is captured during *Prepare* and restored on *Stop* — a queue that was already in `SendDisabled` or `ReceiveDisabled` is restored to that exact state.
 
-# Use Cases
+# Use cases
 
 - Validate that producers gracefully handle a queue being unavailable (retries, backoff, dead-letter routing).
 - Test consumer behaviour when a queue stops delivering — connection resilience, alerting, lag accumulation.
