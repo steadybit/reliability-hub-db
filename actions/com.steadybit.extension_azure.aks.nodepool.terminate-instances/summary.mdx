@@ -4,7 +4,7 @@ This action deletes a percentage of nodes from a managed AKS node pool via the A
 
 With the cluster-autoscaler enabled on the node pool, AKS replaces the deleted nodes within minutes. Without autoscaling, the pool shrinks until manually scaled back. AKS forbids deleting all nodes from a *System* pool — the experiment fails *Prepare* with an actionable error in that case.
 
-# Use Cases
+# Use cases
 
 - Validate that pods reschedule onto surviving nodes within the configured PodDisruptionBudgets.
 - Measure cluster-autoscaler scale-up time and the impact on application availability during node churn.

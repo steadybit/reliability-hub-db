@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_azure.aks.nodepool.terminate-instances
-label: Trigger Terminate AKS Instances
+label: Trigger terminate AKS instances
 description: Delete a percentage of nodes from an AKS managed node pool via the AKS API.
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

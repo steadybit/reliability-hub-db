@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_azure.cosmosdb.account.failover
-label: Trigger Cosmos DB Failover
+label: Trigger Cosmos DB failover
 description: Promote the secondary region to write for a multi-region Cosmos DB account, simulating a regional failover.
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

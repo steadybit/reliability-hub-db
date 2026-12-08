@@ -4,7 +4,7 @@ This action removes the NAT Gateway reference from every subnet currently associ
 
 Only the NAT Gateway reference is touched; every other subnet property is preserved. Each subnet's NAT Gateway reference is restored on stop.
 
-# Use Cases
+# Use cases
 
 - Verify that workloads behind the NAT Gateway handle the loss of outbound internet gracefully (retries, circuit breakers, queueing).
 - Test alerting on a sudden drop in egress traffic or rising connection failures to external services.
