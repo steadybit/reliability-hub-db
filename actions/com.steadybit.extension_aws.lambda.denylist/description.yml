@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.lambda.denylist
-label: Block TCP Connections
+label: Block TCP connections
 description: Blocks TCP connection to listed host(s)
 icon: |
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">

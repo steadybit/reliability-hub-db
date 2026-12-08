@@ -8,7 +8,7 @@ This attack will run the `AWSFIS-Run-Network-Latency-ECS` SSM document on the ta
 
 The network delay attack operates on the IP level and thus may delay by a multiple of the specified amount.
 
-# Use Cases
+# Use cases
 
 * Evaluate how your services operate under different network latencies.
 
@@ -30,6 +30,6 @@ The network attack will be stopped by cancelling the SSM command running on the 
 | Parameter       | Description                                                                                                                                | Default |
 |-----------------|--------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | Duration        | Duration of the attack.                                                                                                                    | 30s     |
-| Network Delay   | Amount of delay to add.                                                                                                                    | 500ms   |
+| Network delay   | Amount of delay to add.                                                                                                                    | 500ms   |
 | Jitter          | Add random +/-30% jitter to network delay?                                                                                                 | false   |
 | IP Address/CIDR | (optional) Restrict to which IP addresses, CIDR blocks or domain names the traffic is affected. If not specified, all traffic is affected. |         |

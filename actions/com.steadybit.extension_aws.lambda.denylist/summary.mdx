@@ -14,7 +14,7 @@ Failure modes are configured via parameters stored in AWS Systems Manager Parame
 
 Activation and deactivation of failure modes typically complete within 5 seconds. However, middleware layers or caching mechanisms may extend this duration during both injection and recovery phases.
 
-# Use Cases
+# Use cases
 
 - Validate Lambda function behavior and error handling when external dependencies become unreachable
 - Test resilience patterns such as circuit breakers, retries, and fallback mechanisms
@@ -25,4 +25,4 @@ Activation and deactivation of failure modes typically complete within 5 seconds
 |---------------------|-----------------------------------------------------------------------|---------|
 | Duration            | Duration of the attack                                                | 30s     |
 | Rate                | Percentage of invocations affected (100 = all invocations, 50 = half) | 100%    |
-| Hostname Deny Regex | Regular expression to match the hostname to deny traffic.             | .*      |
+| Hostname deny regex | Regular expression to match the hostname to deny traffic.             | .*      |

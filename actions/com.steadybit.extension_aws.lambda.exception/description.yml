@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.lambda.exception
-label: Inject Exception
+label: Inject exception
 description: Injects exception into the function
 icon: |
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">

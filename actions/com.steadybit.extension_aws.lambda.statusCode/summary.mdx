@@ -14,7 +14,7 @@ Failure modes are configured via parameters stored in AWS Systems Manager Parame
 
 Activation and deactivation of failure modes typically complete within 5 seconds. However, middleware layers or caching mechanisms may extend this duration during both injection and recovery phases.
 
-# Use Cases
+# Use cases
 
 - Validate behavior of upstream services and monitoring systems when Lambda functions return specific HTTP status codes
 - Test error handling and retry logic for various HTTP response scenarios
@@ -25,4 +25,4 @@ Activation and deactivation of failure modes typically complete within 5 seconds
 |-------------|-----------------------------------------------------------------------------------|---------|
 | Duration    | The duration of the attack.                                                       | 30s     |
 | Rate        | The rate of invocations to affect. (100 = all request, 50 = half of all requests) | 100%    |
-| Status Code | The status code to return.                                                        | 500     |
+| Status code | The status code to return.                                                        | 500     |

@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.rds.cluster.failover
-label: Trigger DB Cluster Failover
+label: Trigger DB cluster failover
 description: Triggers DB cluster failover by promoting a standby instance to primary
 icon: |
   <svg

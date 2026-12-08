@@ -4,7 +4,7 @@ This action temporarily changes the visibility timeout of an SQS queue using the
 
 Set the target value very low (0-5s) to force premature message redelivery, or very high (e.g. 12 hours) to stall in-flight messages.
 
-# Use Cases
+# Use cases
 
 - Stress consumer idempotency by forcing the same message to be redelivered while still being processed.
 - Validate consumer behaviour when in-flight messages stay invisible for extended periods.

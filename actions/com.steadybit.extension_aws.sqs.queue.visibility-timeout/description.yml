@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.sqs.queue.visibility-timeout
-label: Change Queue Visibility Timeout
+label: Change queue visibility timeout
 description: Temporarily change an SQS queue's visibility timeout to force premature redelivery or to stall in-flight messages.
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

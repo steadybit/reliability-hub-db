@@ -2,7 +2,7 @@
 
 This action will return a static response for a given Application Load Balancer.
 
-# Use Cases
+# Use cases
 
 - Simulate Errors when using a service behind an Application Load Balancer
 
@@ -13,15 +13,15 @@ If no condition is specified, the static response will be returned for all paths
 | Parameter              | Description                                                             | Default    |
 |------------------------|-------------------------------------------------------------------------|------------|
 | Duration               | The duration of the attack.                                             | 180s       |
-| Listener Port          | The Port of the Listener for which the static response should be added. |            |
-| Response Status Code   | The HTTP Status code which should get returned                          | 503        |
-| Response Content Type  | (optional) The content type of the response                             | text/plain |
-| Response Body          | (optional) The body of the response                                     |            |
-| Condition Host Header  | (optional) Limit to a list of host headers                              |            |
-| Condition Path Pattern | (optional) Limit to a list of path patterns                             |            |
-| Condition HTTP Method  | (optional) Limit to a list of HTTP methods                              |            |
-| Condition Source IP    | (optional) Limit to a list of Source IPs                                |            |
-| Condition Query String | (optional) Limit to a list of Query Parameters                          |            |
-| Condition HTTP Header  | (optional) Limit to a specific HTTP Header                              |            |
+| Listener port          | The Port of the Listener for which the static response should be added. |            |
+| Response status code   | The HTTP Status code which should get returned                          | 503        |
+| Response content type  | (optional) The content type of the response                             | text/plain |
+| Response body          | (optional) The body of the response                                     |            |
+| Condition host header  | (optional) Limit to a list of host headers                              |            |
+| Condition path pattern | (optional) Limit to a list of path patterns                             |            |
+| Condition HTTP method  | (optional) Limit to a list of HTTP methods                              |            |
+| Condition source IP    | (optional) Limit to a list of Source IPs                                |            |
+| Condition query string | (optional) Limit to a list of Query Parameters                          |            |
+| Condition HTTP header  | (optional) Limit to a specific HTTP Header                              |            |
 
 You can find more information about the conditions in the [AWS Documentation](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html#rule-condition-types).

@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.mq.broker.reboot
-label: Trigger MQ Broker Reboot
+label: Trigger MQ broker reboot
 description: Reboot an Amazon MQ broker via the RebootBroker API.
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

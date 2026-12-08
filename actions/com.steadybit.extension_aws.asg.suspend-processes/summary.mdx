@@ -2,7 +2,7 @@
 
 This action leverages the AWS EC2 Auto Scaling API to suspend one or more Auto Scaling processes (`Launch`, `Terminate`, `HealthCheck`, `ReplaceUnhealthy`, `AZRebalance`, `AlarmNotification`, `ScheduledActions`, `AddToLoadBalancer`, `InstanceRefresh`) on an Auto Scaling Group for the duration of the experiment.
 
-# Use Cases
+# Use cases
 
 - Verify how the workload behaves when AZ-Rebalance is unable to redistribute instances after an AZ event.
 - Validate that the system tolerates a frozen `HealthCheck` / `ReplaceUnhealthy` window.

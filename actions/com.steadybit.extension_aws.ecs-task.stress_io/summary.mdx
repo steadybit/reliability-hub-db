@@ -6,7 +6,7 @@ Stress the IO of an ECS task.
 
 This attack will run the AWSFIS-Run-IO-stress SSM Document on the target ECS task using the SSM agent.
 
-# Use Cases
+# Use cases
 
 Test the behavior of the ECS task when the ephemeral storage experiences IO stress.
 
@@ -28,6 +28,6 @@ The issued SSM command running on the SSM agent will be cancelled and the IO str
 
 | Parameter             | Description                                                                           | Default |
 |-----------------------|---------------------------------------------------------------------------------------|---------|
-| Disk Space Percentage | How many the percent of the available file system space shall be used by each worker? | 100     |
+| Disk space percentage | How many the percent of the available file system space shall be used by each worker? | 100     |
 | Workers               | How many workers should stress the IO?                                                | 1       |
 | Duration              | How long should the IO be stressed?                                                   | 30s     |

@@ -4,7 +4,7 @@ This action lowers the provisioned read (RCU) and write (WCU) capacity on a Dyna
 
 Tables in `PAY_PER_REQUEST` (on-demand) mode are rejected at *Prepare* because they have no provisioned capacity to lower.
 
-# Use Cases
+# Use cases
 
 - Verify how the application behaves when DynamoDB returns `ProvisionedThroughputExceededException`.
 - Test the SDK's built-in retry/backoff behaviour under sustained throttling.

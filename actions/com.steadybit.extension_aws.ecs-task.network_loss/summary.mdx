@@ -6,7 +6,7 @@ Cause packet loss for outgoing network traffic (egress).
 
 This attack will run the `AWSFIS-Run-Network-Packet-Loss-ECS` SSM document on the target ECS task using the SSM agent.
 
-# Use Cases
+# Use cases
 
 * Understand how your services perform under specific or unreliable network conditions.
 
@@ -28,5 +28,5 @@ The network attack will be stopped by cancelling the SSM command running on the 
 | Parameter       | Description                                                                                                                                | Default |
 |-----------------|--------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | Duration        | Duration of the attack.                                                                                                                    | 30s     |
-| Network Loss    | How much of the traffic should be lost?                                                                                                    | 70%     |
+| Network loss    | How much of the traffic should be lost?                                                                                                    | 70%     |
 | IP Address/CIDR | (optional) Restrict to which IP addresses, CIDR blocks or domain names the traffic is affected. If not specified, all traffic is affected. |         |

@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.ecs-service.scale
-label: Scale Service
+label: Scale service
 description: Scale a ECS Service to a desired count
 icon: |
   <?xml version="1.0" encoding="UTF-8"?>

@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.eventbridge.rule.disable
-label: Disable EventBridge Rule
+label: Disable EventBridge rule
 description: Disable an EventBridge rule for the duration of the experiment; re-enable on stop.
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

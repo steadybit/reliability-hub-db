@@ -1,8 +1,8 @@
 ---
 id: com.steadybit.extension_aws.mq.broker
 label:
-  one: Amazon MQ Broker
-  other: Amazon MQ Brokers
+  one: Amazon MQ broker
+  other: Amazon MQ brokers
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M15.4492 19.877L15.7891 20.6299L15.8301 20.7217L15.7393 20.7627C14.4955 21.3187 13.1666 21.5996 11.792 21.5996C10.418 21.5995 9.08969 21.3186 7.8457 20.7627L7.75488 20.7217L7.7959 20.6299L8.13477 19.877L8.17578 19.7861L8.26758 19.8262C9.37805 20.3221 10.5638 20.5742 11.792 20.5742C13.0204 20.5742 14.2068 20.3222 15.3174 19.8262L15.4092 19.7861L15.4492 19.877Z" fill="currentColor"/>

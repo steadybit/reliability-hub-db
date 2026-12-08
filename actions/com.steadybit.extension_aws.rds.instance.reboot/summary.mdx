@@ -2,7 +2,7 @@
 
 This action leverages AWS EC2 API to manipulate the state of RDS database instances. More specifically, it can reboot them.
 
-# Use Cases
+# Use cases
 
 - Understand how a service behaves when the database is not available, e.g., check whether it reconnects.
 - Understand the performance impact when rebooting the database, e.g., cold caches.
@@ -15,4 +15,4 @@ Note that this attack does not support any rollback. The attack triggers the reb
 
 | Parameter      | Description                                                                       | Default |
 |----------------|-----------------------------------------------------------------------------------|---------|
-| Force Failover | (optional) Specifies whether the reboot is conducted through a Multi-AZ failover. | false   |
+| Force failover | (optional) Specifies whether the reboot is conducted through a Multi-AZ failover. | false   |

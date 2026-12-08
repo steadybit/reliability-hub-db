@@ -6,7 +6,7 @@ Stress the memory of an ECS task.
 
 This attack will run the AWSFIS-Run-Memory-Stress SSM Document on the target ECS task using the SSM agent.
 
-# Use Cases
+# Use cases
 
 Test the behavior of the ECS task when the memory is under pressure.
 
@@ -29,6 +29,6 @@ The issued SSM command running on the SSM agent will be cancelled and the memory
 
 | Parameter         | Description                                                         | Default |
 |-------------------|---------------------------------------------------------------------|---------|
-| Memory Percentage | How many the percent of the available virtual memory shall be used? | 100%    |
+| Memory percentage | How many the percent of the available virtual memory shall be used? | 100%    |
 | Workers           | How many workers should stress the memory?                          | 1       |
 | Duration          | How long should the memory be stressed?                             | 30s     |
