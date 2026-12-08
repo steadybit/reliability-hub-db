@@ -13,7 +13,7 @@ Note that this can cause systems to trip the Linux Kernel OOM killer without eno
 
 If you want to fill up the Memory without stressing the CPU, use the [Fill Memory](/action/com.steadybit.extension_container.fill_mem) action.
 
-# Use Cases
+# Use cases
 
 * Test the system's ability to handle memory spikes.
 * Observe the system's behavior when it runs out of memory or the memory bandwidth is exhausted.
@@ -23,5 +23,5 @@ If you want to fill up the Memory without stressing the CPU, use the [Fill Memor
 | Parameter                | Description                                                                                                                                                                              | Default |
 |--------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | Duration                 | How long should memory be wasted?                                                                                                                                                        | 30s     |
-| Load on Container Memory | How much of the total container memory should be allocated? The used memory percentage is calculated based on the memory limit of the container (or the host memory if no limit is set). | 80      |
-| Fail on OOM Kill         | Should it be treated as a failure when the attacked container was oomkilled?                                                                                                             | false   |
+| Load on container memory | How much of the total container memory should be allocated? The used memory percentage is calculated based on the memory limit of the container (or the host memory if no limit is set). | 80      |
+| Fail on OOM kill         | Should it be treated as a failure when the attacked container was oomkilled?                                                                                                             | false   |

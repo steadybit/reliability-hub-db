@@ -4,7 +4,7 @@ Fill the container's ephemeral storage with random data for a given duration.
 
 **Please note** that a container always shares resources with all other containers running on the same host. Although the attack executes in the container's cgroup and namespace, it might affect the available host's resources and, thus, other containers running on that host as well.
 
-# Use Cases
+# Use cases
 
 * Test the container's or cluster's behavior when the file system has no free space left
 * Validate the container's lifecycle when exceeding Ephemeral Storage limits
@@ -15,11 +15,11 @@ Fill the container's ephemeral storage with random data for a given duration.
 |--------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------|
 | Duration                                                           | How long should the disk be filled?                                                                                                                                                              | 30s                                          |
 | Mode                                                               | Specify how to calculate the amount of disk space to fill.: <br/> *Fill up to specified usage (in %)*, <br/> *Megabytes to write*,<br/> *Megabytes to leave free on disk*                        | Fill up to specified usage (in %)(*PERCENT*) |
-| Block Size (in MBytes) of the File to Write for method `Over Time` | (optional) Only applicable for method over time (`dd`): The block size when writing the file. If the block size is larger than the size value, the attack uses the size value as the block size. | 5                                            |
+| Block size (in MBytes) of the file to write for method `Over time` | (optional) Only applicable for method over time (`dd`): The block size when writing the file. If the block size is larger than the size value, the attack uses the size value as the block size. | 5                                            |
 | Method used to fill disk                                           | Should the disk be filled all at once (using `fallocate`) or gradually over time (using `dd`)?                                                                                                   | AT_ONCE                                      |
-| Fill Value (depending on Mode)                                     | Depending on the mode, specify the percentage or megabytes to use.                                                                                                                               | 500                                          |
-| File Destination                                                   | Where to temporarily write the file for filling the disk. It will be cleaned up afterwards.                                                                                                      | /tmp                                         |
-| Fail on OOM Kill                                                   | (optional) Should an OOM kill be considered a failure?                                                                                                                                           | true                                         |
+| Fill value (depending on mode)                                     | Depending on the mode, specify the percentage or megabytes to use.                                                                                                                               | 500                                          |
+| File destination                                                   | Where to temporarily write the file for filling the disk. It will be cleaned up afterwards.                                                                                                      | /tmp                                         |
+| Fail on OOM kill                                                   | (optional) Should an OOM kill be considered a failure?                                                                                                                                           | true                                         |
 
 # Caveats
 
@@ -30,7 +30,7 @@ Thus, if you run multiple instances of this attack on the same host, they will a
 The Kubernetes ephemeral storage limit for a container doesn't prevent writes from exceeding the limit, but it will cause Kubernetes to kill the container.
 Therefore, the modes *Fill up to specified usage (in %)* and *Megabytes to leave free on disk* will calculate **depending on the total size of the disk (backing the container root fs), and not based on the ephemeral storage limit**.
 
-# Frequently Asked Questions (FAQs)
+# Frequently asked questions (FAQs)
 ## Q: What is the difference between the available modes?
 **A:** The disk fill attack differentiates between two modes (at once and over time). Read further to understand the difference and which is the best choice for you.
 
