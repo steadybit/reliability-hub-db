@@ -19,3 +19,5 @@ tags:
   - AWS
   - Azure
   - GCP
+deprecation:
+  type: deprecated

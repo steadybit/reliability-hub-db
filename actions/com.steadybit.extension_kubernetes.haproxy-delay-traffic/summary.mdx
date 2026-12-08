@@ -1,3 +1,8 @@
+> **Deprecated:** this action will be removed in a future release.
+> It supports the community HAProxy Kubernetes Ingress Controller ([haproxytech/kubernetes-ingress](https://github.com/haproxytech/kubernetes-ingress)) up to 3.2.x (Helm chart 1.54.x and older).
+> Version 3.4.0 and later removed the config snippets this action relies on and are not supported; the action fails with an error on these versions.
+> The OpenShift router is not supported. The HAProxy Enterprise ingress controller has not been verified.
+
 # Introduction
 
 You can use the haproxy ingress delay traffic action to delay all traffic to a specific HTTP path / HTTP Method / HTTP Headers in the ingress controller for a given time. This is useful for testing how your application behaves when specific endpoints are slowly reachable.
@@ -12,7 +17,7 @@ You can *not* apply multiple actions to the same ingress resource.
 
 # Rollback
 
-The annotation made to the ingress resource will be removed automatically after the action is finished. If you want to rollback manually, you can look for the annotation `haproxy-ingress.github.io/backend-config-snippet` in the ingress resource and remove the parts that are surrounded by `# BEGIN STEADYBIT -` and `# END STEADYBIT -`. The steadybit parts in the annotation will be removed automatically after the action is finished.
+The annotation made to the ingress resource will be removed automatically after the action is finished. If you want to rollback manually, you can look for the annotation `haproxy.org/backend-config-snippet` in the ingress resource and remove the parts that are surrounded by `# BEGIN STEADYBIT -` and `# END STEADYBIT -`. The steadybit parts in the annotation will be removed automatically after the action is finished.
 
 # Parameters
 
