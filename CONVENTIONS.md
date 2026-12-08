@@ -6,25 +6,15 @@ actions, advice and templates. Check new and changed entries against them before
 
 ## Capitalization
 
-Everything in this repository uses **sentence case**, like the Steadybit platform: capitalize the first word and proper
-nouns, write everything else in lowercase. This applies to labels, tags, template titles, experiment names, step
-labels, placeholder names and headings.
+Everything in this repository uses **sentence case**, as described in the Steadybit
+[wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md#capitalization), which all
+extensions follow: capitalize the first word and proper nouns, write everything else in lowercase. Vendor names,
+acronyms and Kubernetes API kinds keep their spelling. On top of the guide, for this repository:
 
-- `Fill memory progressively of a Linux host`, not `Fill Memory Progressively of a Linux Host`.
-- **Product and vendor names keep the vendor's spelling**: `AWS`, `Azure`, `New Relic`, `AWS ElastiCache`,
-  `Azure Service Bus`, `gRPC`, `k6`, `PromQL`, `.NET`, `NGINX`. Generic words around them are lowercase:
-  `Datadog monitor`, `Grafana alert rule`, `AWS account`, `New Relic account ID`.
-- **Acronyms stay in capitals**: `HTTP`, `CPU`, `DNS`, `TLS`, `ID`.
-- **Kubernetes API kinds keep their spelling** (UpperCamelCase, never split into words), as in the
-  [Kubernetes style guide](https://kubernetes.io/docs/contribute/style/style-guide/#use-upper-camel-case-for-api-objects):
-  `Pod`, `Node`, `Namespace`, `Deployment`, `DaemonSet`, `StatefulSet`, `ReplicaSet`, `Service`, `Ingress`, `Job`,
-  `CronJob`, `ConfigMap`, `Secret`, `HorizontalPodAutoscaler`. Words that aren't API kinds are lowercase: `cluster`,
-  `container`, `workload`, `node pool`, `probe`. So: `Kubernetes cluster name`, `Kubernetes Deployment`,
-  `Expected Pod startup time`.
+- It applies to labels, tags, template titles, experiment names, step labels, placeholder names and headings.
 - Placeholders keep their spelling: `Stress CPU of Kubernetes Deployment [[k8sDeployment]]`.
-
-Templates and tags already follow this. Labels and summaries of actions, target types, extensions and advice move to
-sentence case together with their extension's code, since both must match.
+- Templates and tags already follow it. Labels and summaries of actions, target types, extensions and advice move to
+  sentence case together with their extension's code, since both must match.
 
 ## Tags
 
