@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_host
-label: Linux Host
+label: Linux host
 description: A Steadybit extension to discover linux hosts and attack them.
 icon: |
   <svg viewBox="0 0 24 24"
