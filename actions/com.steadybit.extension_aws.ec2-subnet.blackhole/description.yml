@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.ec2-subnet.blackhole
-label: Blackhole Subnet
+label: Blackhole subnet
 description: Simulates a network outage of a subnet
 icon: |
   <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -6,7 +6,7 @@ Stress the CPU of an ECS task.
 
 This attack will run the AWSFIS-Run-CPU-Stress SSM Document on the target ECS task using the SSM agent.
 
-# Use Cases
+# Use cases
 
 Test the behavior of the ECS task when the CPU is under high load.
 
@@ -29,6 +29,6 @@ The issued SSM command running on the SSM agent will be cancelled and the cpu st
 
 | Parameter             | Description                                        | Default    |
 |-----------------------|----------------------------------------------------|------------|
-| Load on Container CPU | How much CPU load should be inflicted?             | 100%       |
+| Load on container CPU | How much CPU load should be inflicted?             | 100%       |
 | Container CPUs        | How many workers should be used to stress the CPU? | 1 per core |
 | Duration              | How long should the CPU be stressed?               | 30s        |

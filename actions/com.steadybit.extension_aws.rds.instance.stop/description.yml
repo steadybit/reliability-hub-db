@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.rds.instance.stop
-label: Trigger DB Instance Stop
+label: Trigger DB instance stop
 description: Stops a DB instance
 icon: |
   <svg

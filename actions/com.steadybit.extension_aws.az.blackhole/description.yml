@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.az.blackhole
-label: Blackhole Zone
+label: Blackhole zone
 description: Simulates an outage of an entire availability zone
 icon: |
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">

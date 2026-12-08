@@ -4,7 +4,7 @@ This action disables an EventBridge rule on its event bus for the duration of th
 
 The rule is re-enabled on stop. No rule configuration is removed or recreated.
 
-# Use Cases
+# Use cases
 
 - Simulate dropped or missed events for a downstream consumer (Lambda, ECS task, Step Functions, ...).
 - Verify that a critical scheduled rule (cron-style) firing a routine job continues to work after a temporary outage.

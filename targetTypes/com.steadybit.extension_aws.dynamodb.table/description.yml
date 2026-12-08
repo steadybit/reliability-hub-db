@@ -1,8 +1,8 @@
 ---
 id: com.steadybit.extension_aws.dynamodb.table
 label:
-  one: DynamoDB Table
-  other: DynamoDB Tables
+  one: DynamoDB table
+  other: DynamoDB tables
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M5.36385 18.96C5.81622 19.2148 6.42451 19.4433 7.12463 19.6177L7.21701 19.6399L7.19299 19.7323L6.98883 20.5388L6.89737 20.5157C6.11097 20.3196 5.4397 20.0675 4.90379 19.7655L4.82065 19.7193L4.86777 19.6362L5.23452 18.9951L5.28163 18.9138L5.36385 18.96Z" fill="currentColor"/>

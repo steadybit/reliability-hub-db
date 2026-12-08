@@ -6,7 +6,7 @@ Fill the disk of an ECS task with random data.
 
 This attack will run the AWSFIS-Run-Disk-Fill SSM Document on the target ECS task using the SSM agent.
 
-# Use Cases
+# Use cases
 
 Test the behavior of the ECS task when the ephemeral storage is full.
 
@@ -28,5 +28,5 @@ The issued SSM command running on the SSM agent will be cancelled and the disk s
 
 | Parameter       | Description                                                                                             | Default |
 |-----------------|---------------------------------------------------------------------------------------------------------|---------|
-| Fill Percentage | How many the percent of the allocated disk space dependent on the total available size shall be filled? | 100%    |
+| Fill percentage | How many the percent of the allocated disk space dependent on the total available size shall be filled? | 100%    |
 | Duration        | How long should the disk be filled?                                                                     | 30s     |

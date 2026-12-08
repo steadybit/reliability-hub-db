@@ -14,7 +14,7 @@ Failure modes are configured via parameters stored in AWS Systems Manager Parame
 
 Activation and deactivation of failure modes typically complete within 5 seconds. However, middleware layers or caching mechanisms may extend this duration during both injection and recovery phases.
 
-# Use Cases
+# Use cases
 
 - Validate behavior of upstream services and monitoring systems when Lambda functions respond slowly
 - Test timeout configurations and latency tolerance across distributed systems
@@ -25,5 +25,5 @@ Activation and deactivation of failure modes typically complete within 5 seconds
 |-----------------|-----------------------------------------------------------------------|---------|
 | Duration        | Duration of the attack.                                               | 30s     |
 | Rate            | Percentage of invocations affected (100 = all invocations, 50 = half) | 100%    |
-| Minimum Latency | Minimum latency to inject per invocation                              | 500ms   |
-| Maximum Latency | Maximum latency to inject per invocation                              | 500ms   |
+| Minimum latency | Minimum latency to inject per invocation                              | 500ms   |
+| Maximum latency | Maximum latency to inject per invocation                              | 500ms   |

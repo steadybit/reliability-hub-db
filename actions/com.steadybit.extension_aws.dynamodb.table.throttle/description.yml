@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.dynamodb.table.throttle
-label: Change Read/Write Table Capacity
+label: Change read/write table capacity
 description: Temporarily lower a PROVISIONED-mode DynamoDB table's read + write capacity (table and all GSIs) to force ProvisionedThroughputExceededException.
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
