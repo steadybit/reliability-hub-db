@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_jenkins.job.run
-label: Run Jenkins Job
+label: Run Jenkins job
 description: Start a Jenkins build job
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
