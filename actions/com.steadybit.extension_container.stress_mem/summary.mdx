@@ -6,12 +6,12 @@ Stresses a specific amount of memory using ongoing memory allocations, reads and
 
 The memory is allocated inside the target container's cgroup, so it counts against the container's memory limit. When the limit is reached, the container's processes may be OOM-killed. For a container without a memory limit, the memory is taken from the host and can put the whole node under memory pressure. Even with a limit, neighbouring workloads can be affected on overcommitted nodes, where the limits of all containers add up to more than the node's memory.
 
-Note that this can cause systems to trip the Linux Kernel OOM killer without enough physical or swap Memory.
+Note that this can cause systems to trip the Linux kernel OOM killer without enough physical or swap memory.
 
 > This action uses `stress-ng` to stress the Memory. In addition to memory consumption, due to the ongoing memory allocations, reads, and writes, CPU usage will also increase.
 > If not enough CPU is available, then this attack might fail to allocate all specified Memory.
 
-If you want to fill up the Memory without stressing the CPU, use the [Fill Memory](/action/com.steadybit.extension_container.fill_mem) action.
+If you want to fill up the memory without stressing the CPU, use the [Fill memory](/action/com.steadybit.extension_container.fill_mem) action.
 
 # Use cases
 

@@ -17,9 +17,9 @@ The host's resources are still shared between containers. Neighbouring workloads
 | Parameter             | Description                                        | Default   |
 |-----------------------|----------------------------------------------------|-----------|
 | Load on container CPU | How much CPU load should be inflicted?             | 80%       |
-| Container CPUs        | How many workers should be used to stress the CPU? | All Cores |
+| Container CPUs        | How many workers should be used to stress the CPU? | All cores |
 | Duration              | How long should CPU be consumed?                   | 30s       |
 
 # Frequently asked questions (FAQs)
 ## Q: My container has a limit of 500m, set the attack to 100% load but only observe 35-45% CPU usage. Why?
-**A:** `stress-ng` under the hood generates the load and tries to meet the targeted load, but the Kernel scheduler may assign fewer CPU time slots to the process, resulting in lower CPU usage than desired. For target containers with a higher limit, the desired CPU load is more likely to be met.
+**A:** `stress-ng` under the hood generates the load and tries to meet the targeted load, but the kernel scheduler may assign fewer CPU time slots to the process, resulting in lower CPU usage than desired. For target containers with a higher limit, the desired CPU load is more likely to be met.

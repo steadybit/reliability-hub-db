@@ -1,13 +1,13 @@
 # Introduction to the Splunk extension
 The Steadybit Splunk extension bridges the world of Steadybit and Splunk Observability Cloud.
-The extension adds checks to your Chaos Engineering experiments to validate Splunk detector / SLO state and reports events of your experiments to Splunk [as custom events to ease correlation](https://docs.splunk.com/observability/en/metrics-and-metadata/view-data-events.html#custom-events).
+The extension adds checks to your chaos engineering experiments to validate Splunk detector / SLO state and reports events of your experiments to Splunk [as custom events to ease correlation](https://docs.splunk.com/observability/en/metrics-and-metadata/view-data-events.html#custom-events).
 
 # Integration and functionality
 Integration of Splunk into Steadybit works via the Splunk Observability Cloud API.
-Thus, all you need is a Splunk's [Access Token](https://docs.splunk.com/observability/en/admin/authentication/authentication-tokens/tokens.html) with api and ingest permissions.
+Thus, all you need is a Splunk's [access token](https://docs.splunk.com/observability/en/admin/authentication/authentication-tokens/tokens.html) with api and ingest permissions.
 
 ## Integration of Splunk in Steadybit
-With the [Detector Check](/action/com.steadybit.extension_splunk.detector.check) and [SLO Check](/action/com.steadybit.extension_splunk.slo.check) you can integrate your Splunk detectors/SLOs into your experiments.
+With the [Detector check](/action/com.steadybit.extension_splunk.detector.check) and [SLO check](/action/com.steadybit.extension_splunk.slo.check) you can integrate your Splunk detectors/SLOs into your experiments.
 Verify that the Splunk detector or SLO notice a fault injected by Steadybit to check that your observability strategy is working as expected.
 
 ## Integration of Steadybit in Splunk
