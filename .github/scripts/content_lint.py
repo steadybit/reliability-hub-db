@@ -138,7 +138,7 @@ NAMES = set("""
     Datadog Dynatrace Grafana Prometheus Instana Splunk Relic AppDynamics Honeycomb Gatling JMeter
     Postman Jenkins Kafka RabbitMQ Redis Valkey Memcached Postgres PostgreSQL MySQL Oracle Cassandra
     Elasticsearch OpenSearch MongoDB Kong Istio Envoy Linkerd Traefik Nginx Spring Boot Java Quarkus
-    Netty Tomcat Jetty Helm Argo Rollout Rollouts Terraform Consul Vault Fargate Lambda Aurora ElastiCache
+    Netty Tomcat Jetty Helm Argo Rollout Rollouts Terraform Consul Vault Fargate Lambda Lambdas Aurora ElastiCache
     ZooKeeper Zookeeper Spanner Pub Sub Bigtable Memorystore Cosmos Entra Okta GitHub GitLab Slack Jira
     Loki Tempo Mimir Kibana Jaeger OpenTelemetry Python Go Node TypeScript JavaScript Ruby Rust Kotlin
     Ubuntu Debian Alpine OpenShift Rancher Tanzu VMware Cloudflare Akamai Chaos Toolkit Hub Reliability
@@ -157,7 +157,7 @@ NAME_PHRASES = [
     "Availability Zone", "Availability Zones", "Auto Scaling", "Elastic Load Balancing",
     "Elastic Beanstalk", "Elastic Compute Cloud", "Application Load Balancer", "Network Load Balancer",
     "Fault Injection Simulator", "Fault Injection Service", "Systems Manager", "Secrets Manager",
-    "API Gateway", "Amazon MQ", "Well-Architected Framework",
+    "API Gateway", "API Gateways", "Application Gateways", "HTTP Host", "Amazon MQ", "Well-Architected Framework",
     "Event Hubs", "Event Hub", "Event Grid", "Service Bus", "Container Apps", "App Service", "App Configuration",
     "Azure Functions", "Azure Function", "Function App", "Function Apps", "Virtual Machines", "Virtual Machine",
     "Scale Sets", "Scale Set", "Front Door", "Traffic Manager", "Key Vault", "Cosmos DB", "Load Balancer",
