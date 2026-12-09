@@ -153,7 +153,7 @@ NAMES = set("""
 NAME_PHRASES = [
     "Reliability Hub", "Steadybit Hub", "New Relic", "Microsoft SQL Server", "SQL Server", "Shopping Demo",
     "Cloud Foundry", "Google Cloud", "Compute Engine", "Cloud Run", "Cloud SQL", "Cloud Storage",
-    "Cloud Functions", "Cloud DNS", "Cloud NAT", "App Engine", "Persistent Disk", "Pub/Sub",
+    "Cloud Functions", "Cloud DNS", "Cloud NAT", "App Engine", "Persistent Disk", "Persistent Disks", "Pub/Sub",
     "Availability Zone", "Availability Zones", "Auto Scaling", "Elastic Load Balancing",
     "Elastic Beanstalk", "Elastic Compute Cloud", "Application Load Balancer", "Network Load Balancer",
     "Fault Injection Simulator", "Fault Injection Service", "Systems Manager", "Secrets Manager",

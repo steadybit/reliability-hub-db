@@ -4,7 +4,7 @@ This action triggers a failover of a `REGIONAL` (high-availability) Cloud SQL in
 
 The extension fetches the instance's current `settingsVersion` and passes it in the `FailoverContext`, so Cloud SQL will reject the failover if the instance configuration was mutated between our read and our write (optimistic-concurrency safety).
 
-# Use Cases
+# Use cases
 
 - Verify that connection pools reconnect cleanly when the database endpoint's underlying zone changes.
 - Measure end-to-end downtime seen by the application during a failover.

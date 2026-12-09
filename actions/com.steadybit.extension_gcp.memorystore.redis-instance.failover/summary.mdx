@@ -4,7 +4,7 @@ This action triggers a failover of a `STANDARD_HA` Memorystore for Redis instanc
 
 The endpoint host (`10.x.x.x`) is stable across the swap; only the underlying zone changes.
 
-# Use Cases
+# Use cases
 
 - Verify that clients using client-side connection pools cleanly reconnect and re-establish tracking / auth after the primary flips.
 - Understand the performance impact of a cold cache immediately after failover, and how quickly the read/write hit-rate recovers.
