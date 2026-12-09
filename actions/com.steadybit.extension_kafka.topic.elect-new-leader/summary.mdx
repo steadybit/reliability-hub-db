@@ -4,11 +4,11 @@ Triggers a partition leader election for a given topic by electing the preferred
 
 **Warning:** This action modifies the replica assignment order to force the election. The replica order change persists after the action completes — it is not automatically rolled back.
 
-# Use Cases
+# Use cases
 
  - Trigger a leader election to test how producers and consumers handle the brief unavailability during leader transitions.
  - Force an election before the automatic imbalance threshold kicks in, to test the election path in a controlled manner.
- - Combine with `Check Partitions` (using `expectedChanges: leader changed`) to verify the election was observed.
+ - Combine with `Check partitions` (using `expectedChanges: leader changed`) to verify the election was observed.
 
 # Parameters
 

@@ -1,4 +1,4 @@
 ---
 - type: image
   src: limit.png
-  alt: The action "Limit Connection Creation Rate" within the experiment editor.
+  alt: The action "Limit connection creation rate" within the experiment editor.

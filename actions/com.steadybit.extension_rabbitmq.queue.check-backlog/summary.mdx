@@ -4,7 +4,7 @@ Monitors the total message count (backlog) in a RabbitMQ queue during an experim
 
 This action targets **queues**, not nodes. For node-level monitoring (node down, alarms), use `Check Node` instead.
 
-# Use Cases
+# Use cases
 
  - Fail the experiment if the queue backlog grows beyond an acceptable threshold during a consumer fault injection.
  - Verify that consumers keep up with message production while injecting network latency on consumer pods.

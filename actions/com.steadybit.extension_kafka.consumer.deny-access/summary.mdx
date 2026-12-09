@@ -6,7 +6,7 @@ Blocks a Kafka user from accessing a specific topic by creating a deny ACL rule 
 
 Kafka ACL security must be enabled on the cluster. This action uses Kafka's built-in ACL mechanism — it will not work on clusters without authorization configured.
 
-# Use Cases
+# Use cases
 
  - Block a consumer from reading a topic to observe how the application handles authorization errors.
  - Combine with `Delete Records` to first block the consumer, then delete records, and observe how the consumer reacts to a gap in records when access is restored.
