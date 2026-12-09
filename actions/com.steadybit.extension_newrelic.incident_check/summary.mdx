@@ -9,7 +9,7 @@ Experiments can be aborted and marked as failed when the incident check's actual
 This helps to implement pre-/post-conditions and invariants.
 For example, to only start an experiment when the system is healthy.
 
-# Use Cases
+# Use cases
 
  - Pre-/postcondition or invariant for any experiment.
  - Verify that incidents are triggered during experiments.
@@ -19,7 +19,7 @@ For example, to only start an experiment when the system is healthy.
 | Parameter                | Description                                                                    | Default                       |
 |--------------------------|--------------------------------------------------------------------------------|-------------------------------|
 | Duration                 | How long should steadybit check for incidents ?                                | 30s                           |
-| Incident Priority Filter | Which incident priorities should be reported                                   | LOW, MEDIUM, HIGH, CRITICAL   |
-| Entity Tag Filter        | (optional) Filter Incidents based on tags of their related entities            |                               |
+| Incident priority filter | Which incident priorities should be reported                                   | LOW, MEDIUM, HIGH, CRITICAL   |
+| Entity tag filter        | (optional) Filter incidents based on tags of their related entities            |                               |
 | Condition                | If you pick a condition, the experiment will fail if the condition is not met. | No check, only show incidents |
-| Condition Check Mode     | How often should the status be expected. "At least once" or "All the time"     | allTheTime                    |
+| Condition check mode     | How often should the status be expected. "At least once" or "All the time"     | allTheTime                    |

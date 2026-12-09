@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_dynatrace.create_maintenance_window
-label: Create Maintenance Window
+label: Create maintenance window
 description: Creates a maintenance window in Dynatrace
 icon: |
   <?xml version="1.0" encoding="utf-8"?>
