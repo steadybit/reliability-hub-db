@@ -2,9 +2,9 @@
 
 Sets a short TTL on string keys matching a pattern in a Redis database to force them to expire, simulating sudden cache invalidation. Non-string keys (hashes, lists, sets, etc.) are skipped. When the attack ends, expired keys can optionally be restored with their original values and TTLs.
 
-This action targets **Redis databases** (not instances). For instance-level memory pressure, use `Limit MaxMemory` instead. For connection-level faults, use `Exhaust Connections`.
+This action targets **Redis databases** (not instances). For instance-level memory pressure, use `Limit MaxMemory` instead. For connection-level faults, use `Exhaust connections`.
 
-# Use Cases
+# Use cases
 
  - Simulate sudden cache invalidation to test cache rebuild performance and thundering-herd resilience.
  - Verify session expiration handling by expiring session keys and observing application behavior.
@@ -15,7 +15,7 @@ This action targets **Redis databases** (not instances). For instance-level memo
 | Parameter       | Description                                                                                                                                             | Default |
 |-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | Duration        | How long the attack should last.                                                                                                                        | 60s     |
-| Key Pattern     | Key pattern to match (e.g., `session:*`, `cache:*`). Uses Redis `SCAN` glob-style matching. Only string keys are affected; non-string keys are skipped. |         |
+| Key pattern     | Key pattern to match (e.g., `session:*`, `cache:*`). Uses Redis `SCAN` glob-style matching. Only string keys are affected; non-string keys are skipped. |         |
 | TTL (seconds)   | Time-to-live to set on matched keys. Keys expire after this duration.                                                                                   | 5       |
 | Max Keys        | Maximum number of keys to affect. Set to 0 for unlimited. Use this to limit blast radius in production.                                                 | 100     |
-| Restore on Stop | (optional) Restore expired keys with their original values and TTLs when the attack ends. Strongly recommended to prevent data loss.                    | true    |
+| Restore on stop | (optional) Restore expired keys with their original values and TTLs when the attack ends. Strongly recommended to prevent data loss.                    | true    |

@@ -1,8 +1,8 @@
-# Introduction to the RabbitMQ Extension
+# Introduction to the RabbitMQ extension
 
 The Steadybit RabbitMQ Extension allows you to inject chaos into RabbitMQ clusters and observe how your system behaves under stress conditions affecting queues, exchanges, nodes, and message flow.
 
-## Integration and Functionality
+## Integration and functionality
 
 Integration of RabbitMQ into Steadybit works via the official [RabbitMQ Management Plugin](https://www.rabbitmq.com/management.html) and its [HTTP API](https://www.rabbitmq.com/docs/http-api-reference), using the [rabbithole](https://github.com/michaelklishin/rabbit-hole) Go client library.
 
@@ -30,7 +30,7 @@ Each discovered resource becomes a Steadybit **target**, allowing you to apply a
 
 The extension supports dynamic chaos actions, including:
 
-- **Alter Queue Max Length (Policy)**
+- **Alter queue max length (policy)**
 Dynamically enforces a `max-length` limit on a queue using a temporary RabbitMQ policy.
 Useful to simulate queue overflow and message drops under constrained storage.
 
@@ -45,11 +45,11 @@ Sends messages through an exchange at a fixed rate or in fixed quantity — deli
 ### Checks
 
 Monitor RabbitMQ system health or message flow:
-- **Queue Backlog Check** — Verify message number
+- **Queue backlog check** — Verify message number
 - **Cluster Node Check** — Detect node unavailability or node alarms.
 
 ---
 
-## Installation and Setup
+## Installation and setup
 
 To integrate the RabbitMQ extension with your environment, follow our [setup guide](https://github.com/steadybit/extension-rabbitmq#installation).

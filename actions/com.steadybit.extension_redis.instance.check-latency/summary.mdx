@@ -2,9 +2,9 @@
 
 Monitors Redis response latency by sending `PING` commands and fails the experiment if the response time exceeds the configured threshold.
 
-This check is designed to be combined with attacks that affect Redis responsiveness, such as `Pause Clients` or network-level fault injections. For monitoring connection counts, use `Connection Count Check` instead.
+This check is designed to be combined with attacks that affect Redis responsiveness, such as `Pause Clients` or network-level fault injections. For monitoring connection counts, use `Connection count check` instead.
 
-# Use Cases
+# Use cases
 
  - Verify that Redis response latency stays within SLO bounds during a `Pause Clients` attack with `WRITE` mode (reads should remain fast).
  - Detect latency spikes during chaos experiments that inject network latency or CPU stress on the Redis host.
@@ -15,5 +15,5 @@ This check is designed to be combined with attacks that affect Redis responsiven
 | Parameter        | Description                                                                                                                                                                 | Default |
 |------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | Duration         | How long the check runs. Latency is measured continuously by sending PING commands for this duration.                                                                       | 60s     |
-| Max Latency (ms) | Maximum allowed response latency in milliseconds. If any PING response exceeds this threshold, the experiment fails.                                                        | 100     |
+| Max latency (ms) | Maximum allowed response latency in milliseconds. If any PING response exceeds this threshold, the experiment fails.                                                        | 100     |
 | Fail early       | (optional) If enabled, the check fails as soon as the threshold is exceeded. If disabled, it keeps monitoring for the whole duration and only fails at the end of the step. | false   |

@@ -2,9 +2,9 @@
 
 Monitors Redis memory usage and fails the experiment if a threshold is exceeded. Supports both percentage-of-maxmemory and absolute MB thresholds. At least one threshold must be enabled (non-zero).
 
-This check is designed to be combined with attacks that affect memory, such as `Limit MaxMemory` or `Force Cache Expiration`. For connection monitoring, use `Connection Count Check` instead.
+This check is designed to be combined with attacks that affect memory, such as `Limit MaxMemory` or `Force cache expiration`. For connection monitoring, use `Connection count check` instead.
 
-# Use Cases
+# Use cases
 
  - Set a memory guardrail during a `Limit MaxMemory` attack to fail the experiment if memory usage spirals out of control.
  - Monitor memory usage during chaos experiments to detect memory leaks or unexpected memory pressure.
@@ -15,6 +15,6 @@ This check is designed to be combined with attacks that affect memory, such as `
 | Parameter          | Description                                                                                                                                                                 | Default |
 |--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | Duration           | How long the check runs. Memory usage is polled continuously for this duration.                                                                                             | 60s     |
-| Max Memory Percent | (optional) Maximum allowed memory usage as a percentage of the configured `maxmemory`. Set to 0 to disable percentage-based checking.                                       | 80      |
-| Max Memory (MB)    | (optional) Maximum allowed memory usage in MB (0 to disable).                                                                                                               | 0       |
+| Max memory percent | (optional) Maximum allowed memory usage as a percentage of the configured `maxmemory`. Set to 0 to disable percentage-based checking.                                       | 80      |
+| Max memory (MB)    | (optional) Maximum allowed memory usage in MB (0 to disable).                                                                                                               | 0       |
 | Fail early         | (optional) If enabled, the check fails as soon as the threshold is exceeded. If disabled, it keeps monitoring for the whole duration and only fails at the end of the step. | false   |

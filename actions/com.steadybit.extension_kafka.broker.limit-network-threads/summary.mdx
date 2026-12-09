@@ -6,7 +6,7 @@ Dynamically modifies the broker's [num.network.threads](https://docs.confluent.i
 
 Kafka restricts large changes to its current configuration. If the requested number of network threads falls outside the permissible range, the extension applies intermediate adjustments incrementally until the target value is achieved.
 
-# Use Cases
+# Use cases
 
  - Reduce network threads to simulate a broker under heavy network load and test client timeout/retry behavior.
  - Verify that producers and consumers handle degraded broker responsiveness without data loss.
@@ -16,5 +16,5 @@ Kafka restricts large changes to its current configuration. If the requested num
 | Parameter                 | Description                                                                                                                                                                                                                                                                                  | Default |
 |---------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | Duration                  | How long the configuration change stays in effect. The original `num.network.threads` value is automatically restored when the duration expires.                                                                                                                                             | 60s     |
-| Number of Network Threads | The target number of network threads per broker. Set to a low value (e.g., 1) to severely limit the broker's network request processing capacity. The original value is restored at the end of the attack. The change may be applied incrementally if Kafka's permissible range requires it. | 4       |
+| Number of network threads | The target number of network threads per broker. Set to a low value (e.g., 1) to severely limit the broker's network request processing capacity. The original value is restored at the end of the attack. The change may be applied incrementally if Kafka's permissible range requires it. | 4       |
 
