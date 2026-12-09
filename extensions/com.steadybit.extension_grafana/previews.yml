@@ -3,7 +3,7 @@
   id: dd2jbbW2yyI
 - type: image
   src: steadybit_experiment_editor.png
-  alt: Steadybit's "Alert Rule Check" allows you to verify the behaviour of your Grafana alert rules.
+  alt: Steadybit's "Alert rule check" allows you to verify the behaviour of your Grafana alert rules.
 - type: image
   src: steadybit_grafana_experiment_execution_run_log.png
   alt: The run log showing that an experiment completed because the alert rule state is the one expected for this kind of failure.
