@@ -1,6 +1,6 @@
 # Introduction to the RabbitMQ extension
 
-The Steadybit RabbitMQ Extension allows you to inject chaos into RabbitMQ clusters and observe how your system behaves under stress conditions affecting queues, exchanges, nodes, and message flow.
+The Steadybit RabbitMQ extension allows you to inject chaos into RabbitMQ clusters and observe how your system behaves under stress conditions affecting queues, exchanges, nodes, and message flow.
 
 ## Integration and functionality
 
@@ -34,10 +34,10 @@ The extension supports dynamic chaos actions, including:
 Dynamically enforces a `max-length` limit on a queue using a temporary RabbitMQ policy.
 Useful to simulate queue overflow and message drops under constrained storage.
 
-- **Publish Messages**
+- **Publish messages**
 Sends messages to one or more queues at a fixed rate or in fixed quantity to simulate load and measure consumer throughput.
 
-- **Publish Messages to Exchange**
+- **Publish messages to exchange**
 Sends messages through an exchange at a fixed rate or in fixed quantity — delivery follows the exchange type and its bindings, so you can test fanout distribution and topic routing selectivity. Unroutable messages count as failures.
 
 ---
@@ -46,7 +46,7 @@ Sends messages through an exchange at a fixed rate or in fixed quantity — deli
 
 Monitor RabbitMQ system health or message flow:
 - **Queue backlog check** — Verify message number
-- **Cluster Node Check** — Detect node unavailability or node alarms.
+- **Cluster node check** — Detect node unavailability or node alarms.
 
 ---
 

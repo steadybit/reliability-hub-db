@@ -1,6 +1,6 @@
 # Introduction to the New Relic extension
 The Steadybit New Relic extension bridges the world of Steadybit and New Relic.
-The extension adds checks to your Chaos Engineering experiments to validate detection of New Relic incidents and the state of workloads.
+The extension adds checks to your chaos engineering experiments to validate detection of New Relic incidents and the state of workloads.
 Furthermore it reports events of your experiments to New Relic to ease correlation.
 
 
@@ -8,19 +8,19 @@ Furthermore it reports events of your experiments to New Relic to ease correlati
 
 ## Integration of New Relic in Steadybit
 
-Integration of New Relic into Steadybit works via the New Relic GraphQL API. All you need is an API Key and the base URL of your New Relic API.
+Integration of New Relic into Steadybit works via the New Relic GraphQL API. All you need is an API key and the base URL of your New Relic API.
 
-With the [Incident Check](/action/com.steadybit.extension_newrelic.incident_check) you can integrate your New Relic incidents into your experiments.
+With the [Incident check](/action/com.steadybit.extension_newrelic.incident_check) you can integrate your New Relic incidents into your experiments.
 Check that your observability strategy is working as expected by verifying that New Relic notices a problem which is injected by Steadybit.
 
-With the [Workload Check](/action/com.steadybit.extension_newrelic.workload_check) you can check the state of a workload.
+With the [Workload check](/action/com.steadybit.extension_newrelic.workload_check) you can check the state of a workload.
 
 With the [Create muting rule](/action/com.steadybit.extension_newrelic.create_muting_rule) you can mute your alerting during an experiment to avoid false alarms and avoid incident processes.
 
 
 ## Integration of Steadybit in New Relic
 
-This type of integration is using the Insight Collector API of New Relic. You need an API Key of Type "LICENSE" and the base URL of your New Relic API.
+This type of integration is using the Insight Collector API of New Relic. You need an API key of type "LICENSE" and the base URL of your New Relic API.
 
 The extension automatically reports experiment executions to New Relic which helps you to correlate detected incidents in New Relic.
 

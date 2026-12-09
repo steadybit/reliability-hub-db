@@ -5,7 +5,7 @@ With this extension you are able to check your http endpoints for availability a
 # Use cases
 
  - Check if your http endpoints are available within a given amount of checks
- - Verify that an attack breaks requests the way you intend, e.g. expect a connection reset during a Reset TCP/HTTP(s) Connection attack
+ - Verify that an attack breaks requests the way you intend, e.g. expect a connection reset during a Reset TCP/HTTP(s) connection attack
 
 # Parameters
 
@@ -14,8 +14,8 @@ With this extension you are able to check your http endpoints for availability a
 | Duration                          | In which timeframe should the specified requests be executed?                                                                                           | 2s           |
 | HTTP method                       | The HTTP method to use                                                                                                                                  | GET          |
 | Target URL                        | The URL to check.                                                                                                                                       |              |
-| HTTP body                         | (optional) The HTTP Body.                                                                                                                               |              |
-| HTTP headers                      | (optional) The HTTP Headers.                                                                                                                            |              |
+| HTTP body                         | (optional) The HTTP body.                                                                                                                               |              |
+| HTTP headers                      | (optional) The HTTP headers.                                                                                                                            |              |
 | Number of requests                | Fixed total number of requests, distributed evenly across the duration.                                                                                 | 1            |
 | Required success rate             | Percentage of requests that must be successful. Evaluated at the end of the duration.                                                                   | 100          |
 | Required response status codes    | HTTP status codes considered as success. Supports ranges with '-' and multiple codes delimited by ';', e.g. '200-399;429'. For requests without a response, use the tokens listed under Details, e.g. '503;reset'. | 200-299      |
@@ -51,7 +51,7 @@ Each failed request reports its type as **Error type** in the result widget. A f
 
 ## Keep-alive
 
-When **Keep-Alive** is enabled, connections are reused between requests: DNS lookup, TCP connect and TLS handshake only happen when a new connection is opened. With 'Time to last byte', the measured response time of a reused connection is therefore shorter, and connection-level faults (e.g. delayed connects or failing TLS handshakes) only affect requests that open a new connection. Leave it disabled to check connection setup on every request.
+When **Keep-alive** is enabled, connections are reused between requests: DNS lookup, TCP connect and TLS handshake only happen when a new connection is opened. With 'Time to last byte', the measured response time of a reused connection is therefore shorter, and connection-level faults (e.g. delayed connects or failing TLS handshakes) only affect requests that open a new connection. Leave it disabled to check connection setup on every request.
 
 # Self-signed certificates
 

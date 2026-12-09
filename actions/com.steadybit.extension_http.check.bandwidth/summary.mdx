@@ -20,7 +20,7 @@ It is intended to detect significant bandwidth changes, not to provide precise t
 |-------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | Duration                      | In which timeframe should the bandwidth be measured?                                                                                                       | 10s     |
 | Target URL                    | The URL to download from for bandwidth measurement.                                                                                                        |         |
-| HTTP headers                  | (optional) The HTTP Headers.                                                                                                                               |         |
+| HTTP headers                  | (optional) The HTTP headers.                                                                                                                               |         |
 | Concurrent requests           | Number of parallel requests to execute simultaneously. More concurrent requests generate more traffic to saturate the available bandwidth. (min 1, max 50) | 5       |
 | Required success rate         | Percentage of measurement windows that must be within the bandwidth thresholds. Evaluated at the end of the duration.                                      | 100     |
 | Minimum bandwidth             | (optional) Minimum expected download bandwidth. Leave empty to skip.                                                                                       |         |
@@ -33,7 +33,7 @@ It is intended to detect significant bandwidth changes, not to provide precise t
 
 # Keep-alive
 
-When **Keep-Alive** is enabled, connections are reused between requests: DNS lookup, TCP connect and TLS handshake only happen when a new connection is opened, so connection-level faults (e.g. delayed connects or failing TLS handshakes) only affect requests that open a new connection. Leave it disabled to include connection setup in every request.
+When **Keep-alive** is enabled, connections are reused between requests: DNS lookup, TCP connect and TLS handshake only happen when a new connection is opened, so connection-level faults (e.g. delayed connects or failing TLS handshakes) only affect requests that open a new connection. Leave it disabled to include connection setup in every request.
 
 # Self-signed certificates
 

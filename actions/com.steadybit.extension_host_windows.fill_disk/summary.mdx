@@ -13,10 +13,10 @@ Fill the host's disk with random data for a given duration.
 |------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
 | Duration   | How long should the disk be filled?                                                                                                                                                   | 30s                                                            |
 | Mode       | Decide how to specify the amount to fill the disk: <br/> *overall percentage of filled disk space in percent*, <br/> *Megabytes to write*,<br/> *Megabytes to leave free on disk*     | overall percentage of filled disk space in percent (*PERCENT*) |
-| Size       | Depending on the mode, specify the percentage of filled disk space or the number of Megabytes to be written or left free.                                                             | 80                                                             |
+| Size       | Depending on the mode, specify the percentage of filled disk space or the number of megabytes to be written or left free.                                                             | 80                                                             |
 | Path       | Path where the file should be written                                                                                                                                                 | C:\                                                            |
 | Method     | Should the disk be filled all at once (using `fsutil new`) or gradually over time (using `dd`)?                                                                                       | at once (*AT_ONCE*)                                            |
-| Block Size | Only applicable for method over time (`dd`): The block size when writing the file. If the block size is larger than the size value, the attack uses the size value as the block size. | 5                                                              |
+| Block size | Only applicable for method over time (`dd`): The block size when writing the file. If the block size is larger than the size value, the attack uses the size value as the block size. | 5                                                              |
 
 # Frequently asked questions (FAQs)
 ## Q: What is the difference between the available modes?

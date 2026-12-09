@@ -139,7 +139,7 @@
           "metricQueries": [
             {
               "id": "954f8e17-d25a-42e8-aa85-3d3bac21e913",
-              "label": "Container Ready Status",
+              "label": "Container ready status",
               "parameters": {
                 "query": "[[prometheusMetric]]"
               }
