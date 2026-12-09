@@ -1,7 +1,7 @@
 ---
 id: com.steadybit.extension_gcp.mig.delete-instances
 label: Recreate MIG instances
-description: Recreates a percentage of RUNNING instances in a Managed Instance Group. The MIG's targetSize is preserved. Not reversible.
+description: Recreates a percentage of RUNNING instances in a managed instance group. The MIG's targetSize is preserved. Not reversible.
 icon: |
   <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M380.7,396.7h-249.3c-8.8,0-16-7.2-16-16v-249.3c0-8.8,7.2-16,16-16h249.3c8.8,0,16,7.2,16,16v249.3c0,8.8-7.2,16-16,16ZM147.3,364.7h217.3v-217.3h-217.3v217.3Z" fill="currentColor" />

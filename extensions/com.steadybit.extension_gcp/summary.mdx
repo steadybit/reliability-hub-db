@@ -9,7 +9,7 @@ The extension currently discovers and, where applicable, injects faults against:
 | Service | Discovery | Attacks |
 |---------|:---------:|--------|
 | Compute Engine (VMs) | ✓ | Change VM state (reset, stop, delete, suspend) |
-| Managed Instance Group | ✓ | Recreate a percentage of running instances |
+| Managed instance group | ✓ | Recreate a percentage of running instances |
 | GKE cluster | ✓ | — |
 | GKE node pool | ✓ | Recreate a percentage of node instances |
 | Cloud NAT | ✓ | Disassociate the NAT for the attack duration (auto-restored on stop) |
@@ -23,7 +23,7 @@ The extension currently discovers and, where applicable, injects faults against:
 
 Discovery-only targets are still useful — they let you write experiment selectors that reference the GCP resource inventory (for example, "any experiment that touches a Cloud Run service tagged environment=prod").
 
-# Further Support for Managed Services
+# Further support for managed services
 While the GCP extension provides integrations to managed services via GCP APIs, we also offer deeper integration for the following services based on the underlying technology.
 
 ## Google Kubernetes Engine (GKE)

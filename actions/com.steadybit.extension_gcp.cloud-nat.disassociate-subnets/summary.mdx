@@ -4,7 +4,7 @@ This action removes a Cloud NAT gateway from its Cloud Router for the duration o
 
 At Prepare time, the extension snapshots the NAT's full configuration (subnetwork bindings, NAT IP allocation, log config, timeouts, source range mode) via a protobuf marshal. At Start, the NAT is removed from the router. At Stop, the snapshot is re-attached — restoring the exact prior configuration byte-for-byte, including any custom timeouts or manual IP allocations.
 
-# Use Cases
+# Use cases
 
 - Verify that services depending on external APIs have retry, circuit-breaker, or fallback behavior when egress disappears.
 - Validate monitoring and alerting on outbound connectivity loss (blackholed egress is a common real-world failure mode).
