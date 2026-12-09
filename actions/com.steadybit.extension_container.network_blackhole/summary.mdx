@@ -31,11 +31,11 @@ By default, localhost traffic (`127.0.0.0/8`, `::1`) in the target's network nam
 this also blocks traffic between them over `localhost`, e.g. between an application and its sidecar.
 
 - Only localhost traffic matching the include restrictions is blocked. Without restrictions, **all** localhost traffic
-  in the pod is blocked, including sidecars such as service mesh proxies. Use *Include Ports* to target a single
+  in the pod is blocked, including sidecars such as service mesh proxies. Use *Include ports* to target a single
   container's port.
 - Only the address families of the include restrictions are affected: with IPv4 includes only, `::1` keeps working.
 - While the attack runs, the namespace's default routing rule for local traffic (`0: from all lookup local`) is
   replaced and restored when the attack ends. If that default rule is missing, the attack doesn't start.
 - A Block traffic attack with this option can't run at the same time as another Block traffic attack on the same container; the second attack fails to start.
 - If the target container uses the host network, the option blocks the host's localhost traffic (e.g. probes or
-  agents on `127.0.0.1`), except the extension's own ports. Use *Fail on Host Network* to prevent this.
+  agents on `127.0.0.1`), except the extension's own ports. Use *Fail on host network* to prevent this.
