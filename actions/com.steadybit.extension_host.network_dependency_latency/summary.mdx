@@ -1,6 +1,6 @@
 # Introduction
 
-Adds latency to calls to a specific **dependency**, identified by hostname at layer 7 (TLS SNI / HTTP Host). Unlike *Network delay*, which slows **all** traffic to an IP or CIDR, this slows only the traffic to the named dependency — and it works over HTTPS (with an interception CA, see *HTTPS*) and for endpoints served by shared or rotating IPs.
+Adds latency to calls to a specific **dependency**, identified by hostname at layer 7 (TLS SNI / HTTP Host). Unlike *Delay outgoing traffic*, which slows **all** traffic to an IP or CIDR, this slows only the traffic to the named dependency — and it works over HTTPS (with an interception CA, see *HTTPS*) and for endpoints served by shared or rotating IPs.
 
 # Prerequisites
 
