@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_newrelic.workload_check
-label: Workload Check
+label: Workload check
 description: Checks the state of a given workload in New Relic
 icon: |
   <?xml version="1.0" encoding="utf-8"?>

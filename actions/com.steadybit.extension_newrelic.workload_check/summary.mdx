@@ -9,7 +9,7 @@ Experiments can be aborted and marked as failed when the workload check's actual
 This helps to implement pre-/post-conditions and invariants.
 For example, to only start an experiment when the system is healthy.
 
-# Use Cases
+# Use cases
 
  - Pre-/postcondition or invariant for any experiment.
  - Verify that incidents are triggered during experiments.
@@ -19,5 +19,5 @@ For example, to only start an experiment when the system is healthy.
 | Parameter            | Description                                                                | Default                                             |
 |----------------------|----------------------------------------------------------------------------|-----------------------------------------------------|
 | Duration             | How long should steadybit check the state of the workload ?                | 30s                                                 |
-| Expected States      | Which states are expected?                                                 | OPERATIONAL, DEGRADED, DISRUPTED, CRITICAL, UNKNOWN |
-| Condition Check Mode | How often should the status be expected. "At least once" or "All the time" | allTheTime                                          |
+| Expected states      | Which states are expected?                                                 | OPERATIONAL, DEGRADED, DISRUPTED, CRITICAL, UNKNOWN |
+| Condition check mode | How often should the status be expected. "At least once" or "All the time" | allTheTime                                          |

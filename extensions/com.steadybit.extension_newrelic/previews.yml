@@ -6,16 +6,16 @@
   alt: An New Relic dashboard showing Steadybit Experiment Runs.
 - type: image
   src: create-muting-rule.png
-  alt: The experiment editor shows an experiment with a Create Muting Rule Action.
+  alt: The experiment editor shows an experiment with a Create muting rule action.
 - type: image
   src: incident-check.png
-  alt: The experiment editor shows an experiment with an Incident Check Action.
+  alt: The experiment editor shows an experiment with an Incident check action.
 - type: image
   src: incident-check-results.png
-  alt: The experiment run view showing the result of an Incident Check Action.
+  alt: The experiment run view showing the result of an Incident check action.
 - type: image
   src: workload-check.png
-  alt: The experiment editor shows an experiment with a Workflow Check Action.
+  alt: The experiment editor shows an experiment with a Workload check action.
 - type: image
   src: workload-check-results.png
-  alt: The experiment run view showing the result of a Workflow Check Action.
+  alt: The experiment run view showing the result of a Workload check action.

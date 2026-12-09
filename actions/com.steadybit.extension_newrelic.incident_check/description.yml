@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_newrelic.incident_check
-label: Incident Check
+label: Incident check
 description: Checks if there are any open incidents in New Relic
 icon: |
   <?xml version="1.0" encoding="utf-8"?>

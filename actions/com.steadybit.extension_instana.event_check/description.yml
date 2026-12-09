@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_instana.event_check
-label: Event Check
+label: Event check
 description: Checks if there are any events in Instana
 icon: |
   <?xml version="1.0" encoding="utf-8"?>

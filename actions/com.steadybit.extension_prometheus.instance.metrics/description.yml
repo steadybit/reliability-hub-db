@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_prometheus.instance.metrics
-label: Prometheus Metrics
+label: Prometheus metrics
 description: Gather and check Prometheus metrics
 icon: |
   <svg

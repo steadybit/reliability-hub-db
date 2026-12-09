@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_dynatrace.problem_check
-label: Problem Check
+label: Problem check
 description: Checks if there are any problems in Dynatrace
 icon: |
   <?xml version="1.0" encoding="utf-8"?>

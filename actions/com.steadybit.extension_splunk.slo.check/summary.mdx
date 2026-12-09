@@ -6,7 +6,7 @@ Experiments can be aborted and marked as failed when the Splunk SLO check's actu
 
 At last, to help you understand the SLO states and how they evolved, the run view also contains a state visualization. Through this visualization, you can see what states the SLO had throughout the experiment execution.
 
-# Use Cases
+# Use cases
 
  - Pre-/postcondition or invariant for any experiment.
  - Verify that alerts are triggered during incidents.
@@ -16,6 +16,6 @@ At last, to help you understand the SLO states and how they evolved, the run vie
 | Parameter                     | Description                                                                                                         | Default      |
 |-------------------------------|---------------------------------------------------------------------------------------------------------------------|--------------|
 | Duration                      | How long should the state of the alert rule be checked                                                              | 30s          |
-| Expected SLO Alerts triggered | (optional) The expected state of the SLO. One of No Alerts, Breach Alert, Burn Rate Alert, Error Budget Left Alert. |              |
-| State Check Mode              | How often should the state be expected. "At least once" or "All the time"                                           | All the time |
-| Check New Alerts Only         | (optional) Only check alerts that were fired after the action started.                                              | false        |
+| Expected SLO alerts triggered | (optional) The expected state of the SLO. One of No alert, Breach alert, Burn rate alert, Error budget left alert. |              |
+| State check mode              | How often should the state be expected. "At least once" or "All the time"                                           | All the time |
+| Check new alerts only         | (optional) Only check alerts that were fired after the action started.                                              | false        |
