@@ -4,7 +4,7 @@ Limit the bandwidth of outgoing network traffic.
 
 # Prerequisites
 
-The Extension Windows Host needs to be installed on the target system.
+The Windows host extension needs to be installed on the target system.
 
 # Details
 
@@ -16,7 +16,7 @@ Without specifying a host or ip restriction, the attack would affect all traffic
 
 This attack uses Windows QoS policies and therefore only affects network traffic for protocols that use port numbers (e.g., TCP, UDP). Protocols like ICMP, which do not use ports, remain unaffected and will continue to function normally.
 
-# Use Cases
+# Use cases
 
 * Understand your service's performance under load
 * Test your service's resilience to network attacks
@@ -27,7 +27,7 @@ This attack uses Windows QoS policies and therefore only affects network traffic
 | Parameter         | Description                                                                       | Default  |
 |-------------------|-----------------------------------------------------------------------------------|----------|
 | Duration          | How long should the bandwidth be reduced?                                         | 30s      |
-| Network Bandwidth | How much traffic should be allowed per second?                                    | 1024kbit |
+| Network bandwidth | How much traffic should be allowed per second?                                    | 1024kbit |
 | Hostnames         | (optional) Restrict to/from which hosts the traffic is affected.                  |          |
 | IPs/CIDRs         | (optional) Restrict to/from which IP addresses or blocks the traffic is affected. |          |
 | Ports             | (optional) Restrict to/from which port the traffic is affected.                   |          |

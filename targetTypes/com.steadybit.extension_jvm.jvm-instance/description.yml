@@ -1,8 +1,8 @@
 ---
 id: com.steadybit.extension_jvm.jvm-instance
 label:
-  one: JVM Instance
-  other: JVM Instances
+  one: JVM instance
+  other: JVM instances
 icon: |
   <svg
     viewBox="0 0 20 20"

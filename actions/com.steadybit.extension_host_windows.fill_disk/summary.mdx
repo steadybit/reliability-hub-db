@@ -2,7 +2,7 @@
 
 Fill the host's disk with random data for a given duration.
 
-# Use Cases
+# Use cases
 
 * Test your system's behavior when there is no free space left on the disk
 * Validate how much free disk space is needed to run your system reliably
@@ -18,7 +18,7 @@ Fill the host's disk with random data for a given duration.
 | Method     | Should the disk be filled all at once (using `fsutil new`) or gradually over time (using `dd`)?                                                                                       | at once (*AT_ONCE*)                                            |
 | Block Size | Only applicable for method over time (`dd`): The block size when writing the file. If the block size is larger than the size value, the attack uses the size value as the block size. | 5                                                              |
 
-# Frequently Asked Questions (FAQs)
+# Frequently asked questions (FAQs)
 ## Q: What is the difference between the available modes?
 **A:** The disk fill attack differentiates between two modes (at once and over time). Read further to understand the difference and which is the best choice for you.
 

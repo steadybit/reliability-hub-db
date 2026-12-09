@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_host_windows
-label: Windows Host
+label: Windows host
 description: A Steadybit extension to discover Windows hosts and attack them.
 icon: |
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
