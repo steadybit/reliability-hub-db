@@ -109,7 +109,8 @@ For the extension summary structure, see [`.claude/CLAUDE.md`](.claude/CLAUDE.md
 ## Automated checks
 
 Pull requests run [`content_lint.py`](.github/scripts/content_lint.py), which checks sentence case (labels, tags,
-template texts, headings), tag spellings, description length, icons, IDs and release dates, and that `lastChange` in
+descriptions, template texts, headings, parameter names in summary tables, preview captions), that a link to another
+entry spells that entry's label as it is, tag spellings, description length, icons, IDs and release dates, and that `lastChange` in
 `index.json` moves forward when synced content changes (platforms only re-sync when it does). It reports only what a pull
 request adds, so entries that don't follow these rules yet never block a change. Run it locally with:
 
@@ -121,11 +122,17 @@ python3 .github/scripts/content_lint.py                      # the whole reposit
 If it flags an external product name that the vendor writes this way, add it to `NAMES` (single words) or
 `NAME_PHRASES` (multi-word names) in the script.
 
+The lint doesn't read running text in `summary.mdx`. Pull requests also get a Claude review, which checks the texts a
+pull request adds or changes, prose included, against the
+[wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md).
+
 ## Review checklist
 
 - [ ] Tags reuse existing spellings and follow the tag rules above
 - [ ] Protocol tags (`HTTP`, `Network`, …) are set where they apply
 - [ ] Variants of the same action (container/host/Windows) carry the same tags
 - [ ] Labels, tags, titles and step labels are in sentence case; labels match the extension's code
+- [ ] Summary text, parameter tables, preview captions and link texts are in sentence case too; a text that names
+      another action or target type uses its label exactly (`the Block traffic action`)
 - [ ] The description is one sentence of at most 150 characters; details are in `summary.mdx`
 - [ ] Icons have no fixed size and use `currentColor`

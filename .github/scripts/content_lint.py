@@ -166,26 +166,30 @@ NAME_PHRASES = [
     "Kafka Connect", "Schema Registry", "Envoy Gateway", "Kong Gateway", "Splunk Cloud Platform",
     "Splunk Observability Cloud", "Splunk Enterprise", "Splunk Platform", "Grafana Cloud",
     "Dynatrace Managed", "Mission Control", "Health Rule", "Health Rules", "NGINX Ingress Controller",
+    "Content-Type", "Bad Gateway", "SNI/Host",  # an HTTP header, a status phrase, the TLS SNI / HTTP Host header
     "pull policy set to Always",  # Always is a Kubernetes imagePullPolicy value
 ]
 NAME_PHRASE = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in
                                              sorted(NAME_PHRASES, key=len, reverse=True)) + r")\b")
 
 # Kept verbatim: placeholders, code, quotes, links and HTML.
-MASK = re.compile(r"\[\[[^\]]*\]\]|\{\{[^}]*\}\}|`[^`]*`|\"[^\"]*\"|'[^'\s][^']*'|\]\([^)]*\)|<[^>]+>|https?://\S+")
+MASK = re.compile(r"\[\[[^\]]*\]\]|\{\{[^}]*\}\}|`[^`]*`|\"[^\"]*\"|(?<![A-Za-z])'[^'\s][^']*'|\]\([^)]*\)|<[^>]+>|https?://\S+")
 STEP_PREFIX = re.compile(r"^(?:(?:GIVEN|WHEN|THEN|AND)\s*:\s*)+")
 
 
-def sentence_case_violation(text: str) -> str | None:
+def sentence_case_violation(text: str, labels: re.Pattern | None = None) -> str | None:
     """Return the first word that breaks sentence case, or None.
 
     Only the first word and names are capitalized. A word also starts fresh after a
     colon, a " - " / " — " separator or a sentence end, so "THEN: All pods are ready"
-    and "Step 1 - Get your keys" pass.
+    and "Step 1 - Get your keys" pass. `labels` masks the labels of Hub entries, so prose
+    may name another action by its label ("the Block TCP connections step").
     """
     t = STEP_PREFIX.sub("", text.strip())
     t = MASK.sub(lambda m: " " * len(m.group(0)), t)
     t = NAME_PHRASE.sub(lambda m: " " * len(m.group(0)), t)
+    if labels:
+        t = labels.sub(lambda m: "x" + " " * (len(m.group(0)) - 1), t)
     fresh = True
     for w in t.split():
         token = w.strip("*_~()[]{},.\"':;!?&/")
@@ -205,8 +209,8 @@ def sentence_case_violation(text: str) -> str | None:
     return None
 
 
-def check_case(res: Result, path: str, what: str, text: str, line: int = 0):
-    token = sentence_case_violation(text)
+def check_case(res: Result, path: str, what: str, text: str, line: int = 0, labels: re.Pattern | None = None):
+    token = sentence_case_violation(text, labels)
     if token:
         res.add("sentence-case", path,
                 f'{what} should be sentence case: "{text}" (capitalized "{token}"). '
@@ -239,7 +243,26 @@ def json_line(raw: str, value: str) -> int:
 # ----------------------------------------------------------------------- checks
 
 
+def entry_labels(tree: Tree) -> dict:
+    """{(kind, entry id): label} of every entry; a target type uses its `label.one`."""
+    labels = {}
+    for kind in KINDS:
+        for path in tree.entries(kind, "description.yml"):
+            y = parse_yml(tree.read(path) or "")
+            label = y.get("label") or y.get("label.one")
+            if label:
+                labels[(kind, path.split("/")[1])] = unquote(label[0])
+    return labels
+
+
+def label_pattern(tree: Tree) -> re.Pattern | None:
+    """Matches the multi-word labels of all entries, spelled exactly, so that prose may name them."""
+    names = sorted({l for l in entry_labels(tree).values() if " " in l}, key=len, reverse=True)
+    return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(n) for n in names) + r")(?!\w)") if names else None
+
+
 def check_entries(tree: Tree, res: Result):
+    labels = label_pattern(tree)
     for kind in KINDS:
         for path in tree.entries(kind, "description.yml"):
             text = tree.read(path) or ""
@@ -266,6 +289,7 @@ def check_entries(tree: Tree, res: Result):
 
             if "description" in y:
                 d = unquote(y["description"][0])
+                check_case(res, path, "description", d, y["description"][1], labels)
                 if len(d) > 150:
                     res.add("description", path,
                             f"description has {len(d)} characters, at most 150 are allowed: \"{d[:60]}…\"",
@@ -280,8 +304,58 @@ def check_entries(tree: Tree, res: Result):
                 res.add("icon", path, "icon uses a fixed color; use currentColor for fill and stroke")
 
         for path in tree.entries(kind, "summary.mdx"):
-            for line, title in markdown_headings(tree.read(path) or ""):
+            text = tree.read(path) or ""
+            for line, title in markdown_headings(text):
                 check_case(res, path, "heading", title, line)
+            for line, name in parameter_names(text):
+                check_case(res, path, "parameter", name, line, labels)
+
+        for path in tree.entries(kind, "previews.yml"):
+            for i, raw in enumerate((tree.read(path) or "").split("\n"), 1):
+                m = re.match(r"^\s*(?:-\s+)?alt:\s*(.+)$", raw)
+                if m:
+                    check_case(res, path, "preview caption", unquote(m.group(1).strip()), i, labels)
+
+
+def parameter_names(text: str):
+    """Yield (line, name) for the first column of tables whose header starts with "Parameter"."""
+    in_table = False
+    for i, line in enumerate(text.split("\n"), 1):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.lstrip().startswith("|") else None
+        if cells is None:
+            in_table = False
+        elif not in_table:
+            in_table = cells[0] == "Parameter"
+        elif cells[0] and not re.fullmatch(r":?-+:?", cells[0]):
+            yield i, cells[0]
+
+
+# Links from one entry's summary to another entry: [text](/action/<id>)
+ENTRY_LINK = re.compile(r"\[([^\]]+)\]\(/(action|extension|targetType|advice)/([^)#\s]+)\)")
+LINK_KINDS = {"action": "actions", "extension": "extensions", "targetType": "targetTypes", "advice": "advice"}
+LINK_SUFFIXES = ("", " action", " attack", " check", " extension", " target type", " advice")
+
+
+def check_entry_links(tree: Tree, res: Result):
+    """A link text that names another entry spells its label exactly as that entry does.
+
+    Only casing is checked: "[Stress Memory](/action/…stress-mem)" against the label "Stress memory".
+    A link text with other words ("this attack") is left alone.
+    """
+    labels = entry_labels(tree)
+    for kind in KINDS:
+        for path in tree.entries(kind, "summary.mdx"):
+            for i, line in enumerate((tree.read(path) or "").split("\n"), 1):
+                for m in ENTRY_LINK.finditer(line):
+                    text, target = m.group(1), labels.get((LINK_KINDS[m.group(2)], m.group(3)))
+                    if not target:
+                        continue
+                    for suffix in LINK_SUFFIXES:
+                        expected = target + suffix
+                        if text.lower() == expected.lower() and text != expected:
+                            res.add("link-text", path,
+                                    f'link text "{text}" should spell the label of {m.group(3)} as it is: "{expected}"', i)
+                            break
 
 
 def check_templates(tree: Tree, res: Result):
@@ -338,7 +412,7 @@ def check_tag_spellings(tree: Tree, res: Result):
                     res.add("tag-spelling", path, f'tag "{other}" is spelled "{main}" elsewhere; use one spelling')
 
 
-CHECKS = [check_entries, check_templates, check_tag_spellings]
+CHECKS = [check_entries, check_entry_links, check_templates, check_tag_spellings]
 
 # The platform reads index.json and re-downloads these directories only when lastChange is newer than its last sync.
 SYNCED = ("templates", "actions", "extensions", "advice")
