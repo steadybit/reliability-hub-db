@@ -150,8 +150,8 @@ Follow [`CONVENTIONS.md`](../CONVENTIONS.md) for tags, labels, descriptions, sum
 - **Tags**: reuse existing spellings (one spelling per concept), sentence case, singular, cloud services prefixed with
   their provider (`AWS Lambda`), and tag the protocol an action works on (`HTTP`, `Network`)
 - **Descriptions**: one sentence, at most 150 characters; details go into `summary.mdx`
-- **Capitalization**: sentence case everywhere (labels, tags, template titles, step labels, placeholders); vendor
-  names keep their spelling, and so do words with a capital inside (`DaemonSet`); resources are ordinary words
+- **Capitalization**: sentence case everywhere (labels, tags, template titles, step labels, placeholders, summary
+  text, parameter tables, preview captions, link texts); vendor names keep their spelling, and so do words with a capital inside (`DaemonSet`); resources are ordinary words
   (`Kubernetes pod`, `ECS service`)
 - **Labels**: match the extension's code
 - **Icons**: no fixed `width`/`height`, `currentColor` for fill/stroke, the same icon across extension, target type and actions
