@@ -1,0 +1,14 @@
+name: Claude Code Review
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, ready_for_review, reopened]
+
+concurrency:
+  group: ${{ github.workflow }}-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  claude-review:
+    uses: steadybit/extension-kit/.github/workflows/reusable-claude-pr-review.yml@main
+    secrets: inherit # NOSONAR
