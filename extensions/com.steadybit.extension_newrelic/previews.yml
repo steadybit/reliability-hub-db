@@ -3,7 +3,7 @@
   id: UD1gGff8NCU
 - type: image
   src: dashboard.png
-  alt: An New Relic dashboard showing Steadybit Experiment Runs.
+  alt: An New Relic dashboard showing Steadybit experiment runs.
 - type: image
   src: create-muting-rule.png
   alt: The experiment editor shows an experiment with a Create muting rule action.
