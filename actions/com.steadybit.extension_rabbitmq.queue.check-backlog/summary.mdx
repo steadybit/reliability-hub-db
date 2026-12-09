@@ -2,13 +2,13 @@
 
 Monitors the total message count (backlog) in a RabbitMQ queue during an experiment. If the backlog exceeds the configured threshold at any point during the check, the experiment fails.
 
-This action targets **queues**, not nodes. For node-level monitoring (node down, alarms), use `Check Node` instead.
+This action targets **queues**, not nodes. For node-level monitoring (node down, alarms), use `Check nodes` instead.
 
 # Use cases
 
  - Fail the experiment if the queue backlog grows beyond an acceptable threshold during a consumer fault injection.
  - Verify that consumers keep up with message production while injecting network latency on consumer pods.
- - Combine with `Publish (Messages / s)` to generate load and verify the backlog stays within bounds.
+ - Combine with `Publish (messages / s)` to generate load and verify the backlog stays within bounds.
 
 # Parameters
 

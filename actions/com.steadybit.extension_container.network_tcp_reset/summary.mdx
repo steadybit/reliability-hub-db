@@ -4,7 +4,7 @@ Actively terminates matching TCP connections by sending TCP RST responses. Unlik
 
 # Details
 
-_Note:_ If you are going to attack containers using network attacks, **all containers in the target's linux network namespace** (e.g. all containers belonging to the same Kubernetes Pod) will be affected. In case you want to target the traffic of a single container in the namespace you can for example use the port parameter to limit the blast radius.
+_Note:_ If you are going to attack containers using network attacks, **all containers in the target's linux network namespace** (e.g. all containers belonging to the same Kubernetes pod) will be affected. In case you want to target the traffic of a single container in the namespace you can for example use the port parameter to limit the blast radius.
 
 The attack uses iptables REJECT rules with `--reject-with tcp-reset` to send TCP RST packets for matching connections. This affects both incoming and outgoing TCP traffic. The iptables rules are appended to the container's network namespace filter chains. Each attack instance creates a unique iptables chain, allowing multiple concurrent attacks with different filters on the same target.
 
@@ -52,7 +52,7 @@ A **Dependency fault statistics** widget shows the intercepted ports, how many c
 
 By default, localhost traffic (`127.0.0.0/8`) in the target's network namespace is never intercepted, whether or not *Include Ports* are set.
 Enable **Attack localhost traffic (L7 mode)** to intercept it as well, e.g. when the application reaches the dependency through a local
-forward proxy or a `127.x` entry in `/etc/hosts`. As all containers of a Kubernetes Pod share the network namespace, this includes traffic between them over `localhost`.
+forward proxy or a `127.x` entry in `/etc/hosts`. As all containers of a Kubernetes pod share the network namespace, this includes traffic between them over `localhost`.
 
 - Matching localhost connections pass through the proxy: existing ones may be reset when the attack starts, and all
   of them are closed when it ends. Without *Include Ports*, this applies to **all** localhost traffic in the pod, including sidecars such as service mesh proxies.
