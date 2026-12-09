@@ -14,7 +14,7 @@ Verified with Spring Boot 2.7, 3.5 and 4.1.
 
 The status injection takes effect for `RestTemplate`, `WebClient` and `RestClient`.
 
-# Use Cases
+# Use cases
 
 * Understand how your services behave under failures in dependent services
 
@@ -23,8 +23,8 @@ The status injection takes effect for `RestTemplate`, `WebClient` and `RestClien
 | Parameter           | Description                                                                                           | Default |
 |---------------------|-------------------------------------------------------------------------------------------------------|---------|
 | Duration            | How long should the response be delayed?                                                              | 30s     |
-| Failure Types       | (optional) What HTTP client behavior should be simulated? Will overwrite any HttpStatus configuration |         |
-| Http Methods        | (optional) Which HTTP methods should be attacked?                                                     |         |
-| Erroneous Call Rate | (optional) How many percent of calls should trigger an exception                                      | 100     |
-| Host Address        | (optional) Which host address should be attacked                                                      | *       |
-| Path Pattern        | (optional) Which URL path should be attacked? Supports Spring Ant-style path patterns (e.g. /api/**). | /**     |
+| Failure types       | (optional) What HTTP client behavior should be simulated? Will overwrite any HttpStatus configuration |         |
+| HTTP methods        | (optional) Which HTTP methods should be attacked?                                                     |         |
+| Erroneous call rate | (optional) How many percent of calls should trigger an exception                                      | 100     |
+| Host address        | (optional) Which host address should be attacked                                                      | *       |
+| Path pattern        | (optional) Which URL path should be attacked? Supports Spring Ant-style path patterns (e.g. /api/**). | /**     |

@@ -8,7 +8,7 @@ This attack only target JVMs identified as Spring Application.
 
 The delay is applied before the handler method is executed.
 
-# Use Cases
+# Use cases
 
 * Understand how your services behave under pressure of latency
 
@@ -20,8 +20,8 @@ Verified with Spring Boot 2.7, 3.5 and 4.1, on the Java LTS releases each line s
 
 | Parameter       | Description                                                         | Default |
 |-----------------|---------------------------------------------------------------------|---------|
-| Request Mapping | Which request mapping pattern should be used to match the requests? |         |
-| Http Methods    | Which http methods should be used to match the requests?            | *       |
+| Request mapping | Which request mapping pattern should be used to match the requests? |         |
+| HTTP methods    | Which http methods should be used to match the requests?            | *       |
 | Duration        | How long should the traffic be delayed?                             | 30s     |
 | Delay           | How much should the traffic be delayed?                             | 500ms   |
 | Jitter          | (optional) Random +-30% jitter to network delay                     | false   |

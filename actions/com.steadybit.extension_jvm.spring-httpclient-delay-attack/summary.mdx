@@ -6,7 +6,7 @@ Delays a response from a Spring `RestTemplate`, `WebClient` or `RestClient` by t
 
 This attack only targets JVMs identified as Spring Application.
 
-# Use Cases
+# Use cases
 
 * Understand how your services behave under slow network connections to other services
 
@@ -21,6 +21,6 @@ Verified with Spring Boot 2.7, 3.5 and 4.1 for `RestTemplate`, `WebClient` and (
 | Duration     | How long should the response be delayed?                                                              | 30s     |
 | Delay        | How much should the response be delayed?                                                              | 500ms   |
 | Jitter       | (optional) Random +-30% jitter to response delay                                                      | false   |
-| Host Address | (optional) Which host address should be attacked                                                      | *       |
-| Path Pattern | (optional) Which URL path should be attacked? Supports Spring Ant-style path patterns (e.g. /api/**). | /**     |
-| Http Methods | (optional) Which HTTP methods should be attacked?                                                     |         |
+| Host address | (optional) Which host address should be attacked                                                      | *       |
+| Path pattern | (optional) Which URL path should be attacked? Supports Spring Ant-style path patterns (e.g. /api/**). | /**     |
+| HTTP methods | (optional) Which HTTP methods should be attacked?                                                     |         |
