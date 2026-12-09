@@ -1,6 +1,6 @@
 # Introduction
 
-The Postman Integration can be used to run a Postman collection. You can find the Postman integration in the "Checks" folder in the experiment editor.
+The Postman integration can be used to run a Postman collection. You can find the Postman integration in the "Checks" folder in the experiment editor.
 
 # Details
 
@@ -25,11 +25,11 @@ You have to specify the collection to run as target. The collections will be dis
 | Parameter              | Description                                                                                                                                                                                                                         | Default |
 |------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
 | Estimated duration     | As long as you have no timeout in place, the step will run as long as needed. You can set this estimation to size the step in the experiment editor for a better understanding of the time schedule.                                | 30s     |
-| Environment ID or Name | (optional) The environment id or name to use. You can put the environment name here or find out your environment id by fetching all environments from the postman api with `https://api.getpostman.com/environments?apikey=$apiKey` |         |
+| Environment ID or name | (optional) The environment id or name to use. You can put the environment name here or find out your environment id by fetching all environments from the postman api with `https://api.getpostman.com/environments?apikey=$apiKey` |         |
 | Environment variables  | (optional) Additional environment variables, will be passed to newman with `--env-var key=value`                                                                                                                                    |         |
 | Iterations             | (optional) Number of iterations to run the collection, will be passed to newman with `-n`                                                                                                                                           | 1       |
 | Timeout                | (optional) The timeout of your collection, wil be passed to newman with `--timeout`. Hint: If you hit this timeout, no reports will be generated.                                                                                   |         |
-| Request Timeout        | (optional) The request timeout for each request, wil be passed to newman with `--timeout-request`                                                                                                                                   |         |
+| Request timeout        | (optional) The request timeout for each request, wil be passed to newman with `--timeout-request`                                                                                                                                   |         |
 | Verbose                | (optional) Should we enable verbose logging? Will be passed to newman with `--verbose`                                                                                                                                              |         |
 | Bail                   | (optional) Stops the runner when a test case fails. Will be passed to newman with `--bail`                                                                                                                                          |         |
 

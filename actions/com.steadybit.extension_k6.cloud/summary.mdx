@@ -1,19 +1,19 @@
 # Introduction
 
-[K6](https://k6.io/) is a developer-centric, free and open-source load testing tool built for making performance testing a productive and enjoyable experience. You can integrate the execution of K6 load tests directly into your experiments.
+[k6](https://k6.io/) is a developer-centric, free and open-source load testing tool built for making performance testing a productive and enjoyable experience. You can integrate the execution of k6 load tests directly into your experiments.
 
 # Parameters
 
 | Parameter             | Description                                                                                                    | Default |
 |-----------------------|----------------------------------------------------------------------------------------------------------------|---------|
-| K6 Script or Archive  | Your k6 test, as a single script (`.js`) or as a k6 archive (`.tar`).                                          |         |
+| k6 script or archive  | Your k6 test, as a single script (`.js`) or as a k6 archive (`.tar`).                                          |         |
 | Duration              | (optional) How long the load test runs, in seconds, minutes or hours. Leave empty to use the script's options. |         |
 | Virtual users         | (optional) How many virtual users k6 starts, at least 1. Leave empty to use the script's options.              |         |
 | Environment variables | (optional) Environment variables passed to k6, available in the script via `__ENV`.                            |         |
 
 # Details
 
-To use K6, add a step of type "K6 Cloud" and upload your test with the provided file upload. Two formats are supported:
+To use k6, add a step of type "k6 Cloud" and upload your test with the provided file upload. Two formats are supported:
 
 - **A single script (`.js`)**.
 - **A k6 archive (`.tar`)**, for tests that import other local files or read data files with `open()`. Create it with [`k6 archive`](https://grafana.com/docs/k6/latest/misc/archive/); it contains the script, every local file it references, and the script's options:
@@ -24,7 +24,7 @@ To use K6, add a step of type "K6 Cloud" and upload your test with the provided 
 
 By default, uploads are limited to 5 MB per file. Data files opened with `open()` are part of the archive and count towards that limit.
 
-## Duration and Virtual Users
+## Duration and virtual users
 
 Set **Duration** and **Virtual users** on the step to run the same test with a different load, without changing or re-archiving it. They override the script's own options and work the same for scripts and archives:
 
@@ -35,7 +35,7 @@ Leave both empty to run the script exactly as written.
 
 Both parameters can't be combined with [k6 scenarios](https://grafana.com/docs/k6/latest/using-k6/scenarios/). A duration would replace all of the script's scenarios with a single default one, and the virtual users alone would be ignored. If the script defines `scenarios` and either parameter is set, the step fails right at the start of the experiment run, before any load is generated, with: *The VUs and Duration parameters can't be combined with k6 scenarios. Clear the parameters or remove the scenarios.* To control the load of such a script, change its scenarios instead.
 
-## Environment Variables
+## Environment variables
 
 The step's environment variables are passed to k6. Use them in the script's code via `__ENV`, e.g. `__ENV.TARGETURL`.
 
@@ -45,7 +45,7 @@ Environment variables passed to `k6 archive` with `-e` are stored in the archive
 
 If you don't know where to start, feel free to use our example. It is a very basic script and will just perform some HTTP calls on a specified endpoint.
 
-### Example K6 Load Test Script
+### Example k6 load test script
 
 ```js
 import http from 'k6/http';
@@ -64,7 +64,7 @@ export default function () {
 }
 ```
 
-### Example Step Configuration
+### Example step configuration
 
 | Parameter             | Example                                   | Effect                                                  |
 |-----------------------|-------------------------------------------|---------------------------------------------------------|

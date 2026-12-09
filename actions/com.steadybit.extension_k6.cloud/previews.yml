@@ -1,4 +1,4 @@
 ---
 - type: image
   src: k6-experiment.png
-  alt: K6 loadtest within the experiment editor.
+  alt: k6 loadtest within the experiment editor.
