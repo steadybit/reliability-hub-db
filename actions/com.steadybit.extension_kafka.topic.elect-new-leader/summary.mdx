@@ -8,7 +8,7 @@ Triggers a partition leader election for a given topic by electing the preferred
 
  - Trigger a leader election to test how producers and consumers handle the brief unavailability during leader transitions.
  - Force an election before the automatic imbalance threshold kicks in, to test the election path in a controlled manner.
- - Combine with "Check partitions" (using `expectedChanges: leader changed`) to verify the election was observed.
+ - Combine with "Check partitions" (with "Expected changes" set to "New leader elected") to verify the election was observed.
 
 # Parameters
 
