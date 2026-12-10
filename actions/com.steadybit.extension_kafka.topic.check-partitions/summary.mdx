@@ -4,7 +4,7 @@ Monitors partition-level changes on a Kafka topic during an experiment. This che
 
 This action targets **topic partitions**, not brokers or consumer groups. For broker-level monitoring (controller elections, downtime), use "Check brokers". For consumer group state monitoring (Stable, Dead, Rebalancing), use "Check consumer state".
 
-**Important:** This action uses `changeCheckMode` and `expectedChanges` parameters — not `stateCheckMode` or `expectedStateList` (those belong to "Check consumer state").
+**Important:** This action uses the "Expected changes" and "Change check mode" parameters, not "Expected state list" or "Check mode" (those belong to "Check consumer state").
 
 # Use cases
 

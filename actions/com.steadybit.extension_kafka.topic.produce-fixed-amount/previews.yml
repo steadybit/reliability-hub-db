@@ -1,4 +1,4 @@
 ---
 - type: image
   src: produce_fixed.png
-  alt: The action "Produce (# of records)" within the experiment editor.
+  alt: The action "Produce total records" within the experiment editor.
