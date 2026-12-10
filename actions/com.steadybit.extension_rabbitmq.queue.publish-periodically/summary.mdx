@@ -2,13 +2,13 @@
 
 Publishes messages to a RabbitMQ queue at a constant rate (messages per second) for the entire attack duration. For example, 5 messages/second over 60 seconds publishes 300 messages total.
 
-For publishing a fixed total number of messages (distributed across the duration), use `Publish (# of messages)` instead.
+For publishing a fixed total number of messages (distributed across the duration), use "Publish (# of messages)" instead.
 
 # Use cases
 
  - Generate a steady stream of messages to simulate normal production load during fault injection.
  - Create sustained queue backlog by publishing at a rate higher than the consumer can process.
- - Combine with `Check queue backlog` to verify that consumers keep up under a known publishing rate.
+ - Combine with "Check queue backlog" to verify that consumers keep up under a known publishing rate.
 
 # Parameters
 

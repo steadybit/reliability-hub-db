@@ -2,7 +2,7 @@
 
 Reduces the Redis `maxmemory` configuration to force key evictions or OOM errors on a Redis instance. The original `maxmemory` and eviction policy are automatically restored when the attack ends.
 
-Combine with `Memory usage check` to monitor the impact of the reduced memory limit during the experiment. For connection-level faults, use `Exhaust connections` instead.
+Combine with "Memory usage check" to monitor the impact of the reduced memory limit during the experiment. For connection-level faults, use "Exhaust connections" instead.
 
 **Warning:** Using eviction policies like `allkeys-lru`, `allkeys-lfu`, or `allkeys-random` will permanently delete keys when the memory limit is reached. Evicted data cannot be recovered. The default policy `noeviction` is the safest choice as it returns OOM errors instead of deleting data.
 

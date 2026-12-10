@@ -4,7 +4,7 @@ Deletes records from a Kafka topic by advancing the partition offset, making old
 
 **Warning:** "Last records" refers to the topic's records, not the consumer's committed offset. Records deleted this way are permanently inaccessible.
 
-**Recommendation:** Block consumers before deleting records (using `Deny access` or a network block action) to control the timing. This lets you observe how the consumer reacts to a gap in records when access is restored.
+**Recommendation:** Block consumers before deleting records (using "Deny access" or a network block action) to control the timing. This lets you observe how the consumer reacts to a gap in records when access is restored.
 
 # Use cases
 

@@ -28,7 +28,7 @@ A container always shares resources with all other containers running on the sam
 The root filesystem of a container typically uses an overlay filesystem that is backed by the host's disk. That means that all containers running on the same host share the same underlying disk.
 Thus, if you run multiple instances of this attack on the same host, they will all write to the same disk.
 The Kubernetes ephemeral storage limit for a container doesn't prevent writes from exceeding the limit, but it will cause Kubernetes to kill the container.
-Therefore, the modes *Fill up to specified usage (in %)* and *Megabytes to leave free on disk* will calculate **depending on the total size of the disk (backing the container root fs), and not based on the ephemeral storage limit**.
+Therefore, the modes "Fill up to specified usage (in %)" and "Megabytes to leave free on disk" will calculate **depending on the total size of the disk (backing the container root fs), and not based on the ephemeral storage limit**.
 
 # Frequently asked questions (FAQs)
 ## Q: What is the difference between the available modes?

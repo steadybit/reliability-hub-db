@@ -26,7 +26,7 @@
     {
       "key": "expiration",
       "name": "Expiration",
-      "description": "### Which time frame in the future would you like to validate the certificate's expiration date?\nWe'll use a time travel attack to turn time forward the given duration and check whether the TLS certificate is still valid."
+      "description": "### Which time frame in the future would you like to validate the certificate's expiration date?\nWe'll use a \"Time travel\" attack to turn time forward the given duration and check whether the TLS certificate is still valid."
     }
   ],
   "tags": [

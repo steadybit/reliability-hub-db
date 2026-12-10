@@ -7,7 +7,7 @@ This action is useful to verify that an app stays `STARTED` throughout a disrupt
 # Use cases
 
 - Verify that an application stays `STARTED` during a load test or network fault.
-- Confirm that an app transitions to `STOPPED` at least once when the Stop app action fires.
+- Confirm that an app transitions to `STOPPED` at least once when the "Stop app" action fires.
 - Assert that an app is back in the expected state after a rollback.
 
 # Parameters
@@ -20,4 +20,4 @@ This action is useful to verify that an app stays `STARTED` throughout a disrupt
 
 # Note on app state during restart
 
-The CF V3 API exposes two desired states: `STARTED` and `STOPPED`. A [restart operation](https://docs.cloudfoundry.org/devguide/deploy-apps/start-restart-restage.html) recycles the underlying processes without changing the desired state — it remains `STARTED` throughout. Only an explicit stop (via the Stop app action or `cf stop`) sets the state to `STOPPED`. This check will therefore only observe `STOPPED` when the app has been explicitly stopped, not during a restart.
+The CF V3 API exposes two desired states: `STARTED` and `STOPPED`. A [restart operation](https://docs.cloudfoundry.org/devguide/deploy-apps/start-restart-restage.html) recycles the underlying processes without changing the desired state — it remains `STARTED` throughout. Only an explicit stop (via the "Stop app" action or `cf stop`) sets the state to `STOPPED`. This check will therefore only observe `STOPPED` when the app has been explicitly stopped, not during a restart.

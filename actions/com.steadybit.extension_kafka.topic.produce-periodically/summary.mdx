@@ -2,13 +2,13 @@
 
 Produces records to a Kafka topic at a constant rate (records per second) for the entire attack duration. For example, 5 records/second over 60 seconds produces 300 records total.
 
-For producing a fixed total number of records (distributed across the duration), use `Produce (# of records)` instead.
+For producing a fixed total number of records (distributed across the duration), use "Produce (# of records)" instead.
 
 # Use cases
 
  - Generate a steady stream of messages to simulate normal production load during fault injection.
  - Create sustained consumer lag by producing at a rate higher than the consumer can process.
- - Combine with `Check topic lag` to verify that consumers keep up under a known production rate.
+ - Combine with "Check topic lag" to verify that consumers keep up under a known production rate.
 
 # Parameters
 

@@ -18,7 +18,7 @@ WebSocket APIs are not supported. The `$default` stage of a quick-created HTTP A
 
 # Observed AWS-side behaviour for rate/burst parameters
 
-- **Propagation delay** — AWS does not apply the new limits instantly. Expect a few seconds (typically 3-10s) before traffic starts getting `429`-throttled after *Start*, and a similar delay after *Stop* before the original limits resume. Set the experiment `Duration` long enough to cover the propagation window plus your actual observation period.
+- **Propagation delay** — AWS does not apply the new limits instantly. Expect a few seconds (typically 3-10s) before traffic starts getting `429`-throttled after *Start*, and a similar delay after *Stop* before the original limits resume. Set the experiment "Duration" long enough to cover the propagation window plus your actual observation period.
 - **HTTP APIs (v2) throttle is sticky** — once `ThrottlingRateLimit` / `ThrottlingBurstLimit` are set on a v2 stage's `DefaultRouteSettings`, AWS provides no API to truly clear them ([terraform-provider-aws#30373](https://github.com/hashicorp/terraform-provider-aws/issues/30373)). When the stage had no original throttle, *Stop* restores the fields to the AWS regional account defaults (rate `10000` rps / burst `5000`) so request-handling behaviour matches pre-attack — but the stage's configuration will retain those explicit values rather than going back to byte-identical pre-attack state. REST APIs (v1) do not have this limitation.
 
 # Parameters

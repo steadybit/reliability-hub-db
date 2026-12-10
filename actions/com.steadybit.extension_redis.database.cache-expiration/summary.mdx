@@ -2,7 +2,7 @@
 
 Sets a short TTL on string keys matching a pattern in a Redis database to force them to expire, simulating sudden cache invalidation. Non-string keys (hashes, lists, sets, etc.) are skipped. When the attack ends, expired keys can optionally be restored with their original values and TTLs.
 
-This action targets **Redis databases** (not instances). For instance-level memory pressure, use `Limit maxmemory` instead. For connection-level faults, use `Exhaust connections`.
+This action targets **Redis databases** (not instances). For instance-level memory pressure, use "Limit maxmemory" instead. For connection-level faults, use "Exhaust connections".
 
 # Use cases
 

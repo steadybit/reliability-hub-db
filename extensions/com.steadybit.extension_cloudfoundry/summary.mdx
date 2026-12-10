@@ -15,7 +15,7 @@ The extension automatically discovers all Cloud Foundry applications, including 
 - **Check app state** — Continuously poll an application's state and validate it against an expected state (Started or Stopped). Supports "All the time" and "At least once" check modes.
 
 ## Note on app state during restart
-The CF V3 API exposes two desired states: `STARTED` and `STOPPED`. A [restart operation](https://docs.cloudfoundry.org/devguide/deploy-apps/start-restart-restage.html) recycles the underlying processes without changing the desired state — it remains `STARTED` throughout. Only an explicit stop (via the Stop app action or `cf stop`) sets the state to `STOPPED`. The Check app state action will therefore only observe `STOPPED` when the app has been explicitly stopped, not during a restart.
+The CF V3 API exposes two desired states: `STARTED` and `STOPPED`. A [restart operation](https://docs.cloudfoundry.org/devguide/deploy-apps/start-restart-restage.html) recycles the underlying processes without changing the desired state — it remains `STARTED` throughout. Only an explicit stop (via the "Stop app" action or `cf stop`) sets the state to `STOPPED`. The "Check app state" action will therefore only observe `STOPPED` when the app has been explicitly stopped, not during a restart.
 
 # Installation and setup
 To integrate the Cloud Foundry extension with your environment, follow our [setup guide](https://github.com/steadybit/extension-cloudfoundry#installation).

@@ -28,11 +28,11 @@ The Windows host extension needs to be installed on the target system.
 
 ## Localhost traffic
 
-Block traffic on Windows also blocks traffic the host sends to itself: traffic over `127.0.0.0/8` and `::1`, and
-traffic to the host's own IP addresses. **Block localhost traffic** is enabled by default, so this stays as it has
+"Block traffic" on Windows also blocks traffic the host sends to itself: traffic over `127.0.0.0/8` and `::1`, and
+traffic to the host's own IP addresses. "Block localhost traffic" is enabled by default, so this stays as it has
 always been. Disable it to leave that traffic untouched, e.g. to block a dependency without cutting the connections
 between local processes.
 
 - Only traffic matching the include restrictions is blocked. Without restrictions, all of it is blocked.
-- Selecting a loopback interface in *Network interface* keeps this traffic in scope, even with the option disabled.
+- Selecting a loopback interface in "Network interface" keeps this traffic in scope, even with the option disabled.
 - Excludes take precedence. The extension's own ports stay reachable on localhost.

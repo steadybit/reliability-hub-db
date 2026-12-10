@@ -5,7 +5,7 @@ With this extension you are able to check your http endpoints for availability a
 # Use cases
 
  - Check if your http endpoints are available within a given amount of checks
- - Verify that an attack breaks requests the way you intend, e.g. expect a connection reset during a Reset TCP/HTTP(s) connection attack
+ - Verify that an attack breaks requests the way you intend, e.g. expect a connection reset during a "Reset TCP/HTTP(s) connection" attack
 
 # Parameters
 
@@ -35,7 +35,7 @@ With this extension you are able to check your http endpoints for availability a
 
 ## Requests without a response
 
-Some requests never get an HTTP status, e.g. when the connection is refused or reset. Add one of these tokens to **Required response status codes** to count such a request as successful. Tokens can be combined with status codes and ranges, e.g. `200-299;timeout`.
+Some requests never get an HTTP status, e.g. when the connection is refused or reset. Add one of these tokens to "Required response status codes" to count such a request as successful. Tokens can be combined with status codes and ranges, e.g. `200-299;timeout`.
 
 | Token         | Covers                                                                                  |
 |---------------|-----------------------------------------------------------------------------------------|
@@ -51,7 +51,7 @@ Each failed request reports its type as **Error type** in the result widget. A f
 
 ## Keep-alive
 
-When **Keep-alive** is enabled, connections are reused between requests: DNS lookup, TCP connect and TLS handshake only happen when a new connection is opened. With "Time to last byte", the measured response time of a reused connection is therefore shorter, and connection-level faults (e.g. delayed connects or failing TLS handshakes) only affect requests that open a new connection. Leave it disabled to check connection setup on every request.
+When "Keep-alive" is enabled, connections are reused between requests: DNS lookup, TCP connect and TLS handshake only happen when a new connection is opened. With "Time to last byte", the measured response time of a reused connection is therefore shorter, and connection-level faults (e.g. delayed connects or failing TLS handshakes) only affect requests that open a new connection. Leave it disabled to check connection setup on every request.
 
 # Self-signed certificates
 

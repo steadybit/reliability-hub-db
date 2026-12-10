@@ -1,6 +1,6 @@
 # Introduction
 
-You can use the nginx ingress delay traffic action to delay all traffic to a specific HTTP path / HTTP method / HTTP headers in the ingress controller for a given time. This is useful for testing how your application behaves when specific endpoints are slowly reachable.
+You can use the "NGINX delay traffic" action to delay all traffic to a specific HTTP path / HTTP method / HTTP headers in the ingress controller for a given time. This is useful for testing how your application behaves when specific endpoints are slowly reachable.
 
 # Requirements
 
@@ -43,7 +43,7 @@ The annotation made to the ingress resource will be removed automatically after 
 
 # Parameters
 
-Path pattern, HTTP method, and HTTP headers are optional parameters. If you do not set them, nothing will be delayed. If you set them, all requests that match the path pattern, HTTP method, and HTTP headers will be delayed.
+"Path pattern", "HTTP method", and "HTTP header" are optional parameters. If you do not set them, nothing will be delayed. If you set them, all requests that match the path pattern, HTTP method, and HTTP headers will be delayed.
 
 | Parameter              | Description                                                                                                                                      | Default |
 |------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|---------|

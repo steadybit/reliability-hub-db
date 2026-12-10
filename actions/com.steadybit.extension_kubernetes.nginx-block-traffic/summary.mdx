@@ -1,6 +1,6 @@
 # Introduction
 
-You can use the nginx ingress block traffic action to block all traffic to a specific HTTP path / HTTP method / HTTP headers in the ingress controller by returning a specific HTTP status code. This is useful for testing how your application behaves when specific endpoints are not reachable.
+You can use the "NGINX block traffic" action to block all traffic to a specific HTTP path / HTTP method / HTTP headers in the ingress controller by returning a specific HTTP status code. This is useful for testing how your application behaves when specific endpoints are not reachable.
 
 # Requirements
 
@@ -25,7 +25,7 @@ The annotation made to the ingress resource will be removed automatically after 
 
 # Parameters
 
-Path pattern, HTTP method, and HTTP headers are optional parameters. If you do not set them, nothing will be blocked. If you set them, all requests that match the path pattern, HTTP method, and HTTP headers will be blocked.
+"Path pattern", "HTTP method", and "HTTP header" are optional parameters. If you do not set them, nothing will be blocked. If you set them, all requests that match the path pattern, HTTP method, and HTTP headers will be blocked.
 
 | Parameter              | Description                                                                                                                                      | Default |
 |------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|---------|
