@@ -16,8 +16,6 @@ targetType: com.steadybit.extension_gcp.vm
 extension: com.steadybit.extension_gcp
 tags:
   - GCP
-  - GCP Virtual Machines
+  - Virtual machine
   - Cloud
   - State
-  - Virtual machine
-  - VM
