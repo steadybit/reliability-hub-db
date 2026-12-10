@@ -34,4 +34,4 @@ Path pattern, HTTP method, and HTTP headers are optional parameters. If you do n
 | Path pattern           | (optional) A regex pattern to match the paths to block.                                                                                          |         |
 | HTTP method            | (optional) A http method to match the requests to block. * is used as not set.                                                                   | *       |
 | HTTP header            | (optional) A list of HTTP headers to match the requests to block. Value is a regex pattern. If multiple headers are set, all of them must match. |         |
-| Force enterprise NGINX | (optional) Whether to use Enterprise NGINX configuration instead of open source.                                                                 | false   |
+| Force F5 NGINX Ingress Controller | (optional) Use the annotation of the F5 NGINX Ingress Controller instead of the one of the community ingress-nginx controller. The F5 controller is detected automatically.                                                                 | false   |

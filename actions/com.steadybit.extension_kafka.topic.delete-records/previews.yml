@@ -1,4 +1,4 @@
 ---
 - type: image
   src: delete.png
-  alt: The action "Trigger delete records" within the experiment editor.
+  alt: The action "Trigger record deletion" within the experiment editor.
