@@ -1,7 +1,7 @@
 ---
 id: com.steadybit.extension_postman
 label: Postman
-description: A Steadybit extension to execute Postman collections via Postman Cloud API.
+description: A Steadybit extension to execute Postman collections via the Postman API.
 icon: |
   <svg
     viewBox="0 0 24 24"

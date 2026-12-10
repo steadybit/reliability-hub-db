@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_aws.eks.nodegroup.terminate-instances
-label: Trigger EKS nodegroup terminate instance
+label: Terminate EKS node group instances
 description: Terminate a percentage of EC2 instances backing an EKS managed node group via the underlying Auto Scaling group.
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

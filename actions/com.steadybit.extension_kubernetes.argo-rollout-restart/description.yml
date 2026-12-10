@@ -1,6 +1,6 @@
 ---
 id: com.steadybit.extension_kubernetes.argo-rollout-restart
-label: Trigger restart Argo rollout
+label: Restart Argo rollout
 description: Trigger a restart of an Argo rollout by patching spec.restartAt
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

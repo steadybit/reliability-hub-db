@@ -1,6 +1,6 @@
 # Introduction
 
-The *Envoy abort traffic* attack aborts a configurable percentage of the traffic routed by an Envoy Gateway `HTTPRoute`, returning a chosen HTTP status code instead of reaching the backend. It can **optionally overwrite the response body** returned to clients. Use it to test how clients and downstream services react to errors — and, if needed, to specific error payloads — from a route.
+The "Envoy abort traffic" attack aborts a configurable percentage of the traffic routed by an Envoy Gateway `HTTPRoute`, returning a chosen HTTP status code instead of reaching the backend. It can **optionally overwrite the response body** returned to clients. Use it to test how clients and downstream services react to errors — and, if needed, to specific error payloads — from a route.
 
 # How it works
 
@@ -50,7 +50,7 @@ The attack refuses to start if another `BackendTrafficPolicy` already targets th
 
 The status code `418` cannot be used, as it is reserved as the internal sentinel. Because the response override matches on that sentinel status regardless of source, a genuine backend response returning `418` on the same route would also be rewritten while the attack is active — this is not an issue for typical backends, which never return `418`.
 
-Use the optional **Route rule name** parameter to scope the fault to a single named route rule (`spec.rules[].name`) instead of the whole route.
+Use the optional "Route rule name" parameter to scope the fault to a single named route rule (`spec.rules[].name`) instead of the whole route.
 
 # Rollback
 

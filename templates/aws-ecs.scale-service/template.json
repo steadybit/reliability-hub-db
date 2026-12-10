@@ -16,7 +16,7 @@
     {
       "key": "ecsServiceDesiredCount",
       "name": "ECS service desired count",
-      "description": "### What is the desired count of the ECS service that you want to scale up to?\nPlease ensure that the desired count is larger than the current scaling. At the end of the experiment, we'll automatically roll it back to the original count."
+      "description": "### What is the desired count of the ECS service that you want to scale up to?\nChoose a desired count larger than the current one. At the end of the experiment, we'll automatically roll it back to the original count."
     },
     {
       "key": "ecsServiceStartupTime",

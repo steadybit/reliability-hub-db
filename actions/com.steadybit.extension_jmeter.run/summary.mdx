@@ -4,9 +4,9 @@
 
 # Details
 
-To use JMeter you need to upload your JMeter-Test-Script. Test-scripts can be created by the JMeter-GUI.
+To use JMeter you need to upload your JMeter test script. Test scripts can be created with the JMeter GUI.
 
-Uploading can be done simply by adding a step of type "JMeter" and use the provided file-upload.
+Uploading can be done simply by adding a step of type "JMeter" and using the provided file upload.
 
 Within the JMeter load test you have access to your provided parameters as environment variables. You can use them in the script via e.g. `${__P(TARGET_HOST)}`.
 
@@ -25,4 +25,4 @@ After execution, JMeter results and logs are transferred to the platform.
 
 You can use [jmeter assertions](https://jmeter.apache.org/usermanual/component_reference.html#assertions) to control the loadtest-step-result in the platform.
 
-We will scan the report for non empty `<failureMessage>`-tags and let the step fail if there are any.
+We will scan the report for non-empty `<failureMessage>` tags and let the step fail if there are any.

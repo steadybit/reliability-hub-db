@@ -21,17 +21,17 @@
     {
       "key": "k8sProbeLiveness",
       "name": "Kubernetes deployment liveness probe",
-      "description": "### What is the HTTP URL used as a liveness probe in the Kubernetes deployment under test?\nPlease note that you can also specify cluster-local URLs like `<service>.<namespace>.svc.cluster.local`."
+      "description": "### What is the HTTP URL used as a liveness probe in the Kubernetes deployment under test?\nYou can also specify cluster-local URLs like `<service>.<namespace>.svc.cluster.local`."
     },
     {
       "key": "k8sProbeReadiness",
       "name": "Kubernetes deployment readiness probe",
-      "description": "### What is the HTTP URL used as a liveness probe in the Kubernetes deployment under test?\nPlease note that you can also specify cluster-local URLs like `<service>.<namespace>.svc.cluster.local`."
+      "description": "### What is the HTTP URL used as a liveness probe in the Kubernetes deployment under test?\nYou can also specify cluster-local URLs like `<service>.<namespace>.svc.cluster.local`."
     },
     {
       "key": "downstreamServiceHostname",
       "name": "Downstream service hostname",
-      "description": "### What is the hostname of the downstream service that you want to simulate being unavailable?\nPlease note that you can also specify cluster-local URLs like `<service>.<namespace>.svc.cluster.local`."
+      "description": "### What is the hostname of the downstream service that you want to simulate being unavailable?\nYou can also specify cluster-local URLs like `<service>.<namespace>.svc.cluster.local`."
     }
   ],
   "tags": [

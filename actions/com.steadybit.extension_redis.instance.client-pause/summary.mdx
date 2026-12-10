@@ -2,7 +2,7 @@
 
 Pauses write command processing on a Redis instance for a given duration using the `CLIENT PAUSE ... WRITE` command. Reads continue to be served normally throughout the attack.
 
-This action targets **Redis instances**. Combine with `Latency check` to verify that your application's timeout and retry logic handles the stalled write path correctly. For connection-level faults, use `Exhaust connections` instead.
+This action targets **Redis instances**. Combine with "Latency check" to verify that your application's timeout and retry logic handles the stalled write path correctly. For connection-level faults, use "Exhaust connections" instead.
 
 # Why writes only
 

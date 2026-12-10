@@ -1,7 +1,7 @@
 ---
 id: com.steadybit.extension_aws.fis.start_experiment
 label: AWS FIS experiment
-description: Start a AWS FIS experiment
+description: Start an AWS FIS experiment
 icon: |
   <svg
     viewBox="0 0 24 24"

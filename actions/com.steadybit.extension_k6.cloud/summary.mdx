@@ -26,10 +26,10 @@ By default, uploads are limited to 5 MB per file. Data files opened with `open()
 
 ## Duration and virtual users
 
-Set **Duration** and **Virtual users** on the step to run the same test with a different load, without changing or re-archiving it. They override the script's own options and work the same for scripts and archives:
+Set "Duration" and "Virtual users" on the step to run the same test with a different load, without changing or re-archiving it. They override the script's own options and work the same for scripts and archives:
 
-- **Duration** replaces the script's `duration`, `stages` and `iterations`. The experiment editor also uses it to show how long the step runs, so you can plan the steps around it. Without a duration, the editor shows the step at a default length, and how long it actually runs depends on the script.
-- **Virtual users** replaces the script's `vus`.
+- "Duration" replaces the script's `duration`, `stages` and `iterations`. The experiment editor also uses it to show how long the step runs, so you can plan the steps around it. Without a duration, the editor shows the step at a default length, and how long it actually runs depends on the script.
+- "Virtual users" replaces the script's `vus`.
 
 Leave both empty to run the script exactly as written.
 
@@ -39,7 +39,7 @@ Both parameters can't be combined with [k6 scenarios](https://grafana.com/docs/k
 
 The step's environment variables are passed to k6. Use them in the script's code via `__ENV`, e.g. `__ENV.TARGETURL`.
 
-Don't use them inside `options`. When you create an archive, k6 evaluates the options and stores the result in the archive, so a value like `` duration: `${__ENV.DURATION}s` `` keeps the value it had while archiving. Use the step's Duration and Virtual users parameters instead. Steps that already set `K6_DURATION` or `K6_VUS` as environment variables keep working; if the parameters are set too, the parameters take precedence.
+Don't use them inside `options`. When you create an archive, k6 evaluates the options and stores the result in the archive, so a value like `` duration: `${__ENV.DURATION}s` `` keeps the value it had while archiving. Use the step's "Duration" and "Virtual users" parameters instead. Steps that already set `K6_DURATION` or `K6_VUS` as environment variables keep working; if the parameters are set too, the parameters take precedence.
 
 Environment variables passed to `k6 archive` with `-e` are stored in the archive in plain text. Set secrets as environment variables on the step instead.
 

@@ -1,6 +1,6 @@
 # Introduction
 
-You can use the nginx ingress delay traffic action to delay all traffic to a specific HTTP path / HTTP method / HTTP headers in the ingress controller for a given time. This is useful for testing how your application behaves when specific endpoints are slowly reachable.
+You can use the "NGINX delay traffic" action to delay all traffic to a specific HTTP path / HTTP method / HTTP headers in the ingress controller for a given time. This is useful for testing how your application behaves when specific endpoints are slowly reachable.
 
 # Requirements
 
@@ -43,13 +43,13 @@ The annotation made to the ingress resource will be removed automatically after 
 
 # Parameters
 
-Path pattern, HTTP method, and HTTP headers are optional parameters. If you do not set them, nothing will be delayed. If you set them, all requests that match the path pattern, HTTP method, and HTTP headers will be delayed.
+"Path pattern", "HTTP method", and "HTTP header" are optional parameters. If you do not set them, nothing will be delayed. If you set them, all requests that match the path pattern, HTTP method, and HTTP headers will be delayed.
 
-| Parameter              | Description                                                                                                                                      | Default |
-|------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|---------|
-| Duration               | How long should the traffic be affected?                                                                                                         | 30s     |
-| Delay                  | The delay to apply to the path in milliseconds.                                                                                                  | 500ms   |
-| Path pattern           | (optional) A regex pattern to match the paths to delay.                                                                                          |         |
-| HTTP method            | (optional) A http method to match the requests to delay. * is used as not set.                                                                   | *       |
-| HTTP header            | (optional) A list of HTTP headers to match the requests to delay. Value is a regex pattern. If multiple headers are set, all of them must match. |         |
-| Force enterprise NGINX | (optional) Whether to use Enterprise NGINX configuration instead of open source.                                                                 | false   |
+| Parameter                         | Description                                                                                                                                                                                                                                                                                                                            | Default |
+|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
+| Duration                          | How long should the traffic be affected?                                                                                                                                                                                                                                                                                               | 30s     |
+| Delay                             | The delay to apply to the path in milliseconds.                                                                                                                                                                                                                                                                                        | 500ms   |
+| Path pattern                      | (optional) A regex pattern to match the paths to delay.                                                                                                                                                                                                                                                                                |         |
+| HTTP method                       | (optional) A http method to match the requests to delay. * is used as not set.                                                                                                                                                                                                                                                         | *       |
+| HTTP header                       | (optional) A list of HTTP headers to match the requests to delay. Value is a regex pattern. If multiple headers are set, all of them must match.                                                                                                                                                                                       |         |
+| Force F5 NGINX Ingress Controller | (optional) Use the annotation of the F5 NGINX Ingress Controller (nginx.org/server-snippets) instead of the one of the community ingress-nginx controller (nginx.ingress.kubernetes.io/configuration-snippet). The F5 controller is detected automatically if the ingress class names it as controller (nginx.org/ingress-controller). | false   |

@@ -2,13 +2,13 @@
 
 Monitors the consumer lag (offset difference between the topic's latest offset and the consumer group's committed offset) for a specific topic. If the lag exceeds the configured threshold at any point during the check, the experiment fails.
 
-This is different from `Check consumer state` which monitors the consumer group's coordination state (Stable, Dead, etc.). This action specifically measures **how far behind** the consumer is in processing messages.
+This is different from "Check consumer state" which monitors the consumer group's coordination state (Stable, Dead, etc.). This action specifically measures **how far behind** the consumer is in processing messages.
 
 # Use cases
 
  - Fail the experiment if consumer lag grows beyond an acceptable threshold during a broker fault injection.
  - Verify that consumers keep up with message production while injecting network latency.
- - Combine with `Produce Periodically` to generate load and verify lag stays within bounds.
+ - Combine with "Produce (records / s)" to generate load and verify lag stays within bounds.
 
 # Parameters
 

@@ -21,7 +21,7 @@
     {
       "key": "containerCPUStress",
       "name": "CPU utilization",
-      "description": "### How much do you want to stress the containers' CPU?\nPlease ensure that you are using a CPU utilization that is large enough to trigger your HorizontalPodAutoscaler (e.g., `90%`)."
+      "description": "### How much do you want to stress the containers' CPU?\nUse a CPU utilization that is large enough to trigger your HorizontalPodAutoscaler (e.g., `90%`)."
     },
     {
       "key": "cpuStressDuration",
@@ -31,7 +31,7 @@
     {
       "key": "scaleUpPodTimeout",
       "name": "Timeout for pod readiness",
-      "description": "### How long do you expect it to take till upscaling is successful?\nPlease make sure that you choose a value that is **larger than the duration of the CPU stress** and also include the time **until the pod is ready**."
+      "description": "### How long do you expect it to take till upscaling is successful?\nChoose a value **larger than the duration of the CPU stress**, and include the time **until the pod is ready**."
     }
   ],
   "tags": [

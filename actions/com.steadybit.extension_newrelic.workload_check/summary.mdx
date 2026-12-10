@@ -2,7 +2,7 @@
 
 When executing chaos experiments, you may want to check the status of a workload in New Relic are popping up. Or the opposite.
 
-The workload check step can be dragged&dropped into the experiment editor. The action needs one or more New Relic workloads to be selected as targets.
+The "Workload check" step can be dragged&dropped into the experiment editor. The action needs one or more New Relic workloads to be selected as targets.
 Once done, you can use it to collect information about the state of the New Relic workload and, optionally, to verify that they are within the expected condition.
 
 Experiments can be aborted and marked as failed when the workload check's actual state diverges from the expected state.
@@ -16,8 +16,8 @@ For example, to only start an experiment when the system is healthy.
 
 # Parameters
 
-| Parameter            | Description                                                                | Default                                             |
-|----------------------|----------------------------------------------------------------------------|-----------------------------------------------------|
-| Duration             | How long should steadybit check the state of the workload ?                | 30s                                                 |
-| Expected states      | Which states are expected?                                                 | OPERATIONAL, DEGRADED, DISRUPTED, CRITICAL, UNKNOWN |
-| Condition check mode | How often should the status be expected. "At least once" or "All the time" | allTheTime                                          |
+| Parameter       | Description                                                                              | Default                                             |
+|-----------------|------------------------------------------------------------------------------------------|-----------------------------------------------------|
+| Duration        | How long should steadybit check the state of the workload ?                              | 30s                                                 |
+| Expected states | Which states are expected?                                                               | OPERATIONAL, DEGRADED, DISRUPTED, CRITICAL, UNKNOWN |
+| Check mode      | Should the step succeed if the expected state is observed at least once or all the time? | allTheTime                                          |

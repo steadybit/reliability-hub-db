@@ -1,6 +1,6 @@
 # Introduction
 
-The detector check step can be dragged&dropped into the experiment editor. Once done, you can use it to collect information about the state of the Splunk detectors and, optionally, to verify that they are within the expected state.
+The "Detector check" step can be dragged&dropped into the experiment editor. Once done, you can use it to collect information about the state of the Splunk detectors and, optionally, to verify that they are within the expected state.
 
 Experiments can be aborted and marked as failed when the Splunk detector check's actual state diverges from the expected state. This helps implement pre-/post-conditions and invariants. For example, to only start an experiment when the system is healthy.
 
@@ -17,5 +17,5 @@ At last, to help you understand the detector states and how they evolved, the ru
 |---------------------------------|--------------------------------------------------------------------------------------------------------------|--------------|
 | Duration                        | How long should the state of the alert rule be checked                                                       | 30s          |
 | Expected incident anomaly state | (optional) The expected state of the detector. One of No incidents at all, Anomalous, Manually resolved, OK. |              |
-| State check mode                | How often should the state be expected. "At least once" or "All the time"                                    | All the time |
+| Check mode                      | Should the step succeed if the expected state is observed at least once or all the time?                     | All the time |
 | Check new incidents only        | (optional) Only check incidents that started after the action started.                                       | false        |

@@ -4,7 +4,7 @@ Publishes a fixed total number of messages to a RabbitMQ exchange. The messages 
 
 Delivery is determined by the exchange type and its bindings: a fanout exchange copies each message to every bound queue, while direct and topic exchanges route by the routing key. Messages that no queue receives count as failures against the required success rate.
 
-For rate-based publishing (messages per second), use `Publish to exchange (messages / s)` instead. To fill one specific queue directly, use the queue-targeted `Publish (# of messages)`.
+For rate-based publishing (messages per second), use "Publish to exchange (messages / s)" instead. To fill one specific queue directly, use the queue-targeted "Publish (# of messages)".
 
 # Use cases
 

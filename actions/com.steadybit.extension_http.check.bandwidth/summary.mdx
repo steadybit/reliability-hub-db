@@ -33,7 +33,7 @@ It is intended to detect significant bandwidth changes, not to provide precise t
 
 # Keep-alive
 
-When **Keep-alive** is enabled, connections are reused between requests: DNS lookup, TCP connect and TLS handshake only happen when a new connection is opened, so connection-level faults (e.g. delayed connects or failing TLS handshakes) only affect requests that open a new connection. Leave it disabled to include connection setup in every request.
+When "Keep-alive" is enabled, connections are reused between requests: DNS lookup, TCP connect and TLS handshake only happen when a new connection is opened, so connection-level faults (e.g. delayed connects or failing TLS handshakes) only affect requests that open a new connection. Leave it disabled to include connection setup in every request.
 
 # Self-signed certificates
 

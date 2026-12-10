@@ -1,6 +1,6 @@
 # Introduction
 
-The SLO check step can be dragged&dropped into the experiment editor. Once done, you can use it to collect information about the state of the Splunk SLOs and, optionally, to verify that they are within the expected state.
+The "SLO check" step can be dragged&dropped into the experiment editor. Once done, you can use it to collect information about the state of the Splunk SLOs and, optionally, to verify that they are within the expected state.
 
 Experiments can be aborted and marked as failed when the Splunk SLO check's actual state diverges from the expected state. This helps implement pre-/post-conditions and invariants. For example, to only start an experiment when the system is healthy.
 
@@ -13,9 +13,9 @@ At last, to help you understand the SLO states and how they evolved, the run vie
 
 # Parameters
 
-| Parameter                     | Description                                                                                                         | Default      |
-|-------------------------------|---------------------------------------------------------------------------------------------------------------------|--------------|
-| Duration                      | How long should the state of the alert rule be checked                                                              | 30s          |
+| Parameter                     | Description                                                                                                        | Default      |
+|-------------------------------|--------------------------------------------------------------------------------------------------------------------|--------------|
+| Duration                      | How long should the state of the alert rule be checked                                                             | 30s          |
 | Expected SLO alerts triggered | (optional) The expected state of the SLO. One of No alert, Breach alert, Burn rate alert, Error budget left alert. |              |
-| State check mode              | How often should the state be expected. "At least once" or "All the time"                                           | All the time |
-| Check new alerts only         | (optional) Only check alerts that were fired after the action started.                                              | false        |
+| Check mode                    | Should the step succeed if the expected state is observed at least once or all the time?                           | All the time |
+| Check new alerts only         | (optional) Only check alerts that were fired after the action started.                                             | false        |

@@ -61,7 +61,14 @@ the same way.
 
 - **Sentence case**, see [Capitalization](#capitalization): `Reset TCP/HTTP(s) connection`, not `Reset TCP/HTTP(s) Connection`.
 - Target type labels have a singular (`one`) and a plural (`other`) form.
-- Labels match the label in the extension's code (the platform shows that one). Change both together.
+- Labels match the label in the extension's code (the platform shows that one). Change both together. Exception: the
+  Hub drops the "Trigger" prefix some extension labels have ("Delete records" for "Trigger record deletion"), and a
+  few labels are worded for the catalog on purpose ("Change EC2 instance state", "Create monitor downtime").
+- **Name another action, target type, parameter or option by its label, in double quotes**, spelled exactly as the
+  label: `Use the "Check partitions" action instead.`, `Set "Include ports" to narrow the attack.` A link to the entry
+  needs no quotes: its link text is the label. Don't mark labels with bold, italics or backticks, and keep headings and
+  the first column of parameter tables plain. When a label changes, search for it in descriptions, summaries and templates, and change
+  those texts too.
 
 ## Descriptions
 
@@ -133,6 +140,6 @@ pull request adds or changes, prose included, against the
 - [ ] Variants of the same action (container/host/Windows) carry the same tags
 - [ ] Labels, tags, titles and step labels are in sentence case; labels match the extension's code
 - [ ] Summary text, parameter tables, preview captions and link texts are in sentence case too; a text that names
-      another action or target type uses its label exactly (`the Block traffic action`)
+      another action, target type, parameter or option uses its label exactly, in double quotes (`the "Block traffic" action`)
 - [ ] The description is one sentence of at most 150 characters; details are in `summary.mdx`
 - [ ] Icons have no fixed size and use `currentColor`

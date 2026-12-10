@@ -14,7 +14,7 @@ Only TCP traffic is affected. UDP and other protocols are not impacted by this a
 
 # L7 mode: reset by hostname (SNI / HTTP Host)
 
-Enabling **Reset at L7 by hostname (SNI/Host)** switches this attack from the packet-level engine to the transparent proxy, so it resets connections to a *named dependency* instead of by IP/port. The default (checkbox off) keeps the historical packet-level behaviour described above.
+Enabling "Reset at L7 by hostname (SNI/Host)" switches this attack from the packet-level engine to the transparent proxy, so it resets connections to a *named dependency* instead of by IP/port. The default (checkbox off) keeps the historical packet-level behaviour described above.
 
 | | Default (packet-level) | L7 mode |
 |---|---|---|
@@ -24,44 +24,44 @@ Enabling **Reset at L7 by hostname (SNI/Host)** switches this attack from the pa
 | Fault probability | — | supported |
 | Statistics | — | per-hostname matched/faulted widget |
 
-In L7 mode the **Hostnames** parameter is required (it selects the dependency), **Fault probability (L7 mode)** applies per request, for cleartext HTTP and HTTPS (see *Protocol compatibility (L7 mode)*), and an empty **Include ports** intercepts every port, as in packet-level mode. **Exclude hostnames**, **Exclude ports** and **Network interface** apply to packet-level mode only; the attack warns when they are set in L7 mode.
+In L7 mode the "Hostnames" parameter is required (it selects the dependency), "Fault probability (L7 mode)" applies per request, for cleartext HTTP and HTTPS (see *Protocol compatibility (L7 mode)*), and an empty "Include ports" intercepts every port, as in packet-level mode. "Exclude hostnames", "Exclude ports" and "Network interface" apply to packet-level mode only; the attack warns when they are set in L7 mode.
 
-With **Include ports** left empty in L7 mode, every outgoing TCP connection of the container passes through the proxy during the attack; localhost traffic is excluded unless **Attack localhost traffic (L7 mode)** is enabled (see below). Only connections to the hostnames are reset, everything else is relayed untouched. Because TLS is recognized on any port by its SNI, other protocols over TLS whose SNI matches a hostname (e.g. Kafka or Redis over TLS) are reset too. Set **Include ports** to `80,443` to limit the attack to the usual HTTP(S) ports.
+With "Include ports" left empty in L7 mode, every outgoing TCP connection of the container passes through the proxy during the attack; localhost traffic is excluded unless "Attack localhost traffic (L7 mode)" is enabled (see below). Only connections to the hostnames are reset, everything else is relayed untouched. Because TLS is recognized on any port by its SNI, other protocols over TLS whose SNI matches a hostname (e.g. Kafka or Redis over TLS) are reset too. Set "Include ports" to `80,443` to limit the attack to the usual HTTP(S) ports.
 
 ## HTTPS (L7 mode)
 
 Attacking an HTTPS dependency requires an interception CA configured in the extension (Helm value `tlsIntercept.existingSecret`, see the extension's README). The proxy decrypts each matched HTTPS connection with a certificate it issues for the hostname, so it resets each request on its own, exactly as for cleartext HTTP, and forwards the other requests to the real dependency over its own TLS connection. Without a CA, the proxy can't see the requests inside TLS: the reset is decided once per connection, so a keep-alive client is only reset until one connection is spared, which then carries every later request. Don't attack HTTPS dependencies without one.
 
-- The target's workloads must trust the CA. Every matched HTTPS connection is decrypted, whatever the **Fault probability (L7 mode)**, so a workload that doesn't trust the CA, or pins certificates, fails **all** its requests to the dependency. The statistics show these rejected connections.
-- A forwarded request reaches the dependency only if the proxy can verify the dependency's certificate. Public CAs are built in. For a dependency with a private CA, mount that CA and point `SSL_CERT_DIR` at it, or enable **Skip dependency certificate verification** (unsafe, test environments only). Otherwise these requests get a `502` from the proxy.
+- The target's workloads must trust the CA. Every matched HTTPS connection is decrypted, whatever the "Fault probability (L7 mode)", so a workload that doesn't trust the CA, or pins certificates, fails **all** its requests to the dependency. The statistics show these rejected connections.
+- A forwarded request reaches the dependency only if the proxy can verify the dependency's certificate. Public CAs are built in. For a dependency with a private CA, mount that CA and point `SSL_CERT_DIR` at it, or enable "Skip dependency certificate verification" (unsafe, test environments only). Otherwise these requests get a `502` from the proxy.
 - Mutual TLS is not supported: the proxy forwards without the workload's client certificate, so the dependency rejects the request and the workload gets a `502`.
-- Every TLS connection whose SNI matches a dependency hostname is decrypted as HTTP. Other protocols over TLS to the same hostname (e.g. Kafka or Redis over TLS) then fail, so restrict **Include ports** to the HTTPS port(s) in that case.
+- Every TLS connection whose SNI matches a dependency hostname is decrypted as HTTP. Other protocols over TLS to the same hostname (e.g. Kafka or Redis over TLS) then fail, so restrict "Include ports" to the HTTPS port(s) in that case.
 
 ## Protocol compatibility (L7 mode)
 
-- **HTTP/1.x cleartext** — matched by the HTTP `Host` header. **Fault probability (L7 mode)** applies per request: requests are forwarded until one is selected, then the connection is reset; the client's next connection starts over. Most clients silently resend a request whose reused connection was reset, so the application may see fewer failures than **Fault probability (L7 mode)**; the statistics count every reset.
-- **HTTPS (TLS), HTTP/1.1 and HTTP/2** — matched by the TLS SNI; requires an interception CA (see *HTTPS (L7 mode)*). The connection is decrypted and **Fault probability (L7 mode)** applies per request: on HTTP/2 the request's stream is reset and the connection stays open, on HTTP/1.1 the connection is closed. As for cleartext HTTP, clients that resend the request may see fewer failures; the statistics count every reset.
+- **HTTP/1.x cleartext** — matched by the HTTP `Host` header. "Fault probability (L7 mode)" applies per request: requests are forwarded until one is selected, then the connection is reset; the client's next connection starts over. Most clients silently resend a request whose reused connection was reset, so the application may see fewer failures than "Fault probability (L7 mode)"; the statistics count every reset.
+- **HTTPS (TLS), HTTP/1.1 and HTTP/2** — matched by the TLS SNI; requires an interception CA (see *HTTPS (L7 mode)*). The connection is decrypted and "Fault probability (L7 mode)" applies per request: on HTTP/2 the request's stream is reset and the connection stays open, on HTTP/1.1 the connection is closed. As for cleartext HTTP, clients that resend the request may see fewer failures; the statistics count every reset.
 - **HTTP/2 cleartext (h2c)** — not matched.
 - **HTTP/3 (QUIC)** — not affected: the proxy intercepts TCP only.
 
 ## Statistics (L7 mode)
 
-A **Dependency fault statistics** widget shows the intercepted ports, how many connections were intercepted, how many of them went to one of the hostnames and how many were reset, plus a per-hostname breakdown. Zero intercepted connections means the interception installed but no traffic hit it; intercepted connections but none to the hostnames means the hostnames don't match the TLS SNI or HTTP Host header. For HTTP and HTTPS, the summary shows requests instead of connections: how many went to one of the hostnames and how many were reset, with the share in percent to compare with **Fault probability (L7 mode)**. If the proxy can't connect to a destination, the widget shows how often forwarding failed.
+A **Dependency fault statistics** widget shows the intercepted ports, how many connections were intercepted, how many of them went to one of the hostnames and how many were reset, plus a per-hostname breakdown. Zero intercepted connections means the interception installed but no traffic hit it; intercepted connections but none to the hostnames means the hostnames don't match the TLS SNI or HTTP Host header. For HTTP and HTTPS, the summary shows requests instead of connections: how many went to one of the hostnames and how many were reset, with the share in percent to compare with "Fault probability (L7 mode)". If the proxy can't connect to a destination, the widget shows how often forwarding failed.
 
 ## Localhost traffic (L7 mode)
 
-By default, localhost traffic (`127.0.0.0/8`) in the target's network namespace is never intercepted, whether or not *Include ports* are set.
-Enable **Attack localhost traffic (L7 mode)** to intercept it as well, e.g. when the application reaches the dependency through a local
+By default, localhost traffic (`127.0.0.0/8`) in the target's network namespace is never intercepted, whether or not "Include ports" are set.
+Enable "Attack localhost traffic (L7 mode)" to intercept it as well, e.g. when the application reaches the dependency through a local
 forward proxy or a `127.x` entry in `/etc/hosts`. As all containers of a Kubernetes pod share the network namespace, this includes traffic between them over `localhost`.
 
 - Matching localhost connections pass through the proxy: existing ones may be reset when the attack starts, and all
-  of them are closed when it ends. Without *Include ports*, this applies to **all** localhost traffic in the pod, including sidecars such as service mesh proxies.
-  Use *Include ports* to narrow it down.
+  of them are closed when it ends. Without "Include ports", this applies to **all** localhost traffic in the pod, including sidecars such as service mesh proxies.
+  Use "Include ports" to narrow it down.
 - Only IPv4 localhost is intercepted; `::1` is not affected.
 - If a hostname seems to point to localhost, the attack warns but still runs.
 - If the target container uses the host network, the option intercepts the host's localhost traffic (e.g. probes or
-  agents on `127.0.0.1`), except the extension's own ports. Use *Fail on host network* to prevent this.
-- Earlier versions intercepted localhost only when *Include ports* were set.
+  agents on `127.0.0.1`), except the extension's own ports. Use "Fail on host network" to prevent this.
+- Earlier versions intercepted localhost only when "Include ports" were set.
 
 # Use cases
 

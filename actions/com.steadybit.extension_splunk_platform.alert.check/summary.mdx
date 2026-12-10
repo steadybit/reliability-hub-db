@@ -1,6 +1,6 @@
 # Introduction
 
-The Alert check step can be dragged&dropped into the experiment editor. Once done, you can use it to verify if an alert has been fired, or not, during the execution time.
+The "Alert check" step can be dragged&dropped into the experiment editor. Once done, you can use it to verify if an alert has been fired, or not, during the execution time.
 
 Experiments can be aborted and marked as failed when the alert check's actual state diverges from the expected one. This helps implement pre-/post-conditions and invariants. For example, to only start an experiment when the system is healthy.
 
@@ -13,9 +13,9 @@ At last, to help you understand the alert states and how they evolved, the run v
 
 # Parameters
 
-| Parameter        | Description                                                                                      | Default       |
-|------------------|--------------------------------------------------------------------------------------------------|---------------|
-| Duration         | How long should the state of the alert rule be checked                                           | 30s           |
-| New alerts only  | Only take alerts fired after the start of the check into account or also already existing ones   | false         |
-| Expected state   | Verify if the alert was fired or not                                                             | Alert fired   |
-| State check mode | Verify if the expected state needs to hold for the entire duration of the check or at least once | At least once |
+| Parameter       | Description                                                                                    | Default       |
+|-----------------|------------------------------------------------------------------------------------------------|---------------|
+| Duration        | How long should the state of the alert rule be checked                                         | 30s           |
+| New alerts only | Only take alerts fired after the start of the check into account or also already existing ones | false         |
+| Expected state  | Verify if the alert was fired or not                                                           | Alert fired   |
+| Check mode      | Should the step succeed if the expected state is observed at least once or all the time?       | At least once |

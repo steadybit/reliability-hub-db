@@ -1,6 +1,6 @@
 # Introduction
 
-The *Envoy delay traffic* attack injects a fixed delay into a configurable percentage of the traffic routed by an Envoy Gateway `HTTPRoute`. Use it to test how your application behaves when a route becomes slow.
+The "Envoy delay traffic" attack injects a fixed delay into a configurable percentage of the traffic routed by an Envoy Gateway `HTTPRoute`. Use it to test how your application behaves when a route becomes slow.
 
 # How it works
 
@@ -35,7 +35,7 @@ The policy is created when the attack starts and deleted when it stops.
 
 The attack refuses to start if another `BackendTrafficPolicy` already targets the route (or the selected route rule). Envoy Gateway resolves conflicting policies *oldest-wins*, so a pre-existing policy would silently shadow the attack — remove it or target a different route/rule.
 
-Use the optional **Route rule name** parameter to scope the fault to a single named route rule (`spec.rules[].name`) instead of the whole route.
+Use the optional "Route rule name" parameter to scope the fault to a single named route rule (`spec.rules[].name`) instead of the whole route.
 
 # Rollback
 

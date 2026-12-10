@@ -2,7 +2,7 @@
 
 Stops a Redis Sentinel server for a given duration using the `DEBUG SLEEP` command, making it completely unresponsive. This simulates a Sentinel failure to test high-availability failover behavior.
 
-Combine with `Replication lag check` to monitor replica health during the Sentinel outage. For data-plane faults (pausing the Redis instance itself), use `Pause Clients` instead.
+Combine with "Replication lag check" to monitor replica health during the Sentinel outage. For data-plane faults (pausing the Redis instance itself), use "Pause write clients" instead.
 
 # Use cases
 

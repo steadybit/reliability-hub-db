@@ -32,4 +32,4 @@ When using the attack to meet a specific memory usage, it may allocate or free m
 # Frequently asked questions (FAQs)
 ## Q: I've set the attack to 100% of memory usage, but don't see the expected memory usage. Why?
 **A:** When targeting 100% of memory usage, the attack will immediately try to allocate memory until 0 bytes are left. That typically happens within milliseconds.
-When 0 bytes are left, the OOM-killer will kill some or all processes in the container to free up memory. That may happen so fast that you don't observe a memory usage of 100%.
+When 0 bytes are left, the OOM killer will kill some or all processes in the container to free up memory. That may happen so fast that you don't observe a memory usage of 100%.

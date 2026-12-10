@@ -1,12 +1,12 @@
 # Introduction
 
-Monitors Redis replication status and lag for replica instances. Fails the experiment if replication lag exceeds the configured threshold or if the master link goes down (when `Require link up` is enabled).
+Monitors Redis replication status and lag for replica instances. Fails the experiment if replication lag exceeds the configured threshold or if the master link goes down (when "Require link up" is enabled).
 
-This check is designed to be combined with attacks that affect replication, such as `Stop Sentinel` or network-level fault injections. For latency monitoring on the Redis command level, use `Latency check` instead.
+This check is designed to be combined with attacks that affect replication, such as "Stop Sentinel" or network-level fault injections. For latency monitoring on the Redis command level, use "Latency check" instead.
 
 # Use cases
 
- - Monitor replication health during a `Stop Sentinel` attack to verify that replicas continue to sync with the master.
+ - Monitor replication health during a "Stop Sentinel" attack to verify that replicas continue to sync with the master.
  - Verify that replicas catch up within acceptable lag after a network partition is healed.
  - Fail the experiment if the master link goes down during a fault injection, ensuring replication integrity.
 
