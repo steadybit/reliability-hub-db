@@ -16,7 +16,7 @@ Fill the host's disk with random data for a given duration.
 | Size       | Depending on the mode, specify the percentage of filled disk space or the number of megabytes to be written or left free.                                                             | 80                                                             |
 | Path       | Path where the file should be written                                                                                                                                                 | C:\                                                            |
 | Method     | Should the disk be filled all at once (using `fsutil new`) or gradually over time (using `dd`)?                                                                                       | at once (*AT_ONCE*)                                            |
-| Block size | Only applicable for method over time (`dd`): The block size when writing the file. If the block size is larger than the size value, the attack uses the size value as the block size. | 5                                                              |
+| Block size in MB (only for method 'Over time') | Only applicable for method over time (`dd`): The block size when writing the file. If the block size is larger than the size value, the attack uses the size value as the block size. | 5                                                              |
 
 # Frequently asked questions (FAQs)
 ## Q: What is the difference between the available modes?
