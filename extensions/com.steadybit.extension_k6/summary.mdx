@@ -1,12 +1,12 @@
 # Introduction
 
-The k6 extension allows to integrate k6 load tests into Steadybit experiments. Local test or test using k6 Cloud are supported.
+The k6 extension allows to integrate k6 load tests into Steadybit experiments. Both local tests and tests using k6 Cloud are supported.
 
 ## Single scripts and k6 archives
 Upload a test as a single script (`.js`) or, if it imports other local files or reads data files, as a [k6 archive](https://grafana.com/docs/k6/latest/misc/archive/) (`.tar`) created with `k6 archive`.
 Set the step's optional Duration and Virtual users parameters to change the load without editing the test. The experiment editor uses the duration to show how long the step runs. Both can't be combined with k6 scenarios; see the k6 action for details.
 
-## Support multiple k6 executions locations
+## Support multiple k6 execution locations
 Optionally, you can activate the extension's support for multiple k6 execution locations.
 Once you have activated it, you can configure available k6 execution locations for a team via environments and ensure you're always running the k6 load test from the right internal location.
 Multiple k6 execution locations are especially helpful when you have different load test hardware to support different scales of load test executions.

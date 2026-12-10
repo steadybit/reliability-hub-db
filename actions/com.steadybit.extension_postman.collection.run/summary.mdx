@@ -4,7 +4,7 @@ The Postman integration can be used to run a Postman collection. You can find th
 
 # Details
 
-Currently, we are supporting collections, which are hosted and accessible via [Postman's Cloud API service](https://api.getpostman.com/).
+Currently, we are supporting collections, which are hosted and accessible via the [Postman API](https://api.getpostman.com/).
 
 We are using [newman](https://github.com/postmanlabs/newman) to run your collection behind the scenes.
 
@@ -28,8 +28,8 @@ You have to specify the collection to run as target. The collections will be dis
 | Environment ID or name | (optional) The environment id or name to use. You can put the environment name here or find out your environment id by fetching all environments from the postman api with `https://api.getpostman.com/environments?apikey=$apiKey` |         |
 | Environment variables  | (optional) Additional environment variables, will be passed to newman with `--env-var key=value`                                                                                                                                    |         |
 | Iterations             | (optional) Number of iterations to run the collection, will be passed to newman with `-n`                                                                                                                                           | 1       |
-| Timeout                | (optional) The timeout of your collection, wil be passed to newman with `--timeout`. Hint: If you hit this timeout, no reports will be generated.                                                                                   |         |
-| Request timeout        | (optional) The request timeout for each request, wil be passed to newman with `--timeout-request`                                                                                                                                   |         |
+| Timeout                | (optional) The timeout of your collection, will be passed to newman with `--timeout`. Hint: If you hit this timeout, no reports will be generated.                                                                                   |         |
+| Request timeout        | (optional) The request timeout for each request, will be passed to newman with `--timeout-request`                                                                                                                                   |         |
 | Verbose                | (optional) Should we enable verbose logging? Will be passed to newman with `--verbose`                                                                                                                                              |         |
 | Bail                   | (optional) Stops the runner when a test case fails. Will be passed to newman with `--bail`                                                                                                                                          |         |
 

@@ -4,4 +4,4 @@
   alt: The Reboot RDS instance step within the experiment editor.
 - type: image
   src: run.png
-  alt: The experiment execution view when issuing a RDS reboot.
+  alt: The experiment execution view when issuing an RDS reboot.

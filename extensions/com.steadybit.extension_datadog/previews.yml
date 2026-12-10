@@ -3,7 +3,7 @@
   id: K9jtMSwJXD0
 - type: image
   src: steadybit_experiment_editor.png
-  alt: Steadybit's "Monitor status check" allows you to verify that the Datadog monitor notices inject failures.
+  alt: Steadybit's "Monitor status" check allows you to verify that the Datadog monitor notices injected failures.
 - type: image
   src: steadybit_datadog_experiment_execution_run_log.png
   alt: The run log showing that an experiment failed because of an unexpected monitor status.

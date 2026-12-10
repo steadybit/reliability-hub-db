@@ -9,7 +9,7 @@ Kafka ACL security must be enabled on the cluster. This action uses Kafka's buil
 # Use cases
 
  - Block a consumer from reading a topic to observe how the application handles authorization errors.
- - Combine with `Delete Records` to first block the consumer, then delete records, and observe how the consumer reacts to a gap in records when access is restored.
+ - Combine with `Trigger delete records` to first block the consumer, then delete records, and observe how the consumer reacts to a gap in records when access is restored.
  - Verify that consumer applications gracefully degrade when topic access is revoked.
 
 # Parameters
