@@ -16,8 +16,8 @@ For example, to only start an experiment when the system is healthy.
 
 # Parameters
 
-| Parameter            | Description                                                                | Default                                             |
-|----------------------|----------------------------------------------------------------------------|-----------------------------------------------------|
-| Duration             | How long should steadybit check the state of the workload ?                | 30s                                                 |
-| Expected states      | Which states are expected?                                                 | OPERATIONAL, DEGRADED, DISRUPTED, CRITICAL, UNKNOWN |
-| Check mode           | How often should the status be expected. "At least once" or "All the time" | allTheTime                                          |
+| Parameter       | Description                                                                              | Default                                             |
+|-----------------|------------------------------------------------------------------------------------------|-----------------------------------------------------|
+| Duration        | How long should steadybit check the state of the workload ?                              | 30s                                                 |
+| Expected states | Which states are expected?                                                               | OPERATIONAL, DEGRADED, DISRUPTED, CRITICAL, UNKNOWN |
+| Check mode      | Should the step succeed if the expected state is observed at least once or all the time? | allTheTime                                          |

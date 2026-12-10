@@ -20,9 +20,9 @@ Through this visualization, you can see what states the Dynatrace's problems con
 
 # Parameters
 
-| Parameter            | Description                                                                                       | Default                      |
-|----------------------|---------------------------------------------------------------------------------------------------|------------------------------|
-| Duration             | How long should steadybit check for problems?                                                     | 30s                          |
-| Condition            | If you pick a condition, the experiment will fail if the condition is not met.                    | No check, only show problems |
-| Check mode           | How often should the status be expected. "At least once" or "All the time"                        | "All the time"               |
-| Entity selector      | (optional) Filter problems by a Dynatrace entity selector. If empty, all problems are considered. |                              |
+| Parameter       | Description                                                                                       | Default                      |
+|-----------------|---------------------------------------------------------------------------------------------------|------------------------------|
+| Duration        | How long should steadybit check for problems?                                                     | 30s                          |
+| Condition       | If you pick a condition, the experiment will fail if the condition is not met.                    | No check, only show problems |
+| Check mode      | Should the step succeed if the condition is met at least once or all the time?                    | "All the time"               |
+| Entity selector | (optional) Filter problems by a Dynatrace entity selector. If empty, all problems are considered. |                              |

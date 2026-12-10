@@ -16,5 +16,5 @@ This action targets **brokers**, not topics or consumer groups. For topic partit
 |-------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
 | Duration          | How long the check runs. The check continuously polls broker state for this duration.                                                                                                                                     | 30s        |
 | Expected changes  | (optional) Which broker-level changes to watch for. Valid values: **New controller elected** (`kafka controller changed`), **Broker downtime** (`kafka broker with downtime`). If left empty, any broker change triggers. |            |
-| Change check mode | How the expected changes are evaluated. **All the time** (`allTheTime`): every poll must detect the change. **At least once** (`atLeastOnce`): the change must be observed at least once during the duration.             | allTheTime |
+| Change check mode | How the expected changes are evaluated. "All the time" means every poll must detect the change. "At least once" means the change must be observed at least once during the duration.                                      | allTheTime |
 
