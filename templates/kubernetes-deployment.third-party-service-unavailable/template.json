@@ -26,7 +26,7 @@
     {
       "key": "thirdPartyHostname",
       "name": "Third-party hostname",
-      "description": "### What is the hostname of the third-party service used by the Kubernetes deployment?\nJust so you know, we only block traffic from the Kubernetes deployment on that specific hostname to simulate the unavailability of the third-party service. This has the beauty that no other deployments are affected, and you don't need to install anything in the third-party.\n\nPlease note that this approach might not work out if you use a reverse proxy or service mesh."
+      "description": "### What is the hostname of the third-party service used by the Kubernetes deployment?\nOnly traffic from the Kubernetes deployment to that hostname is blocked, to simulate the unavailability of the third-party service. This has the beauty that no other deployments are affected, and you don't need to install anything in the third-party.\n\nThis approach might not work if you use a reverse proxy or service mesh."
     },
     {
       "key": "httpLoadBalancedEndpoint",

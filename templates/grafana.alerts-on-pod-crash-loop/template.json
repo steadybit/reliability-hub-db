@@ -26,7 +26,7 @@
     {
       "key": "grafanaAlertRuleTimeout",
       "name": "Grafana alert rule timeout",
-      "description": "### How long do you expect it will take until the Grafana rule is alerting?\nWe will also use this time to crash-loop the container and await Grafana's alert.\nPlease note that, depending on your configuration, the Grafana rule may stay in a pending state for a longer time before firing (e.g., 15 minutes). If that's not your expectation, choose a smaller timeout."
+      "description": "### How long do you expect it will take until the Grafana rule is alerting?\nWe will also use this time to crash-loop the container and await Grafana's alert.\nDepending on your configuration, the Grafana rule may stay in a pending state for a longer time before firing (e.g., 15 minutes). If that's not your expectation, choose a smaller timeout."
     }
   ],
   "tags": [

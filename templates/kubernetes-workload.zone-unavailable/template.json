@@ -26,7 +26,7 @@
     {
       "key": "availabilityZone",
       "name": "Availability Zone",
-      "description": "### For which availability zone would you like to simulate an outage?\nPlease ensure to choose one in which your Kubernetes workload has actually scheduled any pods."
+      "description": "### For which availability zone would you like to simulate an outage?\nChoose one in which your Kubernetes workload actually has pods scheduled."
     },
     {
       "key": "httpLoadBalancedEndpoint",

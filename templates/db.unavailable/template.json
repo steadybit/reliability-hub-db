@@ -21,7 +21,7 @@
     {
       "key": "databaseHostname",
       "name": "Database hostname",
-      "description": "### What is the hostname of the database used by the Kubernetes deployment to reach the database?\nPlease note that we only block traffic from the Kubernetes deployment on that specific hostname to simulate the database unavailability."
+      "description": "### What is the hostname of the database used by the Kubernetes deployment to reach the database?\nOnly traffic from the Kubernetes deployment to that hostname is blocked, to simulate the database unavailability."
     },
     {
       "key": "httpLoadBalancedEndpoint",

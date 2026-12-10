@@ -26,7 +26,7 @@
     {
       "key": "splunkDetectorTimeout",
       "name": "Splunk detector timeout",
-      "description": "### How long do you expect it will take until the Splunk detector is alerting?\nWe will also use this time to crash-loop the container and await Splunk's alert.\nPlease note that, depending on your configuration, the Splunk detector may take a longer time before firing (e.g., 15 minutes). If that's not your expectation, choose a smaller timeout."
+      "description": "### How long do you expect it will take until the Splunk detector is alerting?\nWe will also use this time to crash-loop the container and await Splunk's alert.\nDepending on your configuration, the Splunk detector may take a longer time before firing (e.g., 15 minutes). If that's not your expectation, choose a smaller timeout."
     }
   ],
   "tags": [
