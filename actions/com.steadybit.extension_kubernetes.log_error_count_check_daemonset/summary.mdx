@@ -18,15 +18,15 @@ Only the counts are reported to Steadybit. The log lines themselves never leave 
 
 # Parameters
 
-| Parameter | Description | Default |
-|-----------|-------------|---------|
-| Duration | How long the error logs are counted. Lines logged before or after the step are ignored. | 60s |
-| Fail when | **Never (visualize only)**, **total error count > max** (all pods together), or **error count of any pod > max**. | Never |
-| Max error count | The threshold for *Fail when*. `0` means any error line fails the step. | 0 |
-| Error pattern | Regular expression (RE2) marking a line as an error. The default matches `error`, `fatal`, `panic`, `critical` and `...Exception` (case-insensitive) in plain-text, logfmt and JSON logs. | see description |
-| Ignore pattern | (optional) Regular expression for lines never counted as errors, e.g. a noisy health check. | |
-| Container name | (optional) Count only this container, e.g. to leave out a sidecar such as `istio-proxy`. | all containers |
-| Fail early | Fail as soon as the threshold is exceeded instead of at the end of the step. | off |
+| Parameter       | Description                                                                                                                                                                                                                                                      | Default                |
+|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|
+| Duration        | How long the error logs are counted. Lines logged before or after the step are ignored.                                                                                                                                                                          | 60s                    |
+| Fail when       | Whether the check should fail when too many error log lines are counted. Use "Never (visualize only)" to only visualize the error log count. Options: "Never (visualize only)", "Total error count > max" (all pods together) or "Error count of any pod > max". | Never (visualize only) |
+| Max error count | Maximum number of error log lines allowed during the step. Ignored when "Fail when" is "Never (visualize only)".                                                                                                                                                 | 0                      |
+| Error pattern   | Regular expression (RE2) marking a line as an error. The default matches `error`, `fatal`, `panic`, `critical` and `...Exception` (case-insensitive) in plain-text, logfmt and JSON logs.                                                                        | see description        |
+| Ignore pattern  | (optional) Regular expression for lines never counted as errors, e.g. a noisy health check.                                                                                                                                                                      |                        |
+| Container name  | (optional) Count only this container, e.g. to leave out a sidecar such as `istio-proxy`.                                                                                                                                                                         | all containers         |
+| Fail early      | If enabled, the check fails as soon as the threshold is exceeded. If disabled, the error logs are counted for the whole duration and the check fails at the end of the step.                                                                                     | off                    |
 
 # Details
 
