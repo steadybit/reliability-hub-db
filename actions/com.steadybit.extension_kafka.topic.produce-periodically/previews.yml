@@ -1,4 +1,4 @@
 ---
 - type: image
   src: produce_periodically.png
-  alt: The action "Produce (Records / s)" within the experiment editor.
+  alt: The action "Produce records per second" within the experiment editor.
