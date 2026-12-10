@@ -18,11 +18,11 @@ With this extension you are able to check your http endpoints for availability a
 | HTTP headers                      | (optional) The HTTP headers.                                                                                                                            |              |
 | Requests per second               | The number of requests to send per second.                                                                                                              | 1            |
 | Required success rate             | Percentage of requests that must be successful. Evaluated at the end of the duration.                                                                   | 100          |
-| Required response status codes    | HTTP status codes considered as success. Supports ranges with '-' and multiple codes delimited by ';', e.g. '200-399;429'. For requests without a response, use the tokens listed under Details, e.g. '503;reset'. | 200-299      |
+| Required response status codes    | HTTP status codes considered as success. Supports ranges with "-" and multiple codes delimited by ";", e.g. "200-399;429". For requests without a response, use the tokens listed under Details, e.g. "503;reset". | 200-299      |
 | Required response body (contains) | (optional) The responses must contain this string, otherwise the step fails.                                                                            |              |
-| Verify response time              | How the response time should be verified against the required response time: 'don't verify', 'faster than required', or 'slower than required'.        | don't verify |
-| Required response time | The required response time. Which part of the response is measured is controlled by 'Response time measurement'. Only used when 'Verify response time' is not set to 'don't verify'. | 500ms |
-| Response time measurement | Which part of the response time to measure and verify: 'Time to first byte' (request written until the first response byte, excluding connection setup) or 'Time to last byte' (connection start until the last response byte, so connection latency and slow body downloads are included). | Time to first byte |
+| Verify response time              | How the response time should be verified against the required response time: "don't verify", "faster than required", or "slower than required".        | don't verify |
+| Required response time | The required response time. Which part of the response is measured is controlled by "Response time measurement". Only used when "Verify response time" is not set to "don't verify". | 500ms |
+| Response time measurement | Which part of the response time to measure and verify: "Time to first byte" (request written until the first response byte, excluding connection setup) or "Time to last byte" (connection start until the last response byte, so connection latency and slow body downloads are included). | Time to first byte |
 | Keep-alive | (optional) Reuse connections between requests (HTTP keep-alive). If disabled, every request opens a new connection. | false |
 | Follow redirects                  | Whether HTTP redirects should be followed.                                                                                                              |              |
 | Connection timeout                | Connection timeout for a single call. Should be between 1 and 10 seconds.                                                                               | 5s           |
@@ -50,7 +50,7 @@ Each failed request reports its type as **Error type** in the result widget. A f
 
 ## Keep-alive
 
-When **Keep-alive** is enabled, connections are reused between requests: DNS lookup, TCP connect and TLS handshake only happen when a new connection is opened. With 'Time to last byte', the measured response time of a reused connection is therefore shorter, and connection-level faults (e.g. delayed connects or failing TLS handshakes) only affect requests that open a new connection. Leave it disabled to check connection setup on every request.
+When **Keep-alive** is enabled, connections are reused between requests: DNS lookup, TCP connect and TLS handshake only happen when a new connection is opened. With "Time to last byte", the measured response time of a reused connection is therefore shorter, and connection-level faults (e.g. delayed connects or failing TLS handshakes) only affect requests that open a new connection. Leave it disabled to check connection setup on every request.
 
 # Self-signed certificates
 
