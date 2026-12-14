@@ -3,6 +3,9 @@ id: com.steadybit.extension_gcp.cloudrun.service
 label:
   one: Google Cloud Run service
   other: Google Cloud Run services
+shortLabel:
+  one: Cloud Run service
+  other: Cloud Run services
 icon: |
   <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M144.4,272c-6.4,0-12.4-3.8-14.9-10.1L55.4,75.9c-3.3-8.2.7-17.5,8.9-20.8,8.2-3.3,17.5.7,20.8,8.9l74.2,186c3.3,8.2-.7,17.5-8.9,20.8-1.9.8-3.9,1.1-5.9,1.1h-.1Z" fill="currentColor" />

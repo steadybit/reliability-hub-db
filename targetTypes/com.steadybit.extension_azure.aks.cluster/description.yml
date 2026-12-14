@@ -3,6 +3,9 @@ id: com.steadybit.extension_azure.aks.cluster
 label:
   one: Azure AKS cluster
   other: Azure AKS clusters
+shortLabel:
+  one: AKS cluster
+  other: AKS clusters
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path fill-rule="evenodd" clip-rule="evenodd" d="M11.4144 16.9204V20.6047L7.83255 22.0693L4.21332 21.2892V16.3093L7.83255 15.6844L11.4144 16.9204ZM6.15595 16.628V21.0093L7.32819 21.2006V16.4119L6.15595 16.628ZM4.71768 16.8719V20.7017L5.73888 20.9068V16.7056L4.71768 16.8719Z" fill="currentColor"/>

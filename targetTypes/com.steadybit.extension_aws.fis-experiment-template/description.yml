@@ -3,6 +3,9 @@ id: com.steadybit.extension_aws.fis-experiment-template
 label:
   one: AWS FIS experiment
   other: AWS FIS experiments
+shortLabel:
+  one: FIS experiment
+  other: FIS experiments
 icon: |
   <svg
     viewBox="0 0 24 24"

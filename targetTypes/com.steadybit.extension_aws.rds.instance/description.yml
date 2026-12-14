@@ -3,6 +3,9 @@ id: com.steadybit.extension_aws.rds.instance
 label:
   one: AWS RDS instance
   other: AWS RDS instances
+shortLabel:
+  one: RDS instance
+  other: RDS instances
 icon: |
   <svg
     viewBox="0 0 24 24"

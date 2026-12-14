@@ -3,6 +3,9 @@ id: com.steadybit.extension_aws.zone
 label:
   one: AWS Availability Zone
   other: AWS Availability Zones
+shortLabel:
+  one: Availability Zone
+  other: Availability Zones
 icon: |
   <svg
     viewBox="0 0 20 21"

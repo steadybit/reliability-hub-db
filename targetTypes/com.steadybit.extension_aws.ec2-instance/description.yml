@@ -3,6 +3,9 @@ id: com.steadybit.extension_aws.ec2-instance
 label:
   one: AWS EC2 instance
   other: AWS EC2 instances
+shortLabel:
+  one: EC2 instance
+  other: EC2 instances
 icon: |
   <svg
     viewBox="0 0 24 24"

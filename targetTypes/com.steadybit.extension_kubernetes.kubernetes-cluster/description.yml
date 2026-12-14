@@ -3,6 +3,9 @@ id: com.steadybit.extension_kubernetes.kubernetes-cluster
 label:
   one: Kubernetes cluster
   other: Kubernetes clusters
+shortLabel:
+  one: Cluster
+  other: Clusters
 icon: |
   <svg
     viewBox="0 0 24 24"
