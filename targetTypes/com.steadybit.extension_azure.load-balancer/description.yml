@@ -1,8 +1,8 @@
 ---
 id: com.steadybit.extension_azure.load-balancer
 label:
-  one: Azure Load Balancer
-  other: Azure Load Balancers
+  one: Azure load balancer
+  other: Azure load balancers
 icon: |
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M12.0108 10.1894C13.0047 10.1894 13.8106 10.9953 13.8106 11.9892C13.8104 12.9829 13.0047 13.7889 12.0108 13.7889C11.0172 13.7888 10.2112 12.9828 10.2111 11.9892C10.2111 10.9953 11.0171 10.1896 12.0108 10.1894Z" fill="currentColor"/>

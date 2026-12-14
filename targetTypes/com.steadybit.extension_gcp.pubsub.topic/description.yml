@@ -1,8 +1,8 @@
 ---
 id: com.steadybit.extension_gcp.pubsub.topic
 label:
-  one: Pub/Sub topic
-  other: Pub/Sub topics
+  one: Google Cloud Pub/Sub topic
+  other: Google Cloud Pub/Sub topics
 icon: |
   <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M346.683,112.611l-.039-75.171c-.005-8.834-7.167-15.992-16-15.992h-.008c-8.837.004-15.997,7.172-15.992,16.008l.039,75.155H118c-17.673,0-32,14.327-32,32v111.865c0,89.085,76.262,161.562,170,161.562s170-72.477,170-161.562v-111.865c0-17.673-14.327-32-32-32h-47.317ZM394,256.477c0,71.44-61.906,129.562-138,129.562s-138-58.121-138-129.562v-111.865h276v111.865Z" fill="currentColor" />
