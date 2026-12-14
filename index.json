@@ -1,5 +1,5 @@
 {
-  "lastChange": 1796979497,
+  "lastChange": 1797257800,
   "templates": [
     "/templates/appdynamics.healthrule-violates-on-pod-crash-loop/template.json",
     "/templates/aws-ec2.ec2-restart/template.json",
@@ -187,6 +187,7 @@
     "/actions/com.steadybit.extension_host.cpu-speed/description.yml",
     "/actions/com.steadybit.extension_host.fill_disk/description.yml",
     "/actions/com.steadybit.extension_host.fill_mem/description.yml",
+    "/actions/com.steadybit.extension_host.kernel_panic/description.yml",
     "/actions/com.steadybit.extension_host.network_bandwidth/description.yml",
     "/actions/com.steadybit.extension_host.network_blackhole/description.yml",
     "/actions/com.steadybit.extension_host.network_block_dns/description.yml",

@@ -1,0 +1,33 @@
+# Introduction
+
+Crashes the host with a kernel panic, as if the kernel had hit a fatal error. Unlike "Shut down host", nothing on the host gets the chance to stop cleanly: processes, containers and pending writes are gone at once.
+
+# Use cases
+
+* Verify that workloads are rescheduled when a node disappears without warning
+* Check how long your platform takes to detect a crashed host and recover from it
+* Test that monitoring and alerting notice a host that stops responding
+
+# Prerequisites
+
+* A Linux host. The extension triggers the panic by writing `c` to `/proc/sysrq-trigger` in the host's mount namespace, so it needs `CAP_SYS_ADMIN` and access to the host's processes (`hostPID: true` on Kubernetes). The default Helm installation provides both.
+* A shell (`sh`) on the host.
+
+# Details
+
+## What happens after the panic
+
+The kernel setting `kernel.panic` decides what happens next, and the attack shows its current value before it starts:
+
+* **Greater than 0:** the host reboots on its own after that many seconds.
+* **0:** the host stays down until it's restarted from outside, for example by power-cycling it or through the cloud provider.
+
+On hosts with kdump configured, the panic first boots into the crash kernel, which writes a crash dump and then decides how the host restarts. Some hypervisors and cloud providers restart a crashed virtual machine on their own.
+
+## Timing
+
+The step completes right away. The panic follows about 3 seconds later, so the step's result reaches the platform before the host goes down. Expect the agent and the extension on that host to disconnect.
+
+# Rollback
+
+There's no rollback: once the panic is triggered, the host has crashed.

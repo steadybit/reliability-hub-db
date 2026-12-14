@@ -1,0 +1,17 @@
+---
+id: com.steadybit.extension_host.kernel_panic
+label: Trigger kernel panic
+description: Triggers a kernel panic that crashes the host and can't be rolled back.
+icon: |
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M12.9,3c.5,0,.9.4.9.9h0v1.8c0,.5-.4.9-.9.9s-.9-.4-.9-.9v-1.8c0-.5.4-.9.9-.9ZM4.7,4.3c-.3-.4-.8-.6-1.2-.3-.4.3-.6.8-.3,1.2,0,0,0,0,0,0l7.1,11.4-5-2.8c-.4-.2-1,0-1.2.3-.2.4,0,1,.3,1.2l6.6,3.7H3.9c-.5,0-.9.4-.9.9s.4.9.9.9h16.2c.5,0,.9-.4.9-.9s-.4-.9-.9-.9h-9c0-1,.8-1.8,1.8-1.8,1,0,1.8.8,1.8,1.8l4.9-2.7c.4-.2.6-.8.4-1.2s-.8-.6-1.2-.4l-2.9,1.6,4.1-5.6c.3-.4.2-1-.2-1.3-.4-.3-1-.2-1.3.2l-4.7,6.4v-6.1c0-.5-.4-.9-.9-.9s-.9.4-.9.9v6L4.7,4.3Z"/></svg>
+kind: attack
+targetType: com.steadybit.extension_host.host
+extension: com.steadybit.extension_host
+releaseDate: '2026-12-14'
+tags:
+  - Host
+  - Kubernetes
+  - State
+  - AWS
+  - Azure
+  - GCP
