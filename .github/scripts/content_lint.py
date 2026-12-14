@@ -89,6 +89,7 @@ def parse_yml(text: str) -> dict:
     """Read the few top-level fields the checks need, without a YAML library.
 
     Returns {field: (value, line)} for top-level scalars, `label.one` / `label.other`,
+    `shortLabel.one` / `shortLabel.other`,
     `tags` as [(tag, line)] and `icon` as the block text.
     """
     out: dict = {}
@@ -114,10 +115,10 @@ def parse_yml(text: str) -> dict:
                 out["tags"].append((unquote(m.group(1).strip()), i))
         elif section == "icon":
             out["icon"] += raw + "\n"
-        elif section == "label":
+        elif section in ("label", "shortLabel"):
             m = re.match(r"^\s+(one|other):\s*(.*)$", raw)
             if m:
-                out["label." + m.group(1)] = (m.group(2).strip(), i)
+                out[section + "." + m.group(1)] = (m.group(2).strip(), i)
     return out
 
 
@@ -277,9 +278,12 @@ def check_entries(tree: Tree, res: Result):
                         f"releaseDate must be a quoted ISO date ('YYYY-MM-DD'): {y['releaseDate'][0]}",
                         y["releaseDate"][1])
 
-            for key in ("label", "label.one", "label.other"):
+            for key in ("label", "label.one", "label.other", "shortLabel.one", "shortLabel.other"):
                 if key in y:
                     check_case(res, path, key, unquote(y[key][0]), y[key][1])
+            short = [k for k in ("shortLabel.one", "shortLabel.other") if k in y]
+            if len(short) == 1:
+                res.add("short-label", path, "shortLabel needs both forms, one and other", y[short[0]][1])
 
             for tag, line in y.get("tags", []):
                 check_case(res, path, "tag", tag, line)

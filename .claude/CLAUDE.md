@@ -86,6 +86,9 @@ id: com.steadybit.extension_<name>.<target>
 label:
   one: <Singular Label>
   other: <Plural Label>
+shortLabel:              # optional: the label without the vendor, as in the extension's code
+  one: <Singular>
+  other: <Plural>
 icon: |
   <svg>...</svg>
 extension: com.steadybit.extension_<name>
