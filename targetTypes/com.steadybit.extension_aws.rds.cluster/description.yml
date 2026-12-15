@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.rds.cluster
 label:
+  one: AWS RDS cluster
+  other: AWS RDS clusters
+shortLabel:
   one: RDS cluster
   other: RDS clusters
 icon: |

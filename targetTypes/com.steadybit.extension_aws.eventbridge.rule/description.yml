@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.eventbridge.rule
 label:
+  one: AWS EventBridge rule
+  other: AWS EventBridge rules
+shortLabel:
   one: EventBridge rule
   other: EventBridge rules
 icon: |

@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_gcp.memorystore.redis-instance
 label:
+  one: Google Cloud Memorystore for Redis instance
+  other: Google Cloud Memorystore for Redis instances
+shortLabel:
   one: Memorystore for Redis instance
   other: Memorystore for Redis instances
 icon: |

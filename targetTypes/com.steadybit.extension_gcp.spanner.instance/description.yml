@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_gcp.spanner.instance
 label:
+  one: Google Cloud Spanner instance
+  other: Google Cloud Spanner instances
+shortLabel:
   one: Spanner instance
   other: Spanner instances
 icon: |

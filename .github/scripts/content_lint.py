@@ -89,6 +89,7 @@ def parse_yml(text: str) -> dict:
     """Read the few top-level fields the checks need, without a YAML library.
 
     Returns {field: (value, line)} for top-level scalars, `label.one` / `label.other`,
+    `shortLabel.one` / `shortLabel.other`,
     `tags` as [(tag, line)] and `icon` as the block text.
     """
     out: dict = {}
@@ -114,10 +115,10 @@ def parse_yml(text: str) -> dict:
                 out["tags"].append((unquote(m.group(1).strip()), i))
         elif section == "icon":
             out["icon"] += raw + "\n"
-        elif section == "label":
+        elif section in ("label", "shortLabel"):
             m = re.match(r"^\s+(one|other):\s*(.*)$", raw)
             if m:
-                out["label." + m.group(1)] = (m.group(2).strip(), i)
+                out[section + "." + m.group(1)] = (m.group(2).strip(), i)
     return out
 
 
@@ -155,7 +156,8 @@ NAME_PHRASES = [
     "Cloud Foundry", "Google Cloud", "Compute Engine", "Cloud Run", "Cloud SQL", "Cloud Storage",
     "Cloud Functions", "Cloud DNS", "Cloud NAT", "App Engine", "Persistent Disk", "Persistent Disks", "Pub/Sub",
     "Availability Zone", "Availability Zones", "Auto Scaling", "Elastic Load Balancing",
-    "Elastic Beanstalk", "Elastic Compute Cloud", "Application Load Balancer", "Network Load Balancer",
+    "Elastic Beanstalk", "Elastic Compute Cloud", "Application Load Balancer", "Application Load Balancers",
+    "Network Load Balancer", "Network Load Balancers",
     "Fault Injection Simulator", "Fault Injection Service", "Systems Manager", "Secrets Manager",
     "API Gateway", "API Gateways", "Application Gateways", "HTTP Host", "Amazon MQ", "Well-Architected Framework",
     "Event Hubs", "Event Hub", "Event Grid", "Service Bus", "Container Apps", "App Service", "App Configuration",
@@ -277,9 +279,15 @@ def check_entries(tree: Tree, res: Result):
                         f"releaseDate must be a quoted ISO date ('YYYY-MM-DD'): {y['releaseDate'][0]}",
                         y["releaseDate"][1])
 
-            for key in ("label", "label.one", "label.other"):
+            for key in ("label", "label.one", "label.other", "shortLabel.one", "shortLabel.other"):
                 if key in y:
                     check_case(res, path, key, unquote(y[key][0]), y[key][1])
+            # a scalar `shortLabel: Deployments` (as an action's label) or a missing form leaves the Hub without one
+            short = [k for k in ("shortLabel.one", "shortLabel.other") if k in y]
+            declared = re.search(r"^shortLabel:", text, re.M)
+            if declared and len(short) < 2:
+                line = text[: declared.start()].count("\n") + 1
+                res.add("short-label", path, "shortLabel needs both forms, one and other", line)
 
             for tag, line in y.get("tags", []):
                 check_case(res, path, "tag", tag, line)

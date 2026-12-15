@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.eks.nodegroup
 label:
+  one: AWS EKS node group
+  other: AWS EKS node groups
+shortLabel:
   one: EKS node group
   other: EKS node groups
 icon: |

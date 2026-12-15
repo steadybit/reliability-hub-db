@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.ecs-service
 label:
+  one: AWS ECS service
+  other: AWS ECS services
+shortLabel:
   one: ECS service
   other: ECS services
 icon: |

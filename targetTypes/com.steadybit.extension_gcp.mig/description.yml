@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_gcp.mig
 label:
+  one: Google Cloud managed instance group
+  other: Google Cloud managed instance groups
+shortLabel:
   one: Managed instance group
   other: Managed instance groups
 icon: |

@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_gcp.gke.cluster
 label:
+  one: Google Cloud GKE cluster
+  other: Google Cloud GKE clusters
+shortLabel:
   one: GKE cluster
   other: GKE clusters
 icon: |

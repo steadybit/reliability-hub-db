@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.elasticache.node-group
 label:
+  one: AWS ElastiCache node group
+  other: AWS ElastiCache node groups
+shortLabel:
   one: ElastiCache node group
   other: ElastiCache node groups
 icon: |

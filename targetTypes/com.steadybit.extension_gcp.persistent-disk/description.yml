@@ -1,8 +1,11 @@
 ---
 id: com.steadybit.extension_gcp.persistent-disk
 label:
-  one: Persistent Disk
-  other: Persistent Disks
+  one: Google Cloud persistent disk
+  other: Google Cloud persistent disks
+shortLabel:
+  one: Persistent disk
+  other: Persistent disks
 icon: |
   <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M427.491,255.84l-.094.078.054.082-113.231,170h-89.649l-18.572,10.852-2.762,21.148h107.034c13.106,0,25.355-6.637,32.767-17.755l103.689-155.551-1.929-24.73-17.307-4.124h0Z" fill="currentColor" />

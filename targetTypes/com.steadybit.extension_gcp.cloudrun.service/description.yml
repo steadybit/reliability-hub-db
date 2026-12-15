@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_gcp.cloudrun.service
 label:
+  one: Google Cloud Run service
+  other: Google Cloud Run services
+shortLabel:
   one: Cloud Run service
   other: Cloud Run services
 icon: |

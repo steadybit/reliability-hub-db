@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.sqs.queue
 label:
+  one: AWS SQS queue
+  other: AWS SQS queues
+shortLabel:
   one: SQS queue
   other: SQS queues
 icon: |

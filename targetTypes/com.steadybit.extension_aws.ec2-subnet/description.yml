@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.ec2-subnet
 label:
+  one: AWS subnet
+  other: AWS subnets
+shortLabel:
   one: Subnet
   other: Subnets
 icon: |

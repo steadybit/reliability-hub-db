@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.asg
 label:
+  one: AWS Auto Scaling group
+  other: AWS Auto Scaling groups
+shortLabel:
   one: Auto Scaling group
   other: Auto Scaling groups
 icon: |

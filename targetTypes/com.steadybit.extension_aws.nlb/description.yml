@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.nlb
 label:
+  one: AWS Network Load Balancer
+  other: AWS Network Load Balancers
+shortLabel:
   one: Network Load Balancer
   other: Network Load Balancers
 icon: |

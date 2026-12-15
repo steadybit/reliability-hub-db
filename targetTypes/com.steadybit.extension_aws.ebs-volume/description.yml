@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.ebs-volume
 label:
+  one: AWS EBS volume
+  other: AWS EBS volumes
+shortLabel:
   one: EBS volume
   other: EBS volumes
 icon: |

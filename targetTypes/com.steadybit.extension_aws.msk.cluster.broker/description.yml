@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.msk.cluster.broker
 label:
+  one: AWS MSK broker
+  other: AWS MSK brokers
+shortLabel:
   one: MSK broker
   other: MSK brokers
 icon: |

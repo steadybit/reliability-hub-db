@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.apigateway
 label:
+  one: AWS API Gateway
+  other: AWS API Gateways
+shortLabel:
   one: API Gateway
   other: API Gateways
 icon: |

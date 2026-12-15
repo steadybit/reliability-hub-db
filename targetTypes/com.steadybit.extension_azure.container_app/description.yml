@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_azure.container_app
 label:
+  one: Azure container app
+  other: Azure container apps
+shortLabel:
   one: Container app
   other: Container apps
 icon: |

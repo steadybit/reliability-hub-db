@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_gcp.cloudsql.instance
 label:
+  one: Google Cloud SQL instance
+  other: Google Cloud SQL instances
+shortLabel:
   one: Cloud SQL instance
   other: Cloud SQL instances
 icon: |

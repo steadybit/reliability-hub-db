@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.nat-gateway
 label:
+  one: AWS NAT gateway
+  other: AWS NAT gateways
+shortLabel:
   one: NAT gateway
   other: NAT gateways
 icon: |

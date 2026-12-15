@@ -64,6 +64,9 @@ the same way.
 - Labels match the label in the extension's code (the platform shows that one). Change both together. Exception: the
   Hub drops the "Trigger" prefix some extension labels have ("Delete records" for "Trigger record deletion"), and a
   few labels are worded for the catalog on purpose ("Change EC2 instance state", "Create monitor downtime").
+- A target type may have a `shortLabel` (`one` and `other`): its label without the vendor or technology that its
+  extension's page already names ("Deployments" for "Kubernetes deployments"). It matches the extension's code too. The
+  Hub shows it only on the extension's page; every other page shows the full label.
 - **Name another action, target type, parameter or option by its label, in double quotes**, spelled exactly as the
   label: `Use the "Check partitions" action instead.`, `Set "Include ports" to narrow the attack.` A link to the entry
   needs no quotes: its link text is the label. Don't mark labels with bold, italics or backticks, and keep headings and

@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.alb
 label:
+  one: AWS Application Load Balancer
+  other: AWS Application Load Balancers
+shortLabel:
   one: Application Load Balancer
   other: Application Load Balancers
 icon: |

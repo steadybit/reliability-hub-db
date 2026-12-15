@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.dynamodb.table
 label:
+  one: AWS DynamoDB table
+  other: AWS DynamoDB tables
+shortLabel:
   one: DynamoDB table
   other: DynamoDB tables
 icon: |

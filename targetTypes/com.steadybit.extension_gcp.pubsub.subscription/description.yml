@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_gcp.pubsub.subscription
 label:
+  one: Google Cloud Pub/Sub subscription
+  other: Google Cloud Pub/Sub subscriptions
+shortLabel:
   one: Pub/Sub subscription
   other: Pub/Sub subscriptions
 icon: |

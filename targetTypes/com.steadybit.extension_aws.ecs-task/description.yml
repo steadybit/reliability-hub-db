@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.ecs-task
 label:
+  one: AWS ECS task
+  other: AWS ECS tasks
+shortLabel:
   one: ECS task
   other: ECS tasks
 icon: |

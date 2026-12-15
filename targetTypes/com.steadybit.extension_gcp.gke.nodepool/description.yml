@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_gcp.gke.nodepool
 label:
+  one: Google Cloud GKE node pool
+  other: Google Cloud GKE node pools
+shortLabel:
   one: GKE node pool
   other: GKE node pools
 icon: |

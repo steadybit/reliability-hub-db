@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_aws.eks.cluster
 label:
+  one: AWS EKS cluster
+  other: AWS EKS clusters
+shortLabel:
   one: EKS cluster
   other: EKS clusters
 icon: |

@@ -1,6 +1,9 @@
 ---
 id: com.steadybit.extension_gcp.pubsub.topic
 label:
+  one: Google Cloud Pub/Sub topic
+  other: Google Cloud Pub/Sub topics
+shortLabel:
   one: Pub/Sub topic
   other: Pub/Sub topics
 icon: |
