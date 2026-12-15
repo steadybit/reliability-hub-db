@@ -282,9 +282,12 @@ def check_entries(tree: Tree, res: Result):
             for key in ("label", "label.one", "label.other", "shortLabel.one", "shortLabel.other"):
                 if key in y:
                     check_case(res, path, key, unquote(y[key][0]), y[key][1])
+            # a scalar `shortLabel: Deployments` (as an action's label) or a missing form leaves the Hub without one
             short = [k for k in ("shortLabel.one", "shortLabel.other") if k in y]
-            if len(short) == 1:
-                res.add("short-label", path, "shortLabel needs both forms, one and other", y[short[0]][1])
+            declared = re.search(r"^shortLabel:", text, re.M)
+            if declared and len(short) < 2:
+                line = text[: declared.start()].count("\n") + 1
+                res.add("short-label", path, "shortLabel needs both forms, one and other", line)
 
             for tag, line in y.get("tags", []):
                 check_case(res, path, "tag", tag, line)
