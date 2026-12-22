@@ -11,7 +11,7 @@ This action leverages GCP / Google Cloud API to manipulate the state of GCP virt
 
 # Rollback
 
-Note that this attack does not support any rollback. The attack only transmits the API call, e.g., Stop or Delete virtual machine.
+Note that this attack does not support any rollback. The step ends when GCP has completed the state change; stopping it earlier doesn't cancel the change.
 
 # Parameters
 

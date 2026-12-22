@@ -13,7 +13,7 @@ With the cluster-autoscaler enabled on the node pool, AKS replaces the deleted n
 
 # Rollback
 
-This action does not support rollback — the AKS delete-machines call is fire-and-forget. Either the cluster-autoscaler restores the pool size, or you scale the pool manually after the experiment.
+This action does not support rollback. The step ends when Azure has deleted the nodes; stopping it earlier doesn't cancel the deletion. Either the cluster-autoscaler restores the pool size, or you scale the pool manually after the experiment.
 
 # Parameters
 
