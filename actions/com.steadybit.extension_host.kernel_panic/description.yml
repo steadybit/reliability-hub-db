@@ -7,7 +7,7 @@ icon: |
 kind: attack
 targetType: com.steadybit.extension_host.host
 extension: com.steadybit.extension_host
-releaseDate: '2026-12-14'
+releaseDate: '2026-12-24'
 tags:
   - Host
   - Kubernetes
