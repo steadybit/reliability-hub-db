@@ -1,0 +1,45 @@
+# Introduction
+
+Crashes the host with a kernel panic, as if the kernel had hit a fatal error. Unlike "Shut down host", nothing on the host gets the chance to stop cleanly: processes, containers and pending writes are gone at once.
+
+# Use cases
+
+* Verify that workloads are rescheduled when a node disappears without warning
+* Check how long your platform takes to detect a crashed host and recover from it
+* Test that monitoring and alerting notice a host that stops responding
+
+# Prerequisites
+
+* A Linux host. The extension triggers the panic by writing `c` to `/proc/sysrq-trigger` in the host's mount namespace, so it needs the capabilities `CAP_SYS_ADMIN`, `CAP_SYS_CHROOT`, `CAP_SYS_PTRACE`, `CAP_SETUID` and `CAP_SETGID`, and access to the host's processes (`hostPID: true` on Kubernetes). The default Helm installation provides both.
+* A shell (`sh`) on the host.
+
+# Parameters
+
+| Parameter               | Description                                                                                                                                                                  | Default            |
+|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Force reboot after      | Reboots the host this long after the panic, for this attack only (sets `kernel.panic` before the panic). This can hide a host that stays down after a real panic. Leave empty to keep the host's setting. | The host's setting |
+| Allow host to stay down | Only matters if "Force reboot after" is empty. A host whose `kernel.panic` is `0` stays down after the panic until someone restarts it. The attack skips such hosts unless this is on.            | false              |
+
+# Details
+
+## What happens after the panic
+
+The kernel setting `kernel.panic` decides what happens next, and the attack shows the value it will use before it starts:
+
+* **Greater than 0:** the host reboots on its own after that many seconds.
+* **Less than 0:** the host reboots right away.
+* **0:** the host stays down until it's restarted from outside, for example by power-cycling it or through the cloud provider.
+
+With "Force reboot after" set, the attack writes that delay to `kernel.panic` just before the panic, so the host comes back no matter how it's configured. The value only lives in the running kernel: after the reboot, the host is back to its own setting. If writing it fails, the step fails and the panic isn't triggered.
+
+Without "Force reboot after", the host's own `kernel.panic` applies. If that's `0`, the step fails before the panic, unless "Allow host to stay down" is turned on.
+
+On hosts with kdump configured, the panic first boots into the crash kernel, which writes a crash dump and then decides how the host restarts. Some hypervisors and cloud providers restart a crashed virtual machine on their own.
+
+## Timing
+
+The step completes right away. The panic follows about 3 seconds later, so the step's result reaches the platform before the host goes down. Expect the agent and the extension on that host to disconnect.
+
+# Rollback
+
+There's no rollback: once the panic is triggered, the host has crashed.
