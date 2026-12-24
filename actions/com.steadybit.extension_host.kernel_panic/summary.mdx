@@ -10,7 +10,7 @@ Crashes the host with a kernel panic, as if the kernel had hit a fatal error. Un
 
 # Prerequisites
 
-* A Linux host. The extension triggers the panic by writing `c` to `/proc/sysrq-trigger` in the host's mount namespace, so it needs `CAP_SYS_ADMIN` and access to the host's processes (`hostPID: true` on Kubernetes). The default Helm installation provides both.
+* A Linux host. The extension triggers the panic by writing `c` to `/proc/sysrq-trigger` in the host's mount namespace, so it needs the capabilities `CAP_SYS_ADMIN`, `CAP_SYS_CHROOT`, `CAP_SYS_PTRACE`, `CAP_SETUID` and `CAP_SETGID`, and access to the host's processes (`hostPID: true` on Kubernetes). The default Helm installation provides both.
 * A shell (`sh`) on the host.
 
 # Parameters
